@@ -58,5 +58,10 @@
   "at": "2026-12-03T05:14:07Z",
   "level": "info",
   "message": "2026-12-03: video produced (298s, -14.2 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-03T12:17:36Z",
+  "level": "info",
+  "message": "2026-12-03: building the timeline (voice for 17 scenes)"
  }
 ]
