@@ -88,5 +88,10 @@
   "at": "2026-12-03T13:11:48Z",
   "level": "info",
   "message": "2026-12-04: plan approved by QA - \"5 Octopus Facts That Sound Fake (But Are True)\" (~353s)"
+ },
+ {
+  "at": "2026-12-03T13:11:50Z",
+  "level": "info",
+  "message": "2026-12-04: building the timeline (voice for 19 scenes)"
  }
 ]
