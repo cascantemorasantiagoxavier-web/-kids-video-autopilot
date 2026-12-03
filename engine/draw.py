@@ -67,25 +67,26 @@ def smooth(t):
 RASTER = os.path.join(BUILD, "raster")
 
 
-def rasterize(svg_path, width):
-    """SVG -> PNG at `width` pixels wide (cached on disk). rsvg-convert renders without network."""
+def rasterize(svg_path, width, alpha=False):
+    """SVG -> PNG at `width` pixels wide (cached on disk). rsvg-convert renders without network.
+    alpha=True keeps the transparent background (animated layers)."""
     os.makedirs(RASTER, exist_ok=True)
     h = hashlib.sha1(open(svg_path, "rb").read()).hexdigest()[:16]
-    out = os.path.join(RASTER, f"{h}_{width}.png")
+    out = os.path.join(RASTER, f"{h}_{width}{'_a' if alpha else ''}.png")
     if not os.path.exists(out):
         tmp = f"{out}.{os.getpid()}.part.png"  # per-process temp name: parallel workers never collide
-        subprocess.run(["rsvg-convert", "-w", str(width), "-b", "white", "-o", tmp, svg_path], check=True,
-                       capture_output=True, timeout=120)
+        cmd = ["rsvg-convert", "-w", str(width)] + ([] if alpha else ["-b", "white"]) + ["-o", tmp, svg_path]
+        subprocess.run(cmd, check=True, capture_output=True, timeout=240)
         os.replace(tmp, out)
     return out
 
 
-@functools.lru_cache(maxsize=8)
+@functools.lru_cache(maxsize=12)
 def load_rgb(path):
     return Image.open(path).convert("RGB")
 
 
-@functools.lru_cache(maxsize=8)
+@functools.lru_cache(maxsize=12)
 def load_rgba(path):
     return Image.open(path).convert("RGBA")
 

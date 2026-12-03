@@ -17,6 +17,7 @@ import time
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
+from . import anim as A
 from . import draw as D
 from . import music
 from .core import BUILD, config, log, progress
@@ -56,6 +57,18 @@ class Timeline:
         self.phrases += _phrases(words, at, 22 if self.vertical else 34, 5 if self.vertical else 7)
 
 
+def _sync_layers(s, words, lead):
+    """A layer with "on_word": "hearts" pops in when the narrator says that word (falls back to its pop time)."""
+    for L in s.get("layers") or []:
+        target = (L.get("on_word") or "").lower().strip()
+        if not target:
+            continue
+        for wd in words:
+            if re.sub(r"[^a-z0-9']", "", wd["text"].lower()).startswith(target):
+                L["pop"] = round(lead + wd["start"], 3)
+                break
+
+
 def build(plan, date_iso, synth, vertical=False):
     cfg = config()
     d = plan_dir(date_iso)
@@ -66,8 +79,11 @@ def build(plan, date_iso, synth, vertical=False):
         src = []
         for s in plan["short"]["scenes"]:
             svg = s.get("svg") or main[s["from"]].get("svg")
+            m = main.get(s.get("from"), {}) if not s.get("svg") else {}
             src.append({"type": "illustration", "svg": svg, "narration": s["narration"],
-                        "motion": s.get("motion") or (main.get(s.get("from"), {}).get("motion")) or "zoom_in"})
+                        "motion": s.get("motion") or m.get("motion") or "zoom_in",
+                        "layers": s.get("layers") or m.get("layers"), "ambient": s.get("ambient") or m.get("ambient"),
+                        "focus": s.get("focus") or m.get("focus")})
     else:
         tl = Timeline(cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"])
         src = [dict(s) for s in plan["scenes"]]
@@ -87,6 +103,10 @@ def build(plan, date_iso, synth, vertical=False):
         for key in ("svg", "icon_svg"):
             if s.get(key):
                 s[key + "_path"] = os.path.join(d, "scenes", s[key])
+        if s.get("layers"):
+            s["layers"] = [dict(L, svg_path=os.path.join(d, "scenes", L["svg"]),
+                                blink_path=os.path.join(d, "scenes", L["blink"]) if L.get("blink") else None)
+                           for L in s["layers"]]
         s["start"] = t
         if i > 0:
             tl.sfx.append((max(0.0, t - 0.12), "whoosh", 0.16))
@@ -114,6 +134,7 @@ def build(plan, date_iso, synth, vertical=False):
             a, w = synth(s["narration"])
             tl.add_voice(t + lead, a, w)
             s["end"] = t + lead + len(a) / SR + (0.35 if vertical else 0.6)
+            _sync_layers(s, w, lead)
             if s.get("caption_title") or s["type"] == "card":
                 tl.sfx.append((t + 0.45, "pop", 0.22))
         for k in ("start", "end"):
@@ -165,12 +186,20 @@ def _kenburns(src, out_w, out_h, motion, p, focus=None):
     return src.transform((out_w, out_h), Image.AFFINE, (a, 0, x0, 0, e, y0), Image.BICUBIC)
 
 
+def _animate(img, s, lt, dur, p, w, h):
+    """Light shafts, the scene's moving layers, then floating particles in front (engine/anim.py)."""
+    A.draw_ambient(img, s, lt, w, h, front=False)
+    A.draw_layers(img, s, lt, dur, p, w, h, _camera)
+    A.draw_ambient(img, s, lt, w, h, front=True)
+
+
 def draw_illustration(tl, s, lt):
     W, H = tl.W, tl.H
     dur = (s["end"] - s["start"]) + tl.T
     p = D.smooth(lt / dur)
     src = _illustration_source(s, W)
     img = _kenburns(src, W, H, s.get("motion", "zoom_in"), p, s.get("focus")).convert("RGBA")
+    _animate(img, s, lt, dur, p, W, H)
     if s.get("caption_title"):
         k = D.ease_out_back((lt - 0.45) / 0.45)
         if k > 0.01:
@@ -327,6 +356,9 @@ def draw_quiz(tl, s, lt):
     return img
 
 
+VCARD = (1040, 800)  # the Short's picture: 4:3-ish so the art fills more of the phone
+
+
 def draw_vertical(tl, s, lt, plan):
     W, H = tl.W, tl.H
     key = s["svg_path"]
@@ -335,8 +367,12 @@ def draw_vertical(tl, s, lt, plan):
     img = bg.copy()
     src = D.load_rgb(D.rasterize(key, 2160))
     dur = (s["end"] - s["start"]) + tl.T
-    card = _kenburns(src, 1040, 585, s.get("motion", "zoom_in"), D.smooth(lt / dur))
-    D.paste_center(img, D.rounded_image(card, 40, 10), W / 2, 900)
+    p = D.smooth(lt / dur)
+    cw, ch = VCARD
+    card = _kenburns(src, cw, ch, s.get("motion", "zoom_in"), p, s.get("focus")).convert("RGBA")
+    _animate(card, s, lt, dur, p, cw, ch)
+    card = card.convert("RGB")
+    D.paste_center(img, D.rounded_image(card, 40, 10), W / 2, 935)
     if plan["short"].get("hook_text"):
         hook = D.fit_text(plan["short"]["hook_text"].upper(), "title", 980, 420, 112, stroke_ratio=0.08, fill=D.YELLOW)
         if s["index"] == 0:  # the on-screen hook pops in big for the first scene ...
@@ -475,6 +511,8 @@ def render_video(tl, plan, out_dir, name, date_iso=None):
                 D.rasterize(s["svg_path"], w)
         if s.get("icon_svg_path"):
             D.rasterize(s["icon_svg_path"], 900)
+        for path in A.svgs(s):
+            D.rasterize(path, A.layer_width(VCARD[0] if tl.vertical else tl.W), alpha=True)
     _JOB.update(tl=tl, plan=plan, crf=config()["video"]["crf"])
     t0 = time.time()
     ctx = mp.get_context("fork")

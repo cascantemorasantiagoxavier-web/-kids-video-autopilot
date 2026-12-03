@@ -126,6 +126,11 @@ def check_svg(path):
         return f"{os.path.basename(path)} links to an external resource"
     if "<svg" not in low:
         return f"{os.path.basename(path)} is not an SVG"
+    try:
+        import xml.etree.ElementTree as ET
+        ET.fromstring(src)
+    except ET.ParseError as e:
+        return f"{os.path.basename(path)} is not valid XML ({e}) - escape & as &amp; in text"
     m = re.search(r'viewbox\s*=\s*["\']\s*([\d.\-]+)[ ,]+([\d.\-]+)[ ,]+([\d.]+)[ ,]+([\d.]+)', low)
     if not m:
         return f"{os.path.basename(path)} needs viewBox=\"0 0 1920 1080\""
@@ -133,6 +138,43 @@ def check_svg(path):
     if abs(w / h - 16 / 9) > 0.02:
         return f"{os.path.basename(path)} viewBox is {w:g}x{h:g}; it must be 16:9 (1920x1080)"
     return None
+
+
+AMBIENT = {"bubbles", "rays", "motes", "snow", "sparkles"}
+LAYER_KEYS = {"svg", "blink", "bob", "period", "sway", "anchor", "pulse", "pulse_period", "grow", "move", "fade",
+              "twinkle", "breathe", "pop", "on_word", "depth", "phase"}
+
+
+def check_layers(d, s):
+    """Animated layers (engine/anim.py): safe SVGs, known keys, gentle motion only."""
+    errs = []
+    layers = s.get("layers") or []
+    if not isinstance(layers, list) or len(layers) > 8:
+        return ["layers must be a list of at most 8"]
+    for k, L in enumerate(layers):
+        if not isinstance(L, dict) or not L.get("svg"):
+            errs.append(f"layer {k + 1} needs an svg")
+            continue
+        extra = set(L) - LAYER_KEYS
+        if extra:
+            errs.append(f"layer {k + 1}: unknown keys {sorted(extra)}")
+        for key in ("svg", "blink"):
+            if L.get(key):
+                err = check_svg(os.path.join(d, "scenes", L[key]))
+                if err:
+                    errs.append(f"layer {k + 1}: {err}")
+        if abs(float(L.get("bob", 0))) > 60 or abs(float(L.get("sway", 0))) > 12:
+            errs.append(f"layer {k + 1}: bob <= 60 px and sway <= 12 degrees keep motion calm for kids")
+        if abs(float(L.get("breathe", 0))) > 0.4:
+            errs.append(f"layer {k + 1}: breathe <= 0.4")
+        if float(L.get("period", 3.2)) < 0.8:
+            errs.append(f"layer {k + 1}: period under 0.8 s flickers - too fast for young viewers")
+    amb = s.get("ambient") or []
+    amb = [amb] if isinstance(amb, str) else amb
+    for a in amb:
+        if a not in AMBIENT:
+            errs.append(f"ambient '{a}' unknown; use {sorted(AMBIENT)}")
+    return errs
 
 
 def validate(date_iso, plan=None, history=None):
@@ -223,6 +265,9 @@ def validate(date_iso, plan=None, history=None):
                 errors.append(f"{tag}: illustration needs an svg")
             if s.get("motion", "zoom_in") not in MOTIONS:
                 errors.append(f"{tag}: motion must be one of {sorted(MOTIONS)}")
+        if typ == "illustration":
+            for err in check_layers(d, s):
+                errors.append(f"{tag}: {err}")
         if typ == "card" and not s.get("heading"):
             errors.append(f"{tag}: card needs a heading")
         if typ == "quiz":

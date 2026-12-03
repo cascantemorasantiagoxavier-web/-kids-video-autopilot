@@ -1,130 +1,310 @@
-"""Artwork for 2026-12-04 (octopus). Run from the repo root: python3 plans/2026-12-04/build_art.py"""
+"""Artwork for 2026-12-04 (octopus), pro style with animated layers.
+Run from the repo root:  python3 plans/2026-12-04/build_art.py
+Writes scenes/*.svg and layers.json (the moving parts of each scene, merged into plan.json by make_plan.py).
+"""
+import json
 import os
 import sys
 
 sys.path.insert(0, os.getcwd())
 from tools.svgkit import *  # noqa: E402,F403
-from tools.svgkit import _bez  # noqa: E402
+from tools.svgkit import _shade  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenes")
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "scenes")
 os.makedirs(OUT, exist_ok=True)
+for f in os.listdir(OUT):
+    os.remove(os.path.join(OUT, f))
+LAYERS = {}
 INK = "#1b1d3a"
 
 
 def save(name, svg):
-    open(os.path.join(OUT, name), "w").write(svg)
+    with open(os.path.join(OUT, name), "w") as f:
+        f.write(svg)
 
 
-def panel(x, y, w, h, fill, r=40):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{INK}" stroke-width="8"/>'
+def lay(scene_id, name, svg, **motion):
+    save(name, layer_doc(svg))
+    LAYERS.setdefault(scene_id, {"layers": [], "ambient": []})["layers"].append({"svg": name, **motion})
 
 
-def sea(seed=1, rays=6):
-    return water_bg() + light_rays(rays, seed) + bubbles(22, seed)
+def octo_layer(scene_id, name, x, y, s, **kw):
+    motion = kw.pop("motion", {})
+    save(name, layer_doc(octo(x, y, s, **kw)))
+    blink = None
+    if kw.get("face", "happy") not in ("joy", "blink", "wink") and not kw.get("xray"):
+        blink = name.replace(".svg", "_blink.svg")
+        save(blink, layer_doc(octo(x, y, s, **{**kw, "face": "blink"})))
+    L = {"svg": name, "anchor": [x / 1920, (y + 60 * s) / 1080], **motion}
+    if blink:
+        L["blink"] = blink
+    LAYERS.setdefault(scene_id, {"layers": [], "ambient": []})["layers"].append(L)
 
 
-def arm_pt(ox, oy, s, k, t):
-    bx = -135 + k * 38.6
-    side = -1 if bx < 0 else 1
-    w = (k % 4) / 3.0
-    p0 = (bx, 110); p1 = (bx * 1.2, 220)
-    p2 = (bx * 1.9 + side * 40 * (1 + (k % 2)), 270)
-    p3 = (bx * 2.05 + side * (110 + 40 * w), 330 + (k % 2) * 40 - 60 * w)
-    x, y = _bez(p0, p1, p2, p3, t)
-    return ox + x * s, oy + y * s
+def ambient(scene_id, *names):
+    LAYERS.setdefault(scene_id, {"layers": [], "ambient": []})["ambient"] = list(names)
 
 
-# s01 hook
-save("s01.svg", scene(sea(1), sand(900), kelp(150, 930), kelp(1780, 930, 380), coral(1560, 940, 0.9),
-                      octopus(960, 330, 1.25), bubble(300, 250, "3 HEARTS!", size=64), bubble(1620, 250, "BLUE BLOOD!", size=64),
-                      bubble(300, 560, "ARMS THAT THINK!", size=54)))
+def reef_bg(seed=1, sand_y=880, top="#5ee0ff", mid="#1a9be0", bottom="#0b4a93", far1="#3a95cf", far2="#2b7fbd"):
+    return (ocean(top, mid, bottom) + surface_ripples() + far_reef(sand_y - 160, far1, seed, 6) +
+            far_reef(sand_y - 80, far2, seed + 1, 3) + seabed(sand_y, seed=seed + 3))
 
-# s02 meet the octopus: eight arms
-save("s02.svg", scene(sea(2, 4), sand(880, "#f6dfae", "#dcbc7c"), coral(260, 930, 1.1, "#ff9f1c"), coral(1700, 940, 1.0, "#c77dff"),
-                      kelp(620, 920, 460), kelp(1400, 930, 400), octopus(960, 300, 1.2, color="#f08a24", belly="#ffd9a0", outline="#5a2a05"),
-                      label(960, 110, "AN OCTOPUS HAS 8 ARMS", 70), crab(1450, 985, 0.55),
-                      arrow(430, 640, 720, 700, "#ffffff", 14), label(300, 610, "ARMS, NOT", 46), label(300, 665, "TENTACLES", 46)))
 
-# s04 three hearts
-hx, hy, hs = 960, 430, 1.2
-save("s04.svg", scene(grad_rect("#0b2a5e", "#143b86"), stars(30, 4), octopus(hx, hy, hs, color="#b9d6ff", belly="#e7f1ff", outline="#274a8a", spots=False),
-                      heart(hx - 80, hy - 90, 0.55, "#ff7aa2"), heart(hx + 80, hy - 90, 0.55, "#ff7aa2"), heart(hx, hy + 10, 0.8, "#ff3b5c"),
-                      arrow(330, 330, hx - 130, hy - 95, "#ffd23f", 12), label(330, 290, "GILL HEART", 52, "#ffd23f"),
-                      arrow(1590, 330, hx + 130, hy - 95, "#ffd23f", 12), label(1590, 290, "GILL HEART", 52, "#ffd23f"),
-                      arrow(1480, 560, hx + 80, hy + 20, "#ffd23f", 12), label(1590, 600, "BODY HEART", 52, "#ff7aa2"),
-                      label(960, 90, "3 HEARTS IN ONE OCTOPUS", 70)))
+# ---------------------------------------------------------------- s01 hook: the reef and its star
+save("s01.svg", scene(reef_bg(1), coral_tree(250, 930, 1.15, "#ff7a8a", 1), anemone(520, 965, 0.9),
+                      sea_fan(1440, 935, 1.0), brain_coral(1660, 960, 0.75), seaweed(95, 970, 540),
+                      seaweed(1835, 970, 500, color="#2fb36e"), starfish(800, 1010, 0.8, rot=15), shell(1190, 1020, 0.7),
+                      ground_shadow(960, 905, 560, 60, 0.32)))
+octo_layer("s01", "s01_octo.svg", 960, 400, 1.05, palette="pink", face="happy", pose="float",
+           motion={"bob": 16, "period": 3.6, "sway": 2.0})
+lay("s01", "s01_fish.svg", fish_school(450, 560, 5, 0.38, "#ffd23f", seed=4, spread=0.55), move=[200, -20], bob=8, period=2.6, phase=1)
+lay("s01", "s01_b1.svg", pro_bubble(330, 220, "3 HEARTS!", 58), on_word="three", bob=6, phase=0.5)
+lay("s01", "s01_b2.svg", pro_bubble(1590, 220, "BLUE BLOOD!", 58), on_word="blue", bob=6, phase=1.3)
+lay("s01", "s01_b3.svg", pro_bubble(1590, 520, "THINKING ARMS!", 52), on_word="arms", bob=6, phase=2.1)
+ambient("s01", "rays", "bubbles", "motes")
 
-# s06 blue vs red blood
-save("s06.svg", scene(grad_rect("#1b2a6b", "#3d2f7a"), panel(120, 170, 760, 760, "#ffe3e3"), panel(1040, 170, 760, 760, "#d6e8ff"),
-                      drop(500, 520, 3.0, "#d62839"), drop(1420, 520, 3.0, "#2f7bff"),
-                      label(500, 120, "YOUR BLOOD", 76, "#ffd23f"), label(1420, 120, "OCTOPUS BLOOD", 76, "#7fb2ff"),
-                      label(500, 880, "IRON = RED", 60, "#ffffff"), label(1420, 880, "COPPER = BLUE", 60, "#ffffff")))
+# ---------------------------------------------------------------- s02 meet the octopus: a kelp garden
+save("s02.svg", scene(reef_bg(2, 900, "#8af5e4", "#1fb3c9", "#0b5e86", "#3fb5c7", "#2a98b4"),
+                      seaweed(1300, 990, 700, 1.0, "#3cc47c"), seaweed(1430, 990, 620, 1.1, "#2fb36e", -1),
+                      seaweed(1580, 990, 760, 0.9, "#46d08a"), seaweed(1750, 990, 640, 1.0, "#2fa565", -1),
+                      seaweed(140, 990, 560, 1.0, "#36b874"), coral_tree(1880, 980, 0.9, "#ff9f43", 5),
+                      brain_coral(330, 990, 0.7, "#ff8fab"), anemone(1100, 1000, 0.8, "#ffd23f", "#ffffff"),
+                      starfish(560, 1030, 0.7, "#ff5a5f", -10), shell(1220, 1040, 0.6, "#fff0c2"),
+                      ground_shadow(780, 925, 620, 60, 0.3)))
+octo_layer("s02", "s02_octo.svg", 780, 420, 1.0, palette="orange", face="curious", pose="spread", look=(10, 2),
+           motion={"bob": 12, "period": 3.2, "sway": 1.5})
+lay("s02", "s02_fish.svg", fish_school(1500, 330, 7, 0.38, "#ff7f50", "#ffffff", seed=9, flip=True), move=[-320, 20],
+    bob=6, period=2.4)
+lay("s02", "s02_8.svg", badge(330, 200, "8 ARMS", 64, "#ffd23f"), on_word="eight", bob=5)
+lay("s02", "s02_t.svg", pro_bubble(1450, 210, "ARMS, NOT TENTACLES!", 46), on_word="tentacles", bob=5, phase=1)
+ambient("s02", "rays", "bubbles", "motes")
 
-# s09 brains in the arms
-neur = ""
-for k in range(8):
-    for t in (0.35, 0.6, 0.85):
-        px, py = arm_pt(960, 330, 1.25, k, t)
-        neur += f'<circle cx="{px:.0f}" cy="{py:.0f}" r="26" fill="#ffd23f" opacity="0.35"/><circle cx="{px:.0f}" cy="{py:.0f}" r="9" fill="#fff6bf"/>'
-brain = ('<g transform="translate(960 250)"><path d="M-70 10 C -110 -40, -70 -90, -20 -75 C 0 -110, 60 -95, 65 -50 C 110 -40, 100 20, 55 30 '
-         'C 40 60, -30 60, -70 10 Z" fill="#ff9ecb" stroke="#7a1d4d" stroke-width="9"/><path d="M-10 -60 C -25 -30, 5 -20, -5 10 M30 -60 C 15 -30, 45 -10, 35 25" '
-         'stroke="#7a1d4d" stroke-width="7" fill="none" stroke-linecap="round"/></g>')
-save("s09.svg", scene(sea(9), sand(920), octopus(960, 330, 1.25), brain, neur,
-                      bubble(300, 230, "BIG BRAIN", size=56), bubble(1560, 640, "BRAINY ARMS!", size=56)))
+# ---------------------------------------------------------------- s04 three hearts: an x-ray scanner
+gid, gdef = radial([(0, "#1d5fb8", 1), (0.6, "#0d2e6b", 1), (1, "#07163d", 1)], cx=0.5, cy=0.45, r=0.75)
+grid = "".join(f'<path d="M{x} 0 V1080" stroke="#4fc3ff" stroke-width="2" opacity="0.12"/>' for x in range(0, 1920, 80))
+grid += "".join(f'<path d="M0 {y} H1920" stroke="#4fc3ff" stroke-width="2" opacity="0.12"/>' for y in range(0, 1080, 80))
+rings = "".join(f'<circle cx="960" cy="460" r="{r}" fill="none" stroke="#7fe0ff" stroke-width="4" opacity="{0.25 - r / 4000:.2f}"/>'
+                for r in (300, 420, 540))
+corners = "".join(f'<path d="{d}" stroke="#7fe0ff" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8"/>' for d in
+                  ("M90 200 V110 H180", "M1830 200 V110 H1740", "M90 820 V910 H180", "M1830 820 V910 H1740"))
+save("s04.svg", scene(gdef, f'<rect width="1920" height="1080" fill="url(#{gid})"/>', grid, rings, corners,
+                      pro_label(960, 95, "OCTOPUS X-RAY", 70, "#7fe0ff")))
+HB = {"bob": 10, "period": 3.4}
+octo_layer("s04", "s04_octo.svg", 960, 430, 1.05, palette="xray", face="happy", xray=True, spots=False, pose="float",
+           motion=dict(HB))
+gl, gldef = glow_filter(18, "#ff7aa2", 0.9)
+lay("s04", "s04_h1.svg", gldef + f'<g filter="url(#{gl})">{glossy_heart(860, 330, 0.4, "#ff7aa2")}{glossy_heart(1060, 330, 0.4, "#ff7aa2")}</g>',
+    pulse=0.12, pulse_period=0.95, anchor=[960 / 1920, 330 / 1080], **HB)
+gl2, gl2def = glow_filter(22, "#ff3b6b", 0.95)
+lay("s04", "s04_h2.svg", gl2def + f'<g filter="url(#{gl2})">{glossy_heart(960, 285, 0.6, "#ff3b6b")}</g>',
+    pulse=0.14, pulse_period=0.95, phase=0.15, anchor=[960 / 1920, 285 / 1080], **HB)
+lay("s04", "s04_l1.svg", pro_label(330, 300, "GILL HEART", 54, "#ffd23f") + arrow(470, 320, 800, 330, "#ffd23f", 10) +
+    pro_label(1590, 300, "GILL HEART", 54, "#ffd23f") + arrow(1450, 320, 1120, 330, "#ffd23f", 10), on_word="gill", **HB)
+lay("s04", "s04_l2.svg", pro_label(1560, 160, "BODY HEART", 58, "#ff9ec0") + arrow(1400, 175, 1050, 270, "#ff9ec0", 10),
+    on_word="third", **HB)
+ambient("s04", "motes")
 
-# s10 tasting with the arms
-cx, cy = 1450, 900
-save("s10.svg", scene(sea(10, 5), sand(900), rock(1450, 930, 420, 230, "#7b88a3"), crab(cx, cy - 175, 0.7),
-                      octopus(620, 330, 1.2, color="#7c5cff", belly="#d6ccff", outline="#2b1a6b", pupil=(18, 6),
-                              arms_to={6: ((1330 - 620) / 1.2, (640 - 330) / 1.2), 7: ((1380 - 620) / 1.2, (600 - 330) / 1.2)}),
-                      bubble(1000, 180, "YUM!", size=80), label(960, 90, "THE ARMS CAN TASTE!", 72)))
+# ---------------------------------------------------------------- s06 blood: a little science lab
+gid, gdef = linear([(0, "#6a5cff", 1), (1, "#2b1b7a", 1)])
+shelf = (f'<rect x="0" y="800" width="1920" height="280" fill="#3b2a8f"/><rect x="0" y="790" width="1920" height="26" fill="#8f7dff"/>')
 
-# s12 camouflage
-save("s12.svg", scene(grad_rect("#1a7fb8", "#0a3a66"), light_rays(5, 12), sand(880, "#c9b58f", "#a8946e"),
-                      rock(700, 930, 700, 420, "#8a8f9c"), rock(1450, 940, 600, 360, "#8a8f9c"),
-                      octopus(1020, 520, 0.9, color="#8f95a3", belly="#b9bdc8", outline="#4a4f5e", pupil=(0, 0), smile=False, spots=False),
-                      bubble(400, 230, "CAN YOU SEE ME?", size=60), label(960, 90, "OCTOPUS HIDING IN PLAIN SIGHT", 64)))
 
-# s13 skin cells
-dots = ""
-import random
-r = random.Random(13)
-cols = ["#ff7a5c", "#ffd23f", "#8a4b2a", "#c1121f", "#ffb703"]
-for i in range(70):
-    dots += f'<circle cx="{r.uniform(160, 1760):.0f}" cy="{r.uniform(200, 900):.0f}" r="{r.uniform(26, 70):.0f}" fill="{r.choice(cols)}" opacity="0.88" stroke="#5a1d1d" stroke-width="5"/>'
-save("s13.svg", scene(grad_rect("#f08fb0", "#d85d8a"), dots,
-                      panel(560, 40, 800, 150, "#ffffff", 30), label(960, 140, "SKIN FULL OF COLOR BALLOONS", 52, "#1b1d3a", "#ffffff"),
-                      arrow(240, 840, 520, 840, "#ffffff", 14), arrow(1680, 840, 1400, 840, "#ffffff", 14),
-                      label(960, 860, "THEY GROW AND SHRINK", 60)))
+def flask(cx, liquid, label):
+    lg, ldef = linear([(0, _shade(liquid, 0.25), 1), (1, _shade(liquid, -0.25), 1)])
+    body = f"M{cx - 60} 330 V470 C {cx - 250} 520, {cx - 250} 790, {cx} 790 C {cx + 250} 790, {cx + 250} 520, {cx + 60} 470 V330 Z"
+    liq = f"M{cx - 205} 600 C {cx - 120} 575, {cx + 120} 625, {cx + 205} 600 C {cx + 215} 720, {cx + 150} 786, {cx} 786 C {cx - 150} 786, {cx - 215} 720, {cx - 205} 600 Z"
+    return (ldef + f'<path d="{liq}" fill="url(#{lg})"/>'
+            f'<path d="{body}" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>'
+            f'<rect x="{cx - 78}" y="310" width="156" height="34" rx="14" fill="#ffffff" opacity="0.9"/>'
+            f'<path d="M{cx - 150} 560 C {cx - 175} 640, {cx - 150} 720, {cx - 100} 750" stroke="#ffffff" stroke-width="16" fill="none" opacity="0.5" stroke-linecap="round"/>'
+            f'<circle cx="{cx + 90}" cy="690" r="14" fill="#ffffff" opacity="0.5"/><circle cx="{cx + 40}" cy="730" r="8" fill="#ffffff" opacity="0.5"/>'
+            + pro_label(cx, 230, label, 64, "#ffffff"))
 
-# s16 squeezing through a tiny hole
-save("s16.svg", scene(sea(16), sand(920), f'<rect x="900" y="100" width="260" height="820" fill="#6c7a92" stroke="#2b3550" stroke-width="10"/>',
-                      '<ellipse cx="1030" cy="560" rx="70" ry="60" fill="#06182f" stroke="#2b3550" stroke-width="10"/>',
-                      octopus(450, 340, 1.1, color="#ef476f", belly="#ffc2d0", outline="#4a1630", pupil=(24, 0)),
-                      '<path d="M1000 560 q 90 -30 190 -10 q 130 25 220 -50" stroke="#4a1630" stroke-width="46" fill="none" stroke-linecap="round"/>'
-                      '<path d="M1000 560 q 90 -30 190 -10 q 130 25 220 -50" stroke="#ef476f" stroke-width="32" fill="none" stroke-linecap="round"/>'
-                      '<path d="M1000 575 q 90 20 200 40 q 120 20 200 60" stroke="#4a1630" stroke-width="46" fill="none" stroke-linecap="round"/>'
-                      '<path d="M1000 575 q 90 20 200 40 q 120 20 200 60" stroke="#ef476f" stroke-width="32" fill="none" stroke-linecap="round"/>',
-                      arrow(1030, 130, 1030, 480, "#ffd23f", 12), label(1030, 85, "TINY HOLE", 70, "#ffd23f"),
-                      label(1520, 260, "NO BONES!", 64), label(1520, 330, "SQUISH!", 64)))
 
-# s17 ink escape
-ink = "".join(f'<circle cx="{x}" cy="{y}" r="{rr}" fill="#1c1030" opacity="0.88"/>' for x, y, rr in
-              [(430, 420, 150), (330, 520, 130), (560, 560, 120), (250, 380, 90), (470, 300, 100), (640, 440, 80)])
-streaks = "".join(f'<path d="M{700 + k * 20} {250 + k * 120} h 220" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.6"/>' for k in range(4))
-save("s17.svg", scene(sea(17, 5), sand(930), kelp(1750, 940, 420), ink, streaks,
-                      octopus(1250, 400, 1.05, color="#06d6a0", belly="#c8fff0", outline="#08493a", flip=True, pupil=(-14, 0), smile=False, arm_len=0.8),
-                      bubble(960, 160, "WHOOSH!", size=84), label(960, 880, "INK CLOUD + JET ESCAPE", 56)))
+save("s06.svg", scene(gdef, f'<rect width="1920" height="1080" fill="url(#{gid})"/>', shelf,
+                      flask(520, "#e63950", "YOUR BLOOD"), flask(1400, "#2f7bff", "OCTOPUS BLOOD"),
+                      sparkle(960, 300, 30), sparkle(900, 420, 18), sparkle(1020, 520, 22)))
+lay("s06", "s06_d1.svg", glossy_drop(220, 520, 0.8, "#e63950", "#5a0f1c"), bob=14, period=3.0)
+lay("s06", "s06_d2.svg", glossy_drop(1700, 470, 0.8, "#2f7bff"), bob=14, period=3.0, phase=1.4)
 
-# s19 recap
-icons = (heart(300, 250, 0.9, "#ff3b5c") + drop(1620, 250, 0.9, "#2f7bff") + heart(300, 760, 0.0001) +
-         label(300, 400, "1 THREE HEARTS", 44) + label(1620, 400, "2 BLUE BLOOD", 44) +
-         label(300, 640, "3 ARM BRAINS", 44) + label(1620, 640, "4 HIDING SKILLS", 44) + label(960, 840, "5 NO BONES", 44))
-save("s19.svg", scene(sea(19), sand(930), octopus(960, 270, 1.15, color="#ff8c42", belly="#ffe0b5", outline="#5a2a05", squint=True),
-                      icons, kelp(110, 940, 360), kelp(1810, 940, 360)))
 
-# thumbnail: surprised octopus + blue drop
-save("thumb.svg", scene(grad_rect("#0b5fa8", "#06306b"), light_rays(5, 21, 0.14), bubbles(18, 21),
-                        octopus(960, 400, 1.05, color="#ff5d8f", belly="#ffc2d6", pupil=(0, 8), smile=False, eye_r=46),
-                        drop(1450, 800, 1.6, "#2f7bff")))
-print("art written to", OUT)
+def metal(cx, cy, name, col, ink):
+    mg, mdef = radial([(0, _shade(col, 0.6), 1), (0.6, col, 1), (1, _shade(col, -0.35), 1)], cx=0.35, cy=0.3, r=0.8)
+    return (mdef + f'<circle cx="{cx - 120}" cy="{cy}" r="44" fill="url(#{mg})" stroke="{ink}" stroke-width="7"/>'
+            f'<ellipse cx="{cx - 135}" cy="{cy - 16}" rx="14" ry="8" fill="#ffffff" opacity="0.7"/>' +
+            badge(cx + 40, cy, name, 50, "#ffffff", ink, w=250))
+
+
+lay("s06", "s06_m1.svg", metal(520, 880, "IRON", "#9aa3b5", "#2b3140"), on_word="iron", bob=4)
+lay("s06", "s06_m2.svg", metal(1400, 880, "COPPER", "#e08a4a", "#5a2a0c"), on_word="copper", bob=4, phase=1)
+octo_layer("s06", "s06_peek.svg", 1830, 760, 0.42, palette="teal", face="wink", pose="rest", motion={"bob": 8, "period": 2.8})
+ambient("s06", "bubbles", "sparkles")
+
+# ---------------------------------------------------------------- s09 brainy arms: deep, glowing water
+save("s09.svg", scene(reef_bg(9, 900, "#3a7fe0", "#1b4fb0", "#0b1f5e", "#2a5fb0", "#204f9e"),
+                      seaweed(140, 990, 520, color="#2b9e78"), sea_fan(1700, 960, 0.9, "#9a6bff"),
+                      coral_tree(380, 990, 0.8, "#ff6fb5", 8), ground_shadow(960, 930, 560, 60, 0.35)))
+BB = {"bob": 12, "period": 3.6}
+octo_layer("s09", "s09_octo.svg", 960, 380, 1.08, palette="pink", face="happy", pose="spread", brain=True, motion=dict(BB))
+lay("s09", "s09_n.svg", octo(960, 380, 1.08, pose="spread", neurons_only=True), twinkle=0.6, anchor=[0.5, 0.41], **BB)
+lay("s09", "s09_b1.svg", pro_bubble(330, 220, "BIG BRAIN", 56), on_word="brain", bob=5)
+lay("s09", "s09_b2.svg", pro_bubble(1580, 200, "BRAINY ARMS!", 56), on_word="arms", bob=5, phase=1)
+ambient("s09", "motes", "bubbles")
+
+# ---------------------------------------------------------------- s10 the arms can taste
+save("s10.svg", scene(reef_bg(10, 900), rock(1430, 960, 560, 330, "#7b88a3"), rock(1760, 970, 360, 220, "#6c7a92"),
+                      seaweed(1880, 990, 480), anemone(1210, 1000, 0.7, "#ff9f43"), brain_coral(220, 990, 0.7, "#ff8fab"),
+                      ground_shadow(560, 925, 520, 60, 0.3)))
+octo_layer("s10", "s10_octo.svg", 560, 420, 0.95, palette="purple", face="curious", pose="rest", look=(16, 6),
+           reach={7: ((1330 - 560) / 0.95, (690 - 420) / 0.95)}, motion={"bob": 6, "period": 3.4})
+lay("s10", "s10_crab.svg", crab(1420, 650, 0.75), bob=6, period=1.6, phase=0.4)
+lay("s10", "s10_yum.svg", pro_bubble(900, 170, "YUM, CRAB!", 60), on_word="taste", bob=5)
+ambient("s10", "rays", "bubbles")
+
+
+# ---------------------------------------------------------------- s12 camouflage: can you spot it?
+def mottled_rock(x, y, w, h, seed):
+    rr = random.Random(seed)
+    spots = "".join(f'<circle cx="{x + rr.uniform(-w * 0.4, w * 0.4):.0f}" cy="{y - rr.uniform(10, h * 0.85):.0f}" r="{rr.uniform(8, 26):.0f}" '
+                    f'fill="{rr.choice(["#6b675d", "#a39f93", "#b9b5aa", "#7d796e"])}" opacity="0.75"/>' for _ in range(36))
+    cid = f"rc{seed}"
+    path = (f'M{x - w / 2} {y} C {x - w / 2} {y - h * 0.9}, {x - w * 0.15} {y - h * 1.1}, {x + w * 0.1} {y - h} '
+            f'S {x + w / 2} {y - h * 0.5}, {x + w / 2} {y} Z')
+    return (f'<clipPath id="{cid}"><path d="{path}"/></clipPath><path d="{path}" fill="#8d8a80" stroke="#4a463d" stroke-width="9"/>'
+            f'<g clip-path="url(#{cid})">{spots}</g>')
+
+
+save("s12.svg", scene(reef_bg(12, 900, "#64d2ff", "#1f8fd0", "#0b4a93"), mottled_rock(960, 960, 900, 520, 1),
+                      mottled_rock(300, 975, 520, 300, 2), mottled_rock(1650, 975, 560, 330, 3),
+                      seaweed(1880, 990, 520), seaweed(60, 990, 480, color="#2fb36e"), anemone(560, 1010, 0.6),
+                      fish_school(1450, 250, 4, 0.36, "#ffd23f", seed=3, flip=True)))
+octo_layer("s12", "s12_camo.svg", 960, 600, 0.72, palette="camo", face="calm", pose="spread", spots=True, bumps=True,
+           motion={"bob": 3, "period": 4.0})
+lay("s12", "s12_color.svg", octo(960, 600, 0.72, palette="red", face="happy", pose="spread"),
+    fade=[1, 0, 0.22, 0.5], bob=3, period=4.0, anchor=[0.5, 0.6])
+lay("s12", "s12_q.svg", pro_bubble(400, 200, "CAN YOU SEE ME?", 56), on_word="spot", bob=5)
+ambient("s12", "rays", "bubbles")
+
+# ---------------------------------------------------------------- s13 skin under a magnifying glass
+gid, gdef = linear([(0, "#3ec6ff", 1), (1, "#1559b8", 1)])
+sg, sgdef = radial([(0, "#ffd0dc", 1), (1, "#f59ab4", 1)], cx=0.5, cy=0.5, r=0.6)
+rr = random.Random(13)
+small = "".join(f'<circle cx="{rr.uniform(600, 1320):.0f}" cy="{rr.uniform(160, 880):.0f}" r="{rr.uniform(8, 20):.0f}" '
+                f'fill="{rr.choice(["#c1121f", "#8a4b2a", "#ffb703", "#ff7a5c"])}" opacity="0.7"/>' for _ in range(90))
+cells = "".join(f'<circle cx="{x}" cy="{y}" r="44" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.25"/>'
+                for x in range(560, 1400, 76) for y in range(140, 920, 76))
+lens = (f'<clipPath id="lens"><circle cx="960" cy="520" r="380"/></clipPath>'
+        f'<g clip-path="url(#lens)"><rect x="560" y="120" width="800" height="800" fill="url(#{sg})"/>{cells}{small}</g>')
+frame_ = ('<path d="M1235 800 L1450 1015" stroke="#5a3a1e" stroke-width="70" stroke-linecap="round"/>'
+          '<path d="M1235 800 L1450 1015" stroke="#8a5a35" stroke-width="48" stroke-linecap="round"/>'
+          '<circle cx="960" cy="520" r="392" fill="none" stroke="#2b2f4a" stroke-width="40"/>'
+          '<circle cx="960" cy="520" r="392" fill="none" stroke="#c9d2ff" stroke-width="18"/>'
+          '<path d="M700 300 A 330 330 0 0 1 900 180" stroke="#ffffff" stroke-width="22" fill="none" opacity="0.55" stroke-linecap="round"/>')
+save("s13.svg", scene(gdef, f'<rect width="1920" height="1080" fill="url(#{gid})"/>', sgdef, light_rays(5, 13, 0.08),
+                      lens, frame_, pro_label(960, 85, "OCTOPUS SKIN, UP CLOSE", 62)))
+rr = random.Random(31)
+for k, (cx, cy) in enumerate([(820, 400), (1110, 360), (900, 660), (1150, 640), (980, 500)]):
+    col = ["#c1121f", "#ffb703", "#8a4b2a", "#ff7a5c", "#e85d04"][k]
+    dots = ""
+    for _ in range(4):
+        dx, dy, r_ = cx + rr.uniform(-80, 80), cy + rr.uniform(-70, 70), rr.uniform(26, 46)
+        dg, ddef = radial([(0, _shade(col, 0.45), 1), (0.7, col, 1), (1, _shade(col, -0.3), 1)], cx=0.38, cy=0.35, r=0.7)
+        dots += (ddef + f'<circle cx="{dx:.0f}" cy="{dy:.0f}" r="{r_:.0f}" fill="url(#{dg})" stroke="{_shade(col, -0.5)}" stroke-width="4"/>'
+                 f'<circle cx="{dx - r_ * 0.35:.0f}" cy="{dy - r_ * 0.35:.0f}" r="{r_ * 0.2:.0f}" fill="#ffffff" opacity="0.7"/>')
+    lay("s13", f"s13_c{k + 1}.svg", dots, breathe=0.3, period=2.2 + k * 0.35, phase=k * 0.7, anchor=[cx / 1920, cy / 1080])
+lay("s13", "s13_tag.svg", badge(340, 520, "COLOR BALLOONS", 44, "#ffd23f", w=440) +
+    arrow(560, 520, 680, 470, "#ffd23f", 10), on_word="balloons", bob=5)
+ambient("s13", "motes")
+
+# ---------------------------------------------------------------- s16 the great squeeze
+wall_path = "M1080 120 C 1040 300, 1100 700, 1060 990 L1260 990 C 1300 700, 1240 300, 1280 120 Z"
+wr = random.Random(16)
+wall_spots = "".join(f'<circle cx="{wr.uniform(1050, 1290):.0f}" cy="{wr.uniform(120, 990):.0f}" r="{wr.uniform(8, 24):.0f}" '
+                     f'fill="{wr.choice(["#6f6a7e", "#9c97a8", "#8a8496", "#7a7488"])}" opacity="0.8"/>' for _ in range(60))
+barnacles = "".join(f'<circle cx="{x}" cy="{y}" r="13" fill="#f2efe6" stroke="#5e5a6b" stroke-width="5"/><circle cx="{x}" cy="{y}" r="4" fill="#5e5a6b"/>'
+                    for x, y in [(1110, 300), (1240, 420), (1120, 760), (1230, 860), (1100, 880)])
+algae = "".join(f'<path d="M{x} 125 q -12 40 6 80" stroke="#3cc47c" stroke-width="12" fill="none" stroke-linecap="round"/>' for x in (1120, 1170, 1230))
+wall = (f'<clipPath id="wallc"><path d="{wall_path}"/></clipPath>'
+        f'<path d="{wall_path}" fill="#857f92" stroke="#2b3550" stroke-width="10"/>'
+        f'<g clip-path="url(#wallc)">{wall_spots}<path d="M1250 120 C 1290 300 1230 700 1260 990 L1300 990 V120Z" fill="#000" opacity="0.15"/></g>'
+        + barnacles + algae +
+        '<ellipse cx="1172" cy="540" rx="40" ry="52" fill="#06182f" stroke="#2b3550" stroke-width="10"/>'
+        '<ellipse cx="1162" cy="528" rx="18" ry="22" fill="#0e2a4f"/>')
+save("s16.svg", scene(reef_bg(16, 900), wall, seaweed(1500, 990, 460, color="#2fb36e"), coral_tree(1750, 990, 0.9, "#ff9f43", 3),
+                      brain_coral(220, 990, 0.6, "#ff8fab"), ground_shadow(640, 925, 520, 60, 0.3),
+                      fish(1560, 380, 0.75, "#ffd23f", flip=True)))
+octo_layer("s16", "s16_octo.svg", 580, 430, 0.95, palette="red", face="curious", pose="float", look=(18, 4),
+           reach={7: ((1138 - 700) / 0.95, (545 - 430) / 0.95)}, motion={"bob": 5, "period": 3.0, "move": [120, 0]})
+lay("s16", "s16_hole.svg", pro_label(1172, 400, "TINY HOLE!", 60, "#ffd23f") + arrow(1172, 420, 1172, 470, "#ffd23f", 10),
+    on_word="squeeze", bob=4)
+lay("s16", "s16_q.svg", badge(1560, 210, "QUARTER-SIZE!", 46, "#ffffff", w=420), on_word="quarter", bob=5)
+lay("s16", "s16_s.svg", pro_bubble(320, 180, "NO BONES!", 58), on_word="bones", bob=5, phase=1)
+ambient("s16", "rays", "bubbles")
+
+# ---------------------------------------------------------------- s17 ink + jet escape
+save("s17.svg", scene(reef_bg(17, 920, "#6fe3ff", "#1d9ad8", "#0b4a93"), seaweed(1820, 1000, 560), seaweed(1700, 1000, 460, color="#2fb36e"),
+                      coral_tree(150, 1000, 0.9, "#ff6fb5", 6), anemone(1300, 1010, 0.7, "#ffd23f")))
+lay("s17", "s17_fish.svg", fish(330, 470, 1.25, "#7ec8e3", "#d9f4ff") +
+    pro_bubble(330, 250, "WHERE DID IT GO?", 46), bob=8, period=2.8, on_word="confuse")
+ink = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#24133f" opacity="0.92"/>' for x, y, r in
+              [(700, 520, 170), (590, 610, 140), (820, 640, 130), (560, 470, 110), (760, 400, 120), (900, 520, 100), (650, 720, 90)])
+ink += "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#3d2466" opacity="0.6"/>' for x, y, r in [(660, 480, 60), (780, 600, 50)])
+lay("s17", "s17_ink.svg", ink, grow=[0.35, 1.15], fade=[0, 1, 0.05, 0.35], anchor=[720 / 1920, 560 / 1080], on_word="squirts")
+lines = "".join(f'<path d="M{980 + k * 30} {360 + k * 90} h -200" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.7"/>' for k in range(4))
+lay("s17", "s17_octo.svg", lines + octo(1180, 480, 0.8, palette="teal", face="surprised", pose="jet", rotate=62),
+    move=[330, -110], anchor=[1180 / 1920, 480 / 1080], bob=6, period=1.8)
+lay("s17", "s17_w.svg", pro_bubble(1010, 170, "WHOOSH!", 72), on_word="rocket", bob=5)
+ambient("s17", "bubbles", "rays")
+
+# ---------------------------------------------------------------- s19 recap
+save("s19.svg", scene(reef_bg(19), coral_tree(140, 990, 0.9, "#ff7a8a", 2), brain_coral(1780, 990, 0.7),
+                      seaweed(1880, 990, 460), anemone(470, 1010, 0.7), sea_fan(1450, 990, 0.8),
+                      ground_shadow(960, 905, 520, 60, 0.3)))
+octo_layer("s19", "s19_octo.svg", 960, 420, 0.95, palette="orange", face="joy", pose="float",
+           motion={"bob": 14, "period": 3.0, "sway": 3})
+items = [("hearts", 330, 230, "3 HEARTS", glossy_heart(0, 0, 0.32)), ("blood", 1590, 230, "BLUE BLOOD", glossy_drop(0, 0, 0.32)),
+         ("brainy", 330, 450, "BRAINY ARMS", None), ("hiding", 1590, 450, "COLOR MAGIC", None),
+         ("bendy", 330, 670, "NO BONES", None)]
+for k, (word, x, y, text, icon) in enumerate(items):
+    num = (f'<circle cx="{x - 210}" cy="{y}" r="44" fill="#ffffff" stroke="{INK}" stroke-width="7"/>'
+           f'<text x="{x - 210}" y="{y + 17}" font-family="Luckiest Guy" font-size="50" fill="{INK}" text-anchor="middle">{k + 1}</text>')
+    lay("s19", f"s19_i{k + 1}.svg", badge(x + 30, y, text, 46, ["#ffd23f", "#7fd8ff", "#ffb3d1", "#b9f6ca", "#ffcc80"][k], w=400) + num,
+        on_word=word, bob=5, phase=k * 0.6)
+ambient("s19", "sparkles", "bubbles", "rays")
+
+# ---------------------------------------------------------------- quiz pictures (shown beside the options)
+save("q1.svg", scene(reef_bg(21), octo(960, 430, 1.05, palette="pink", face="curious", pose="float", look=(-6, -10)),
+                     pro_label(700, 250, "?", 150, "#ffd23f"), pro_label(1230, 220, "?", 120, "#ffd23f")))
+save("q2.svg", scene(reef_bg(22, 900, "#8af5e4", "#1fb3c9", "#0b5e86"), octo(960, 430, 1.05, palette="purple", face="surprised", pose="spread"),
+                     pro_label(960, 120, "HARD OR SOFT?", 80, "#ffd23f")))
+sp = ('<rect x="952" y="0" width="16" height="1080" fill="#ffffff"/>')
+save("q3.svg", scene(f'<clipPath id="L"><rect width="960" height="1080"/></clipPath><clipPath id="R"><rect x="960" width="960" height="1080"/></clipPath>'
+                     f'<g clip-path="url(#L)">{ocean("#ffb3c7", "#ff6f9c", "#b0205a", 480)}'
+                     f'{glossy_heart(300, 520, 0.9)}{glossy_heart(480, 420, 0.9)}{glossy_heart(660, 520, 0.9)}</g>'
+                     f'<g clip-path="url(#R)">{reef_bg(23)}{crab(1680, 760, 0.9)}'
+                     f'{octo(1330, 420, 0.75, palette="purple", face="happy", reach={7: ((1610 - 1330) / 0.75, (700 - 420) / 0.75)})}</g>',
+                     sp, pro_label(480, 140, "3 HEARTS", 80), pro_label(1440, 140, "TASTY ARMS", 80)))
+
+# ---------------------------------------------------------------- fact cards (small framed pictures)
+save("c1.svg", scene(ocean("#ffd0dc", "#ff8fab", "#c2185b", 960), glossy_heart(640, 560, 1.1), glossy_heart(960, 470, 1.5),
+                     glossy_heart(1280, 560, 1.1), sparkle(400, 260, 40), sparkle(1520, 300, 34)))
+save("c2.svg", scene(ocean("#a8e6ff", "#2f9bff", "#0b3a8f", 960), glossy_drop(960, 560, 2.4), sparkle(640, 300, 44), sparkle(1300, 360, 34)))
+save("c3.svg", scene(ocean("#3a7fe0", "#1b4fb0", "#0b1f5e", 960), octo(960, 330, 0.95, palette="pink", face="joy", pose="spread", brain=True),
+                     octo(960, 330, 0.95, pose="spread", neurons_only=True)))
+save("c4.svg", scene(ocean("#64d2ff", "#1f8fd0", "#0b4a93"), mottled_rock(960, 1000, 1500, 760, 4),
+                     octo(960, 560, 0.9, palette="camo", face="wink", pose="spread", bumps=True)))
+save("c5.svg", scene(reef_bg(25), wall, octo(620, 430, 0.9, palette="red", face="happy", pose="float", look=(18, 0)),
+                     pro_label(620, 110, "SQUISH!", 90, "#ffd23f")))
+
+# ---------------------------------------------------------------- thumbnail
+tg, tgdef = radial([(0, "#9ff3ff", 1), (0.5, "#25a7ff", 1), (1, "#0a2f86", 1)], cx=0.47, cy=0.42, r=0.7)
+burst = "".join(f'<path d="M900 460 L{900 + math.cos(a) * 1600:.0f} {460 + math.sin(a) * 1600:.0f} L{900 + math.cos(a + 0.12) * 1600:.0f} {460 + math.sin(a + 0.12) * 1600:.0f} Z" fill="#ffffff" opacity="0.1"/>'
+                for a in [k * 0.4 for k in range(16)])
+save("thumb.svg", scene(tgdef, f'<rect width="1920" height="1080" fill="url(#{tg})"/>', burst, bubbles(20, 21),
+                        octo(880, 420, 1.3, palette="pink", face="surprised", pose="spread", reach={7: (300, 300)}),
+                        glossy_drop(1290, 800, 1.5), sparkle(1120, 700, 40), sparkle(1420, 640, 30), sparkle(1200, 980, 26)))
+
+with open(os.path.join(HERE, "layers.json"), "w") as f:
+    json.dump(LAYERS, f, indent=1)
+print("art written:", len(os.listdir(OUT)), "files")

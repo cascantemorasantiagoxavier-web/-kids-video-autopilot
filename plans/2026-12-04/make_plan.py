@@ -55,5 +55,16 @@ plan = {
              {"from": "s04", "narration": "Two hearts push blood past the gills, and one big heart feeds the body."},
              {"from": "s06", "narration": "And its blood is blue, because it carries oxygen with copper, not iron like ours!"},
              {"from": "s19", "narration": "So remember, an octopus is blue-blooded for real. An octopus has three hearts. Yes, three!"}]}}
+# moving parts and extra pictures from build_art.py
+LAY = json.load(open("plans/2026-12-04/layers.json"))
+ICONS = {"c1": "c1.svg", "c2": "c2.svg", "c3": "c3.svg", "c4": "c4.svg", "c5": "c5.svg"}
+QPICS = {"q1": "q1.svg", "q2": "q2.svg", "q3": "q3.svg"}
+for sc in scenes:
+    if sc["id"] in LAY:
+        sc.update({k: v for k, v in LAY[sc["id"]].items() if v})
+    if sc["id"] in ICONS:
+        sc["icon_svg"] = ICONS[sc["id"]]
+    if sc["id"] in QPICS:
+        sc["svg"] = QPICS[sc["id"]]
 json.dump(plan, open("plans/2026-12-04/plan.json", "w"), indent=1)
 print("words", sum(len(s["narration"].split()) for s in scenes))
