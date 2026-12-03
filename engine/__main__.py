@@ -6,6 +6,7 @@
   python -m engine stats                refresh data/stats.json from YouTube
   python -m engine doctor [--notify]    check every integration for real
   python -m engine retry DATE           give a failed day a fresh set of attempts
+  python -m engine rerender DATE        render a ready (not yet uploaded) day again
   python -m engine status               print the state of recent days
   python -m engine test-render          render the test fixture offline (tone instead of voice)
 """
@@ -82,6 +83,20 @@ def main(argv):
         from .pipeline import retry
         retry(args[0])
         commit(f"{args[0]}: retry")
+        return 0
+
+    if cmd == "rerender":
+        # render a produced-but-not-uploaded day again (e.g. after changing music or voice settings)
+        from .core import save_state
+        from .pipeline import tick
+        s = state()
+        d = s["days"].get(args[0])
+        if not d or d.get("video_id"):
+            print("only a day that is produced and not yet uploaded can be re-rendered")
+            return 1
+        d.update(status="planned", attempts={})
+        save_state(s)
+        tick()
         return 0
 
     if cmd == "status":

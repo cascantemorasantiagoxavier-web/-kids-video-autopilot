@@ -45,6 +45,13 @@ jobs:
       - name: Install dependencies
         run: pip install -q -r requirements.txt
 
+      - name: Reuse narration already synthesised (saves time on retries)
+        uses: actions/cache@v4
+        with:
+          path: build/tts_cache
+          key: tts-${{ github.run_id }}
+          restore-keys: tts-
+
       - name: Run the autopilot
         env:
           COMMAND: ${{ github.event.inputs.command || 'tick' }}

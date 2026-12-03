@@ -5,9 +5,15 @@
     "audience": "Kids aged 5 to 10 in the US, UK, Canada, Australia and every other English-speaking country",
     "made_for_kids": true,
     "category_id": "27",
-    "default_tags": ["kids", "for kids", "learning for kids", "fun facts for kids"]
+    "default_tags": [
+      "kids",
+      "for kids",
+      "learning for kids",
+      "fun facts for kids"
+    ]
   },
   "schedule": {
+    "start_date": "2026-12-03",
     "timezone": "America/Costa_Rica",
     "publish_time": "15:00",
     "plan_deadline": "11:30",
@@ -38,8 +44,8 @@
   },
   "music": {
     "enabled": true,
-    "bed_db_under_voice": -23,
-    "bed_db_alone": -14
+    "bed_db_under_voice": -14,
+    "bed_db_alone": -6
   },
   "shorts": {
     "enabled": true,

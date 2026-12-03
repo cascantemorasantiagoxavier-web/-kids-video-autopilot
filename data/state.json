@@ -60,14 +60,6 @@
    "short_duration": 24.9,
    "produced_at": "2026-12-03T04:59:55Z",
    "waiting_youtube": true
-  },
-  "2026-12-02": {
-   "date": "2026-12-02",
-   "status": "waiting_plan",
-   "attempts": {},
-   "errors": [],
-   "events": [],
-   "deadline_alerted": true
   }
  },
  "system": {

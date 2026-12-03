@@ -352,6 +352,8 @@ def tick():
 def deadline_check(s):
     today = today_local()
     cfg = config()["schedule"]
+    if today < cfg.get("start_date", today):
+        return
     if now() < local_time_on(today, cfg["plan_deadline"]):
         return
     d = s["days"].get(today)
