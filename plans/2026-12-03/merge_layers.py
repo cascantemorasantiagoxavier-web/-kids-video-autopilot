@@ -16,5 +16,7 @@ for sc in plan["scenes"]:
         sc["icon_svg"] = card_pics[sc["id"]]
     if sc["id"] in quiz_pics:
         sc["svg"] = quiz_pics[sc["id"]]
+for sc in plan["short"]["scenes"]:
+    sc["fit"] = "wide"  # split screens and side labels: keep the whole picture in the Short
 json.dump(plan, open(os.path.join(HERE, "plan.json"), "w"), indent=1, ensure_ascii=False)
 print("merged", sum(1 for s in plan["scenes"] if s.get("layers")), "animated scenes")

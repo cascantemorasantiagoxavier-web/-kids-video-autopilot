@@ -51,9 +51,9 @@ plan = {
  "scenes": scenes,
  "outro": {"heading": "See you tomorrow!", "subheading": "Stay curious!", "narration": "That's all for today. Stay curious, and see you tomorrow on Zoomy Facts!"},
  "short": {"title": "Octopus blood is BLUE?! #shorts", "description": "An octopus has three hearts and blue blood! A true ocean animal fact for kids.", "hook_text": "Octopus blood is BLUE?!",
-  "scenes": [{"from": "s01", "narration": "An octopus has three hearts. Yes, three!", "motion": "zoom_in"},
-             {"from": "s04", "narration": "Two hearts push blood past the gills, and one big heart feeds the body."},
-             {"from": "s06", "narration": "And its blood is blue, because it carries oxygen with copper, not iron like ours!"},
+  "scenes": [{"from": "s01", "fit": "wide", "narration": "An octopus has three hearts. Yes, three!", "motion": "zoom_in"},
+             {"from": "s04", "fit": "wide", "narration": "Two hearts push blood past the gills, and one big heart feeds the body."},
+             {"from": "s06", "fit": "wide", "narration": "And its blood is blue, because it carries oxygen with copper, not iron like ours!"},
              {"from": "s19", "fit": "wide", "narration": "So remember, an octopus is blue-blooded for real. An octopus has three hearts. Yes, three!"}]}}
 # moving parts and extra pictures from build_art.py
 LAY = json.load(open("plans/2026-12-04/layers.json"))

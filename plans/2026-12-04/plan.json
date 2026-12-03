@@ -756,15 +756,18 @@
   "scenes": [
    {
     "from": "s01",
+    "fit": "wide",
     "narration": "An octopus has three hearts. Yes, three!",
     "motion": "zoom_in"
    },
    {
     "from": "s04",
+    "fit": "wide",
     "narration": "Two hearts push blood past the gills, and one big heart feeds the body."
    },
    {
     "from": "s06",
+    "fit": "wide",
     "narration": "And its blood is blue, because it carries oxygen with copper, not iron like ours!"
    },
    {

@@ -139,8 +139,9 @@ characters: merge fragments with `uniq_ids()` (see `*_full.svg`).
 
 **Check it like a viewer:** composite frames at several moments of each scene (background + layers),
 look at every one, and fix overlaps, cut-off labels (the camera zooms up to 12 %, so keep labels
-~110 px inside the edges), and anything plain. In a Short the picture is 4:3; mark split screens and
-scenes with labels near the sides `"fit": "wide"`.
+~110 px inside the edges), and anything plain. A Short shows the whole 16:9 picture; a Short scene
+whose subject is centred with nothing important near the sides can use `"fit": "tall"` (a bigger
+4:3 crop).
 
 Rules the QA gate enforces: `viewBox="0 0 1920 1080"`, valid XML (write `&amp;`, never `&`), no
 `<image>`, no `<script>`, no external links, at most 10 layers. Also: keep faces and key details out

@@ -682,7 +682,8 @@
    {
     "from": "s01",
     "narration": "Did you know reindeer eyes change color?",
-    "motion": "zoom_in"
+    "motion": "zoom_in",
+    "fit": "wide"
    },
    {
     "from": "s04",
@@ -691,7 +692,8 @@
    },
    {
     "from": "s05",
-    "narration": "The blue mirror helps them see in the long, dark Arctic winter, when the sun hardly comes up."
+    "narration": "The blue mirror helps them see in the long, dark Arctic winter, when the sun hardly comes up.",
+    "fit": "wide"
    },
    {
     "from": "s17",

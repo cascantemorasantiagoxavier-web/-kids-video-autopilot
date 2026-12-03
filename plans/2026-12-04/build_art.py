@@ -60,8 +60,8 @@ octo_layer("s01", "s01_octo.svg", 960, 400, 1.05, palette="pink", face="happy", 
            motion={"bob": 16, "period": 3.6, "sway": 2.0})
 lay("s01", "s01_fish.svg", fish_school(450, 560, 5, 0.38, "#ffd23f", seed=4, spread=0.55), move=[200, -20], bob=8, period=2.6, phase=1)
 lay("s01", "s01_b1.svg", pro_bubble(330, 220, "3 HEARTS!", 58), on_word="three", bob=6, phase=0.5)
-lay("s01", "s01_b2.svg", pro_bubble(1590, 220, "BLUE BLOOD!", 58), on_word="blue", bob=6, phase=1.3)
-lay("s01", "s01_b3.svg", pro_bubble(1590, 520, "THINKING ARMS!", 52), on_word="arms", bob=6, phase=2.1)
+lay("s01", "s01_b2.svg", pro_bubble(1540, 220, "BLUE BLOOD!", 58), on_word="blue", bob=6, phase=1.3)
+lay("s01", "s01_b3.svg", pro_bubble(1520, 520, "THINKING ARMS!", 52), on_word="arms", bob=6, phase=2.1)
 ambient("s01", "rays", "bubbles", "motes")
 
 # ---------------------------------------------------------------- s02 meet the octopus: a kelp garden
@@ -239,7 +239,7 @@ octo_layer("s16", "s16_octo.svg", 580, 430, 0.95, palette="red", face="curious",
 lay("s16", "s16_hole.svg", pro_label(1172, 400, "TINY HOLE!", 60, "#ffd23f") + arrow(1172, 420, 1172, 470, "#ffd23f", 10),
     on_word="squeeze", bob=4)
 lay("s16", "s16_q.svg", badge(1560, 210, "QUARTER-SIZE!", 46, "#ffffff", w=420), on_word="quarter", bob=5)
-lay("s16", "s16_s.svg", pro_bubble(320, 180, "NO BONES!", 58), on_word="bones", bob=5, phase=1)
+lay("s16", "s16_s.svg", pro_bubble(430, 180, "NO BONES!", 58), on_word="bones", bob=5, phase=1)
 ambient("s16", "rays", "bubbles")
 
 # ---------------------------------------------------------------- s17 ink + jet escape

@@ -57,11 +57,17 @@ class Timeline:
         self.phrases += _phrases(words, at, 22 if self.vertical else 34, 5 if self.vertical else 7)
 
 
-def _sync_layers(s, words, lead):
-    """A layer with "on_word": "hearts" pops in when the narrator says that word (falls back to its pop time)."""
+def _sync_layers(s, words, lead, vertical=False):
+    """A layer with "on_word": "hearts" pops in when the narrator says that word (falls back to its pop time).
+    In a Short the narration is different, so word-timed layers simply pop in one after another at the start."""
+    k = 0
     for L in s.get("layers") or []:
         target = (L.get("on_word") or "").lower().strip()
         if not target:
+            continue
+        if vertical:
+            L["pop"] = round(0.25 + 0.12 * k, 3)
+            k += 1
             continue
         for wd in words:
             if re.sub(r"[^a-z0-9']", "", wd["text"].lower()).startswith(target):
@@ -134,7 +140,7 @@ def build(plan, date_iso, synth, vertical=False):
             a, w = synth(s["narration"])
             tl.add_voice(t + lead, a, w)
             s["end"] = t + lead + len(a) / SR + (0.35 if vertical else 0.6)
-            _sync_layers(s, w, lead)
+            _sync_layers(s, w, lead, vertical)
             if s.get("caption_title") or s["type"] == "card":
                 tl.sfx.append((t + 0.45, "pop", 0.22))
         for k in ("start", "end"):
@@ -356,7 +362,7 @@ def draw_quiz(tl, s, lt):
     return img
 
 
-VCARD = (1040, 800)  # the Short's picture: 4:3-ish so the art fills more of the phone
+VCARD = (1040, 800)  # a Short scene with "fit": "tall" shows a 4:3 crop; the default keeps the whole 16:9 picture
 
 
 def draw_vertical(tl, s, lt, plan):
@@ -368,7 +374,7 @@ def draw_vertical(tl, s, lt, plan):
     src = D.load_rgb(D.rasterize(key, 2160))
     dur = (s["end"] - s["start"]) + tl.T
     p = D.smooth(lt / dur)
-    cw, ch = (1040, 585) if s.get("fit") == "wide" else VCARD  # "wide": split screens and side labels stay whole
+    cw, ch = VCARD if s.get("fit") == "tall" else (1040, 585)  # "tall": a single centred subject fills more phone
     card = _kenburns(src, cw, ch, s.get("motion", "zoom_in"), p, s.get("focus")).convert("RGBA")
     _animate(card, s, lt, dur, p, cw, ch)
     card = card.convert("RGB")
