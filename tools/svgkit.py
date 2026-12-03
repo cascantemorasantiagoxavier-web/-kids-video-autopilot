@@ -205,3 +205,127 @@ def reindeer(x, y, s=1.0, eye_color="gold", flip=False, antler=1.0, walk=0, coat
 
 def calf(x, y, s=0.6, flip=False):
     return reindeer(x, y, s, flip=flip, antler=0.0, coat="#a26c42")
+
+
+# ---------------------------------------------------------------- underwater pieces (octopus video)
+def _bez(p0, p1, p2, p3, t):
+    u = 1 - t
+    return (u ** 3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t ** 3 * p3[0],
+            u ** 3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t ** 3 * p3[1])
+
+
+def water_bg(top="#1593d6", bottom="#06306b"):
+    return grad_rect(top, bottom)
+
+
+def light_rays(n=6, seed=3, opacity=0.10):
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        x = r.uniform(100, 1800)
+        w = r.uniform(60, 140)
+        out.append(f'<path d="M{x:.0f} 0 L{x + w:.0f} 0 L{x + w * 2.4 - 160:.0f} 1080 L{x - 140:.0f} 1080 Z" '
+                   f'fill="#ffffff" opacity="{opacity}"/>')
+    return "".join(out)
+
+
+def sand(y=900, color="#f2d8a0", shade="#d9b878"):
+    return (f'<path d="M0 {y} C 400 {y - 50} 800 {y + 30} 1200 {y - 20} S 1700 {y - 30} 1920 {y} V1080 H0Z" fill="{color}"/>'
+            f'<path d="M0 {y + 70} C 500 {y + 30} 900 {y + 100} 1400 {y + 50} S 1800 {y + 60} 1920 {y + 70} V1080 H0Z" fill="{shade}"/>')
+
+
+def bubbles(n=30, seed=5, y_min=0, y_max=1000):
+    r = random.Random(seed)
+    return "".join(f'<circle cx="{r.uniform(20, 1900):.0f}" cy="{r.uniform(y_min, y_max):.0f}" r="{r.uniform(5, 22):.0f}" '
+                   f'fill="#ffffff" opacity="0.18" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>' for _ in range(n))
+
+
+def kelp(x, y, h=420, color="#2e9e5b", s=1.0):
+    pts = f"M{x} {y} " + " ".join(f"Q {x + (60 if i % 2 else -60) * s:.0f} {y - h * (i + 0.5) / 4:.0f} {x} {y - h * (i + 1) / 4:.0f}" for i in range(4))
+    return (f'<path d="{pts}" stroke="#14452b" stroke-width="{30 * s + 8:.0f}" fill="none" stroke-linecap="round"/>'
+            f'<path d="{pts}" stroke="{color}" stroke-width="{30 * s:.0f}" fill="none" stroke-linecap="round"/>')
+
+
+def coral(x, y, s=1.0, color="#ff7a5c"):
+    arms = [(-70, -150), (0, -210), (70, -160), (-35, -100), (40, -105)]
+    out = ""
+    for dx, dy in arms:
+        out += f'<path d="M0 0 L{dx} {dy}" stroke="#7a2b1a" stroke-width="{44 * s + 8:.0f}" stroke-linecap="round" fill="none"/>'
+    for dx, dy in arms:
+        out += (f'<path d="M0 0 L{dx} {dy}" stroke="{color}" stroke-width="{44 * s:.0f}" stroke-linecap="round" fill="none"/>'
+                f'<circle cx="{dx}" cy="{dy}" r="{26 * s:.0f}" fill="{color}" stroke="#7a2b1a" stroke-width="7"/>')
+    return f'<g transform="translate({x} {y}) scale({s})">{out}</g>'
+
+
+def rock(x, y, w=300, h=180, color="#6c7a92"):
+    return (f'<path d="M{x - w / 2} {y} C {x - w / 2} {y - h * 0.9}, {x - w * 0.15} {y - h * 1.1}, {x + w * 0.1} {y - h} '
+            f'S {x + w / 2} {y - h * 0.5}, {x + w / 2} {y} Z" fill="{color}" stroke="#2b3550" stroke-width="8" stroke-linejoin="round"/>'
+            f'<path d="M{x - w * 0.25} {y - h * 0.55} q 40 -30 90 -10" stroke="#ffffff" stroke-opacity="0.3" stroke-width="8" fill="none" stroke-linecap="round"/>')
+
+
+def heart(x, y, s=1.0, color="#ff4d6d", beat=False):
+    return (f'<g transform="translate({x} {y}) scale({s})"><path d="M0 60 C -110 -10, -70 -90, 0 -45 C 70 -90, 110 -10, 0 60 Z" '
+            f'fill="{color}" stroke="#4a0d1d" stroke-width="9" stroke-linejoin="round"/>'
+            f'<ellipse cx="-34" cy="-22" rx="14" ry="9" fill="#ffffff" opacity="0.55" transform="rotate(-30 -34 -22)"/></g>')
+
+
+def drop(x, y, s=1.0, color="#d62839"):
+    return (f'<g transform="translate({x} {y}) scale({s})"><path d="M0 -90 C 55 -20, 70 20, 70 40 A 70 70 0 0 1 -70 40 C -70 20, -55 -20, 0 -90 Z" '
+            f'fill="{color}" stroke="#1b1d3a" stroke-width="9" stroke-linejoin="round"/>'
+            f'<ellipse cx="-26" cy="30" rx="12" ry="20" fill="#ffffff" opacity="0.5"/></g>')
+
+
+def crab(x, y, s=1.0, color="#ff6b3d"):
+    legs = "".join(f'<path d="M{sx * 40} 10 q {sx * 60} -10 {sx * 85} {20 + k * 12}" stroke="#7a2b12" stroke-width="12" fill="none" stroke-linecap="round"/>'
+                   for sx in (-1, 1) for k in range(3))
+    claws = "".join(f'<path d="M{sx * 70} -20 q {sx * 50} -40 {sx * 40} -85" stroke="#7a2b12" stroke-width="12" fill="none" stroke-linecap="round"/>'
+                    f'<circle cx="{sx * 105}" cy="-110" r="30" fill="{color}" stroke="#7a2b12" stroke-width="8"/>' for sx in (-1, 1))
+    return (f'<g transform="translate({x} {y}) scale({s})">{legs}{claws}<ellipse cx="0" cy="0" rx="85" ry="55" fill="{color}" stroke="#7a2b12" stroke-width="9"/>'
+            f'<circle cx="-28" cy="-48" r="13" fill="#fff" stroke="#7a2b12" stroke-width="5"/><circle cx="28" cy="-48" r="13" fill="#fff" stroke="#7a2b12" stroke-width="5"/>'
+            f'<circle cx="-28" cy="-48" r="6" fill="#14110f"/><circle cx="28" cy="-48" r="6" fill="#14110f"/></g>')
+
+
+def octopus(x, y, s=1.0, color="#e8517a", belly="#fbb4c8", flip=False, smile=True, curl=1.0, spots=True,
+            pupil=(0, 0), squint=False, arm_len=1.0, outline="#4a1630", eye_r=40, arms_to=None):
+    """Original cartoon octopus. (x, y) is the middle of its head. Arms hang below (~330 px * s)."""
+    sx = -s if flip else s
+    outl, fill, suck = [], [], []
+    for k in range(8):
+        bx = -135 + k * 38.6
+        side = -1 if bx < 0 else 1
+        w = (k % 4) / 3.0
+        p0 = (bx, 110)
+        p1 = (bx * 1.2, 220 * arm_len)
+        p2 = (bx * 1.9 + side * 40 * curl * (1 + (k % 2)), 270 * arm_len)
+        p3 = (bx * 2.05 + side * (110 + 40 * w) * curl, (330 + (k % 2) * 40 - 60 * w * curl) * arm_len)
+        if arms_to and k in arms_to:
+            p3 = arms_to[k]
+            p2 = ((p0[0] + p3[0]) / 2, (p0[1] + p3[1]) / 2 + 60)
+        n = 26
+        for i in range(n + 1):
+            t = i / n
+            px, py = _bez(p0, p1, p2, p3, t)
+            r = 30 - 21 * t
+            outl.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r + 7:.1f}"/>')
+            fill.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}"/>')
+            if i % 4 == 2 and 4 < i < n:
+                suck.append(f'<circle cx="{px:.1f}" cy="{py + 4:.1f}" r="{max(r * 0.42, 3):.1f}" fill="{belly}" opacity="0.95"/>')
+    mantle = (f'<ellipse cx="0" cy="-60" rx="175" ry="205" fill="{color}" stroke="{outline}" stroke-width="12"/>'
+              f'<ellipse cx="0" cy="-20" rx="150" ry="160" fill="{color}"/>')
+    dots = ""
+    if spots:
+        dots = "".join(f'<circle cx="{dx}" cy="{dy}" r="{r}" fill="{belly}" opacity="0.5"/>'
+                       for dx, dy, r in [(-70, -190, 18), (40, -215, 14), (95, -150, 20), (-120, -120, 14), (10, -140, 11), (-30, -95, 9)])
+    eyes = ""
+    for ex in (-72, 72):
+        if squint:
+            eyes += f'<path d="M{ex - eye_r} 40 Q {ex} {40 - eye_r} {ex + eye_r} 40" stroke="{outline}" stroke-width="10" fill="none" stroke-linecap="round"/>'
+        else:
+            eyes += (f'<circle cx="{ex}" cy="40" r="{eye_r}" fill="#ffffff" stroke="{outline}" stroke-width="8"/>'
+                     f'<circle cx="{ex + pupil[0]}" cy="{40 + pupil[1]}" r="{eye_r * 0.52:.1f}" fill="#14110f"/>'
+                     f'<circle cx="{ex + pupil[0] + eye_r * 0.2:.1f}" cy="{40 + pupil[1] - eye_r * 0.22:.1f}" r="{eye_r * 0.16:.1f}" fill="#ffffff"/>')
+    mouth = (f'<path d="M-34 100 Q 0 135 34 100" stroke="{outline}" stroke-width="9" fill="none" stroke-linecap="round"/>' if smile else
+             f'<ellipse cx="0" cy="108" rx="16" ry="20" fill="{outline}"/>')
+    cheeks = f'<ellipse cx="-118" cy="85" rx="24" ry="14" fill="#ff8fb0" opacity="0.7"/><ellipse cx="118" cy="85" rx="24" ry="14" fill="#ff8fb0" opacity="0.7"/>'
+    return (f'<g transform="translate({x} {y}) scale({sx} {s})"><g fill="{outline}">{"".join(outl)}</g>'
+            f'<g fill="{color}">{"".join(fill)}</g>{"".join(suck)}{mantle}{dots}{cheeks}{eyes}{mouth}</g>')

@@ -34,6 +34,8 @@ PROTECTED = ["disney", "pixar", "marvel", "elsa", "olaf", "mickey", "minnie", "b
              "baby shark", "pinkfong", "ms rachel", "blippi", "hello kitty", "sesame street", "elmo",
              "toy story", "minions", "shrek", "moana", "encanto", "harry potter", "star wars",
              "among us", "garten of banban", "labubu"]
+BLOOD_GORE = ["bleed", "wound", "injur", "gore", "gory", "bite", "bitten", "stab", "attack", "hurt", "pain\\b",
+              "scar\\b", "dead\\b", "death", "die\\b", "dying", "fight", "vampire", "monster"]
 UNSAFE = ["kill", "killed", "blood", "gun", "guns", "dead body", "murder", "suicide", "drugs", "alcohol",
           "beer", "sexy", "porn", "hate", "stupid", "idiot", "shut up", "creepy", "nightmare", "horror",
           "weapon", "knife", "bomb", "war crime", "smoking", "vape"]
@@ -270,6 +272,13 @@ def validate(date_iso, plan=None, history=None):
         if _contains(blob, term):
             errors.append(f"mentions '{term}' - third-party characters, shows, games and brands are off limits")
     for term in UNSAFE:
+        if term == "blood" and _contains(blob, term):
+            # Biology facts (blue octopus blood, red blood, hearts pumping blood) are fine for kids;
+            # blood next to gore or violence is not.
+            gore = [g for g in BLOOD_GORE if re.search(r"\b" + g, blob, re.I)]
+            if gore:
+                errors.append(f"contains 'blood' next to '{gore[0]}' - not suitable for a made-for-kids channel")
+            continue
         if _contains(blob, term):
             errors.append(f"contains '{term}' - not suitable for a made-for-kids channel")
     if re.search(r"\b(subscribe|comment below|like this video|smash that)\b", blob, re.I):
