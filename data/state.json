@@ -85,11 +85,34 @@
    "short_duration": 24.9,
    "produced_at": "2026-12-03T12:37:53Z",
    "waiting_youtube": true
+  },
+  "2026-12-04": {
+   "date": "2026-12-04",
+   "status": "planned",
+   "attempts": {},
+   "errors": [],
+   "events": [
+    {
+     "at": "2026-12-03T13:11:48Z",
+     "status": "planned"
+    }
+   ],
+   "plan_hash": "eef1a05359a5",
+   "plan_qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "estimated_seconds": 353,
+    "words": 882
+   },
+   "topic": "Five true octopus facts that sound fake: three hearts, blue blood, brainy arms, disguise and squeezing",
+   "title": "5 Octopus Facts That Sound Fake (But Are True)",
+   "format": "quiz"
   }
  },
  "system": {
   "last_tick": "2026-12-03T13:11:47Z",
   "youtube_connected": false
  },
- "updated": "2026-12-03T13:11:47Z"
+ "updated": "2026-12-03T13:11:48Z"
 }
