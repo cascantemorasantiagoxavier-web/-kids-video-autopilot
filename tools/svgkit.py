@@ -371,6 +371,15 @@ def linear(stops, x1=0, y1=0, x2=0, y2=1, units=None):
     return gid, f'<defs><linearGradient id="{gid}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"{u}>{st}</linearGradient></defs>'
 
 
+def uniq_ids(frag, prefix):
+    """Prefix every id (and its url(#..)/href references) so fragments from separate documents can be merged."""
+    import re as _re
+    ids = set(_re.findall(r'id="([^"]+)"', frag))
+    for i in sorted(ids, key=len, reverse=True):
+        frag = frag.replace(f'id="{i}"', f'id="{prefix}{i}"').replace(f"url(#{i})", f"url(#{prefix}{i})").replace(f'href="#{i}"', f'href="#{prefix}{i}"')
+    return frag
+
+
 def layer_doc(*parts):
     """A transparent 1920x1080 layer for engine/anim.py (no background rect)."""
     _uid[0] = 0
@@ -846,3 +855,224 @@ def _octo_face(P, face, look):
     }
     mouths["blink"] = mouths["happy"]
     return out + mouths.get(face, mouths["happy"])
+
+
+# ---------------------------------------------------------------- arctic world (pro)
+
+def arctic_sky(kind="night"):
+    stops = {"night": [(0, "#070d33", 1), (0.55, "#18287a", 1), (1, "#3f57b0", 1)],
+             "twilight": [(0, "#141f5c", 1), (0.5, "#4b3f9e", 1), (0.85, "#c27bc0", 1), (1, "#ffb3a7", 1)],
+             "day": [(0, "#45b8ff", 1), (0.7, "#a9e2ff", 1), (1, "#e6f7ff", 1)],
+             "fog": [(0, "#9fb3cf", 1), (1, "#e3ebf5", 1)],
+             "summer": [(0, "#3ab0ff", 1), (0.7, "#9fe0ff", 1), (1, "#e8fbff", 1)]}[kind]
+    gid, gdef = linear(stops)
+    return gdef + f'<rect width="{W}" height="{H}" fill="url(#{gid})"/>'
+
+
+def glow_stars(n=90, seed=1, y_max=620):
+    r = random.Random(seed)
+    out = ""
+    for _ in range(n):
+        x, y, s = r.uniform(0, W), r.uniform(0, y_max), r.uniform(1.4, 3.8)
+        out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{s * 3:.1f}" fill="#bcd6ff" opacity="0.12"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{s:.1f}" fill="#ffffff" opacity="{r.uniform(0.6, 1):.2f}"/>'
+    for _ in range(6):
+        out += sparkle(r.uniform(80, W - 80), r.uniform(40, y_max - 80), r.uniform(10, 18), "#ffffff")
+    return out
+
+
+def aurora_pro(y=230, colors=("#3dffb4", "#38c8ff", "#b98cff"), seed=2, opacity=0.85):
+    r = random.Random(seed)
+    bid, bdef = blur_filter(16)
+    out = bdef
+    for k, col in enumerate(colors):
+        gid, gdef = linear([(0, col, 0.0), (0.35, col, 0.9), (1, col, 0.0)])
+        yy = y + k * 60
+        d = f"M-50 {yy}"
+        for i in range(8):
+            d += f" C {i * 280 + 90:.0f} {yy - r.uniform(40, 120):.0f}, {i * 280 + 190:.0f} {yy + r.uniform(20, 100):.0f}, {i * 280 + 280:.0f} {yy + r.uniform(-30, 30):.0f}"
+        d2 = d + f" L 2000 {yy + 260} L -50 {yy + 260} Z"
+        out += gdef + f'<path d="{d2}" fill="url(#{gid})" opacity="{opacity - k * 0.15:.2f}" filter="url(#{bid})" transform="translate(0 -120)"/>'
+        out += f'<path d="{d}" stroke="{col}" stroke-width="10" fill="none" opacity="0.5" filter="url(#{bid})" transform="translate(0 -120)"/>'
+    return out
+
+
+def moon_pro(x=1620, y=170, r=70):
+    gid, gdef = radial([(0, "#fffbe6", 0.6), (1, "#fffbe6", 0)])
+    return (gdef + f'<circle cx="{x}" cy="{y}" r="{r * 3}" fill="url(#{gid})"/>'
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff6d0"/><circle cx="{x - r * 0.3}" cy="{y - r * 0.2}" r="{r * 0.18}" fill="#ecdca6"/>'
+            f'<circle cx="{x + r * 0.25}" cy="{y + r * 0.3}" r="{r * 0.12}" fill="#ecdca6"/>')
+
+
+def sun_pro(x=1600, y=200, r=100):
+    gid, gdef = radial([(0, "#fff7c2", 0.9), (0.4, "#ffe680", 0.4), (1, "#ffe680", 0)])
+    sg, sdef = radial([(0, "#fff9d6", 1), (1, "#ffc93c", 1)], cx=0.4, cy=0.4)
+    rays = "".join(f'<path d="M{x + math.cos(a) * r * 1.25:.0f} {y + math.sin(a) * r * 1.25:.0f} L{x + math.cos(a + 0.09) * r * 1.75:.0f} {y + math.sin(a + 0.09) * r * 1.75:.0f} L{x + math.cos(a - 0.09) * r * 1.75:.0f} {y + math.sin(a - 0.09) * r * 1.75:.0f} Z" fill="#ffd23f"/>'
+                   for a in [k * math.pi / 6 for k in range(12)])
+    return (gdef + sdef + f'<circle cx="{x}" cy="{y}" r="{r * 3}" fill="url(#{gid})"/>{rays}'
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#{sg})" stroke="#f0a500" stroke-width="7"/>')
+
+
+def snow_hills(y=760, far="#b9c8ef", near="#e9f0ff", shade="#c4d3f2", blur=True):
+    bid, bdef = blur_filter(4)
+    g1, d1 = linear([(0, _shade(far, 0.25), 1), (1, far, 1)])
+    g2, d2 = linear([(0, "#ffffff", 1), (1, near, 1)])
+    return (bdef + d1 + d2 +
+            f'<path d="M-50 {y} C 250 {y - 170}, 520 {y - 190}, 820 {y - 40} C 1050 {y - 170}, 1400 {y - 220}, 1980 {y - 30} V1100 H-50Z" fill="url(#{g1})" {"filter=" + chr(34) + "url(#" + bid + ")" + chr(34) if blur else ""}/>'
+            f'<path d="M-50 {y + 60} C 300 {y - 40}, 700 {y + 10}, 1000 {y + 50} S 1600 {y - 30}, 1980 {y + 40} V1100 H-50Z" fill="url(#{g2})"/>'
+            f'<path d="M1000 {y + 50} C 1300 {y + 80}, 1600 {y + 40}, 1980 {y + 40} V{y + 110} C 1600 {y + 120}, 1300 {y + 110}, 1000 {y + 50}Z" fill="{shade}" opacity="0.6"/>')
+
+
+def snowfield(y=850, seed=3, color="#f7fbff", shade="#d3e1f7"):
+    r = random.Random(seed)
+    gid, gdef = linear([(0, color, 1), (1, shade, 1)])
+    drifts = "".join(f'<ellipse cx="{r.uniform(0, W):.0f}" cy="{y + r.uniform(40, 200):.0f}" rx="{r.uniform(80, 200):.0f}" ry="{r.uniform(10, 22):.0f}" fill="#c7d7f2" opacity="0.5"/>' for _ in range(10))
+    glints = "".join(sparkle(r.uniform(0, W), y + r.uniform(30, 210), r.uniform(5, 10), "#ffffff") for _ in range(14))
+    return gdef + (f'<path d="M-20 {y} C 400 {y - 30}, 900 {y + 20}, 1300 {y - 10} S 1800 {y - 20}, 1940 {y} V1100 H-20Z" fill="url(#{gid})"/>' + drifts + glints)
+
+
+def pine_pro(x, y, s=1.0, color="#1f7a5c", snow=True):
+    dark, light = _shade(color, -0.35), _shade(color, 0.25)
+    out = f'<rect x="-14" y="-40" width="28" height="60" rx="6" fill="#6b4428"/>'
+    for k, (w, h, yy) in enumerate([(230, 170, -40), (190, 160, -150), (140, 150, -250), (90, 130, -340)]):
+        out += (f'<path d="M0 {yy - h} L{w / 2} {yy} L{-w / 2} {yy} Z" fill="{color}" stroke="{_shade(color, -0.55)}" stroke-width="6" stroke-linejoin="round"/>'
+                f'<path d="M0 {yy - h} L{w / 2} {yy} L0 {yy} Z" fill="{dark}" opacity="0.45"/>')
+        if snow:
+            out += (f'<path d="M{-w * 0.42:.0f} {yy - 6} q {w * 0.1:.0f} -26 {w * 0.2:.0f} -8 q {w * 0.12:.0f} -24 {w * 0.24:.0f} -6 q {w * 0.12:.0f} -22 {w * 0.22:.0f} -4 q {w * 0.1:.0f} -16 {w * 0.18:.0f} 2 Z" fill="#ffffff"/>'
+                    f'<path d="M-{h * 0.18:.0f} {yy - h + h * 0.3:.0f} L0 {yy - h} L{h * 0.18:.0f} {yy - h + h * 0.3:.0f} Z" fill="#ffffff"/>')
+    return f'<g transform="translate({x} {y}) scale({s})">{out}</g>'
+
+
+def lichen_pro(x, y, s=1.0):
+    r = random.Random(int(x + y))
+    out = ""
+    for _ in range(9):
+        dx, dy, rr = r.uniform(-60, 60), r.uniform(-30, 5), r.uniform(14, 28)
+        col = r.choice(["#c8e6a0", "#a8d08d", "#e3f2c1", "#9cc98a"])
+        out += f'<circle cx="{dx:.0f}" cy="{dy:.0f}" r="{rr:.0f}" fill="{col}" stroke="#5e7d4a" stroke-width="4"/>'
+        out += f'<circle cx="{dx - rr * 0.3:.0f}" cy="{dy - rr * 0.3:.0f}" r="{rr * 0.3:.0f}" fill="#ffffff" opacity="0.5"/>'
+    return f'<g transform="translate({x} {y}) scale({s})">{out}</g>'
+
+
+def tundra_summer(y=820):
+    g, gd = linear([(0, "#8fe07a", 1), (1, "#4fb05a", 1)])
+    r = random.Random(5)
+    flowers = "".join(f'<circle cx="{r.uniform(0, W):.0f}" cy="{y + r.uniform(30, 230):.0f}" r="{r.uniform(6, 11):.0f}" fill="{r.choice(["#ffffff", "#ffd23f", "#ff8fb0", "#c39bff"])}"/>' for _ in range(60))
+    return gd + (f'<path d="M-20 {y} C 400 {y - 40}, 900 {y + 20}, 1300 {y - 20} S 1800 {y - 20}, 1940 {y} V1100 H-20Z" fill="url(#{g})"/>' + flowers)
+
+
+# ---------------------------------------------------------------- the reindeer (pro)
+
+DEER = {
+    "brown": dict(coat="#9a6438", light="#c98f5c", dark="#6e4322", line="#3b2414", belly="#f1dcc2", mane="#fbf5ec", antler="#e3c79c"),
+    "light": dict(coat="#b5814f", light="#dcae7c", dark="#8a5a33", line="#45291a", belly="#f6e6cf", mane="#ffffff", antler="#ecd3ae"),
+    "dark": dict(coat="#7a4e2e", light="#a57048", dark="#54331c", line="#2c1a0e", belly="#e8d0b2", mane="#f6efe4", antler="#d9bb8e"),
+    "calf": dict(coat="#c08a58", light="#e2b585", dark="#93653d", line="#4a2e1a", belly="#fbebd6", mane="#ffffff", antler="#ecd3ae"),
+}
+DEER_EYES = {"gold": "#f4b400", "blue": "#2f7bff", "brown": "#6a3f1f"}
+
+
+def _antler_pro(P, s=1.0, far=False):
+    col = _shade(P["antler"], -0.18) if far else P["antler"]
+    line = P["line"]
+    main = "M0 0 C -6 -60, -36 -110, -28 -175 C -24 -210, -6 -232, 14 -250"
+    tines = ["M-14 -70 C -48 -80, -78 -104, -92 -140", "M-26 -128 C -56 -140, -70 -166, -68 -198",
+             "M-30 -175 C -48 -200, -50 -226, -40 -250", "M-6 -40 C 20 -60, 40 -64, 58 -60"]
+    out = ""
+    for d, w in [(main, 20)] + [(t, 14) for t in tines]:
+        out += f'<path d="{d}" stroke="{line}" stroke-width="{w + 9}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    for d, w in [(main, 20)] + [(t, 14) for t in tines]:
+        out += f'<path d="{d}" stroke="{col}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    if not far:
+        out += f'<path d="M-6 -20 C -10 -70, -30 -110, -26 -160" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.45" stroke-linecap="round"/>'
+    return f'<g transform="scale({s})">{out}</g>'
+
+
+def deer(x, y, s=1.0, coat="brown", eye="gold", glow=False, antlers=1.0, face="happy", pose="stand", flip=False,
+         shadow=True, look=(0, 0)):
+    """Original cute reindeer standing on (x, y), facing right. ~620 px long, ~700 px tall with antlers at s=1.
+    face: happy, blink, joy, surprised. pose: stand, walk, swim."""
+    P = DEER[coat] if isinstance(coat, str) else coat
+    line = P["line"]
+    bg_, bdef = radial([(0, P["light"], 1), (0.55, P["coat"], 1), (1, P["dark"], 1)], cx=0.4, cy=0.25, r=0.8)
+    hg, hdef = radial([(0, P["light"], 1), (0.6, P["coat"], 1), (1, P["dark"], 1)], cx=0.35, cy=0.3, r=0.8)
+    lg, ldef = linear([(0, P["coat"], 1), (1, P["dark"], 1)])
+    out = bdef + hdef + ldef
+    sx = -s if flip else s
+    g = ""
+    if shadow and pose != "swim":
+        g += ground_shadow(10, 8, 470, 46, 0.32, "#5a6f99")
+    legs_far, legs_near = "", ""
+    swing = {"stand": (0, 0, 0, 0), "walk": (14, -12, -14, 12), "swim": (0, 0, 0, 0)}[pose]
+    for k, (lx, far) in enumerate([(-120, True), (-82, False), (96, True), (132, False)]):
+        if pose == "swim":
+            break
+        rot = swing[k]
+        fill = f"url(#{lg})" if not far else _shade(P["dark"], -0.1)
+        leg = (f'<g transform="translate({lx} -205) rotate({rot})">'
+               f'<path d="M-30 0 C -32 60, -14 100, -15 150 C -15 168, -16 180, -16 186 L 15 186 C 15 176, 14 165, 14 150 C 14 100, 30 60, 28 0 Z" '
+               f'fill="{fill}" stroke="{line}" stroke-width="6" stroke-linejoin="round"/>'
+               f'<path d="M-15 112 C -6 106, 6 106, 14 112" stroke="{P["mane"]}" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.85"/>'
+               f'<path d="M-19 180 L-1 180 L-1 212 C -10 216, -18 214, -24 208 Z M1 180 L19 180 L24 208 C 18 214, 10 216, 1 212 Z" '
+               f'fill="#3b2a22" stroke="{line}" stroke-width="5" stroke-linejoin="round"/>'
+               f'<path d="M-14 188 L-12 204" stroke="#8a7464" stroke-width="4" stroke-linecap="round"/></g>')
+        if far:
+            legs_far += leg
+        else:
+            legs_near += leg
+    body_d = "M-190 -250 C -200 -330, -110 -350, 0 -340 C 110 -335, 170 -320, 180 -250 C 190 -180, 120 -150, 0 -150 C -110 -150, -185 -170, -190 -250 Z"
+    neck_d = "M70 -318 C 110 -400, 160 -455, 212 -472 L 302 -400 C 268 -362, 236 -292, 205 -222 Z"
+    body = (f'<path d="{body_d}" fill="{line}" stroke="{line}" stroke-width="16" stroke-linejoin="round"/>'
+            f'<path d="{neck_d}" fill="{line}" stroke="{line}" stroke-width="16" stroke-linejoin="round"/>'
+            f'<path d="{body_d}" fill="url(#{bg_})"/><path d="{neck_d}" fill="url(#{bg_})"/>'
+            f'<path d="M-130 -170 C -60 -150, 60 -150, 130 -175 C 100 -205, -100 -205, -130 -170 Z" fill="{P["belly"]}" opacity="0.9"/>'
+            f'<path d="M-140 -320 C -60 -345, 60 -342, 130 -322" stroke="{P["light"]}" stroke-width="10" fill="none" opacity="0.6" stroke-linecap="round"/>')
+    tail = (f'<path d="M-188 -280 C -230 -300, -235 -250, -200 -238 Z" fill="{P["mane"]}" stroke="{line}" stroke-width="6" stroke-linejoin="round"/>')
+    neck = ""
+    mane = ""
+    for mx, my, mr in [(266, -352, 30), (248, -322, 34), (230, -290, 35), (212, -256, 33), (228, -236, 26), (196, -228, 28), (250, -270, 26)]:
+        mane += f'<circle cx="{mx}" cy="{my}" r="{mr}" fill="{P["mane"]}"/>'
+    mane = (f'<g>{mane.replace("/>", " stroke=" + chr(34) + line + chr(34) + " stroke-width=" + chr(34) + "6" + chr(34) + "/>")}</g>'
+            f'<g>{mane}</g>')
+    # head
+    ex, ey = 252 + look[0], -452 + look[1]
+    eye_svg = ""
+    ec = DEER_EYES.get(eye, eye)
+    if face in ("blink", "joy"):
+        if face == "blink":
+            eye_svg = f'<path d="M{ex - 24} {ey + 2} Q {ex} {ey + 18} {ex + 24} {ey + 2}" stroke="{line}" stroke-width="7" fill="none" stroke-linecap="round"/>'
+        else:
+            eye_svg = f'<path d="M{ex - 24} {ey + 6} Q {ex} {ey - 22} {ex + 24} {ey + 6}" stroke="{line}" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    else:
+        ig, idef = radial([(0, _shade(ec, 0.55), 1), (0.65, ec, 1), (1, _shade(ec, -0.45), 1)], cx=0.5, cy=0.6, r=0.6)
+        rr = 30 if face != "surprised" else 33
+        gl = ""
+        if glow:
+            gg, ggdef = radial([(0, ec, 0.55), (0.5, ec, 0.18), (1, ec, 0)])
+            gl = ggdef + f'<circle cx="{ex}" cy="{ey}" r="{rr * 2.3}" fill="url(#{gg})"/>'
+        eye_svg = (gl + idef + f'<ellipse cx="{ex}" cy="{ey}" rx="{rr * 0.88:.0f}" ry="{rr}" fill="#ffffff" stroke="{line}" stroke-width="5"/>'
+                   f'<circle cx="{ex + 3}" cy="{ey + 3}" r="{rr * 0.68:.0f}" fill="url(#{ig})"/>'
+                   f'<circle cx="{ex + 4}" cy="{ey + 4}" r="{rr * 0.34:.0f}" fill="#120f1f"/>'
+                   f'<circle cx="{ex + 10}" cy="{ey - 6}" r="{rr * 0.2:.0f}" fill="#ffffff"/>'
+                   f'<circle cx="{ex - 5}" cy="{ey + 11}" r="{rr * 0.09:.0f}" fill="#ffffff"/>'
+                   f'<path d="M{ex - 18} {ey - 28} l -6 -12 M{ex - 4} {ey - 31} l -2 -13 M{ex + 10} {ey - 29} l 3 -12" stroke="{line}" stroke-width="4" stroke-linecap="round"/>')
+    mouth = {"happy": f'<path d="M318 -398 Q 335 -380 352 -396" stroke="{line}" stroke-width="6" fill="none" stroke-linecap="round"/>',
+             "joy": f'<path d="M312 -400 Q 335 -366 356 -398 Z" fill="#9b3a2a" stroke="{line}" stroke-width="5"/>',
+             "surprised": f'<ellipse cx="336" cy="-392" rx="10" ry="13" fill="#9b3a2a" stroke="{line}" stroke-width="5"/>'}
+    mouth["blink"] = mouth["happy"]
+    ant = ""
+    if antlers > 0:
+        ant = (f'<g transform="translate(205 -500) rotate(-8)">{_antler_pro(P, antlers, far=True)}</g>'
+               f'<g transform="translate(232 -505) rotate(14) scale(-1 1)">{_antler_pro(P, antlers)}</g>')
+    head = (ant +
+            f'<path d="M190 -500 C 150 -540, 140 -560, 150 -575 C 180 -560, 205 -535, 215 -505 Z" fill="{P["coat"]}" stroke="{line}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<path d="M192 -508 C 168 -535, 160 -548, 163 -557 C 182 -545, 198 -528, 205 -510 Z" fill="#f3b9a9"/>'
+            f'<path d="M185 -470 C 180 -520, 225 -540, 270 -525 C 320 -510, 365 -470, 372 -420 C 378 -380, 345 -360, 300 -365 C 250 -368, 192 -400, 185 -470 Z" fill="url(#{hg})" stroke="{line}" stroke-width="8"/>'
+            f'<path d="M295 -455 C 340 -455, 378 -430, 374 -400 C 370 -372, 340 -362, 305 -368 C 280 -372, 268 -395, 272 -420 C 276 -442, 282 -455, 295 -455 Z" fill="{P["belly"]}"/>'
+            f'<ellipse cx="356" cy="-428" rx="20" ry="15" fill="#3b2418"/><ellipse cx="350" cy="-433" rx="7" ry="4" fill="#ffffff" opacity="0.7"/>'
+            f'<ellipse cx="300" cy="-405" rx="18" ry="10" fill="#ff8f8f" opacity="0.5"/>'
+            f'<path d="M215 -505 C 240 -520, 270 -522, 295 -515" stroke="{P["light"]}" stroke-width="8" fill="none" opacity="0.6" stroke-linecap="round"/>'
+            + eye_svg + mouth.get(face, mouth["happy"]))
+    g += legs_far + legs_near + tail + body + neck + mane + head
+    if pose == "swim":
+        g = f'<g transform="translate(0 150)">{tail + body + neck + mane + head}</g>'
+    return out + f'<g transform="translate({x} {y}) scale({sx} {s})">{g}</g>'

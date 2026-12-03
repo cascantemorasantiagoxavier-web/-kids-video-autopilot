@@ -110,22 +110,42 @@ Read `skills/youtube-agent-skill/skills/yt-script/SKILL.md` and `hooks.json`.
 - Chapters: set `"chapter": "..."` on the scenes where a new section starts (the first scene
   included). The pipeline validates YouTube's rules (0:00 first, 3+, 10s+ each).
 
-## 5. Artwork (original SVG only)
+## 5. Artwork (original SVG only) - storybook quality, and it moves
 
-Every `illustration` scene needs `scenes/<id>.svg`. Use `tools/svgkit.py` (sky, stars, aurora,
-sun, moon, clouds, snow, hills, pines, fog, lichen, speech bubbles, labels, arrows, a reindeer)
-and extend it with new original pieces when a topic needs them (animals, planets, objects) - add
-them to svgkit.py so future videos reuse them. Rules the QA gate enforces: `viewBox="0 0 1920 1080"`,
-no `<image>`, no `<script>`, no external links. Style rules it cannot enforce:
+The owner asked for videos that look beautiful, "not ugly". The bar is the pro style of
+plans/2026-12-03 (reindeer) and plans/2026-12-04 (octopus): copy their build_art.py structure.
 
-- flat, bright, friendly; thick dark outlines on key shapes; big readable shapes;
-- keep faces and key details out of the bottom 180 px (captions live there) and away from the
-  top-left corner if you use `caption_title`;
-- text inside artwork: only short labels, font-family "Luckiest Guy" or "Poppins";
-- every illustration different: no two scenes with the same composition.
+**Style (svgkit "PRO STYLE" section):** soft gradients instead of flat fills (`radial`, `linear`),
+glossy highlights, a darker outline in the object's own hue (not pure black), depth haze and blur on
+far scenery (`far_reef`, `snow_hills`, `blur_filter`), soft ground shadows (`ground_shadow`), light
+(`ocean` rays, `moon_pro`/`sun_pro` glow, `aurora_pro`). Characters are cute: big glossy eyes with two
+highlights, lashes, blush, smiles. Ready pieces: `octo()` (palettes, faces, poses, reach, x-ray,
+brain, camouflage), `deer()` (coats, eye colours, glow, walk/swim, antlers on/off), `fish`,
+`fish_school`, `crab`, `coral_tree`, `brain_coral`, `sea_fan`, `anemone`, `seaweed`, `starfish`,
+`shell`, `pine_pro`, `lichen_pro`, `glossy_heart`, `glossy_drop`, `sparkle`, `pro_bubble`,
+`pro_label`, `badge`. Add at least one new reusable PRO piece every day (a new animal, object or
+place), built the same way.
 
-Write a small `plans/$TODAY/build_art.py` (see plans/2026-12-03/build_art.py) so the art is
-reproducible.
+**Living pictures (engine/anim.py):** draw the background as the scene `svg` and every character,
+bubble and label as a transparent layer (`layer_doc`) listed in the scene's `layers`. Each layer
+gets gentle motion: `bob`/`sway` for characters, `blink` (a closed-eyes copy) for every character
+with open eyes, `pulse` for hearts, `breathe` for things that grow and shrink, `move`/`grow`/`fade`
+for actions (an octopus escaping, a colour fading into camouflage), and `on_word` so bubbles and
+labels pop in exactly when the narrator says that word (`delay` staggers several). Add `ambient`
+effects: `rays`, `bubbles`, `motes` underwater; `snow`, `sparkles` outdoors in winter. Keep motion
+calm (the QA gate caps it). Write `layers.json` from build_art.py and merge it into plan.json
+(plans/2026-12-03/merge_layers.py). Quiz pictures and card icons need flat pictures that include the
+characters: merge fragments with `uniq_ids()` (see `*_full.svg`).
+
+**Check it like a viewer:** composite frames at several moments of each scene (background + layers),
+look at every one, and fix overlaps, cut-off labels (the camera zooms up to 12 %, so keep labels
+~110 px inside the edges), and anything plain. In a Short the picture is 4:3; mark split screens and
+scenes with labels near the sides `"fit": "wide"`.
+
+Rules the QA gate enforces: `viewBox="0 0 1920 1080"`, valid XML (write `&amp;`, never `&`), no
+`<image>`, no `<script>`, no external links, at most 10 layers. Also: keep faces and key details out
+of the bottom 180 px (captions), text only as short labels in "Luckiest Guy" or "Poppins", and no two
+scenes with the same composition.
 
 ## 6. The plan file
 

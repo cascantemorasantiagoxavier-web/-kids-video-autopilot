@@ -14,7 +14,8 @@ Layer keys (all optional except svg):
   pulse    0.05 = 5 % heartbeat            pulse_period  seconds (default 0.9)
   grow     [s0, s1] scale over the scene   move    [dx, dy] design px over the scene
   fade     [a0, a1] opacity over the scene, or [a0, a1, from, to] with from/to in 0..1 of the scene
-  twinkle  0..1 opacity flicker            pop     seconds: pops in (springy) at that time
+  twinkle  0..1 opacity flicker (twinkle_period, default 1.1 s)            pop     seconds: pops in (springy) at that time
+  on_word  pops in when the narrator says this word (+ delay seconds)
   blink    svg shown for 0.14 s every ~3.7 s (closed eyes)
   depth    parallax against the camera (1 = glued to the background, 1.15 = closer)
   phase    seconds, offsets the cycles so two layers never move in lockstep
@@ -109,7 +110,7 @@ def layer_state(L, lt, dur):
         q = D.smooth(D.clamp((lt / max(dur, 0.1) - t0) / max(t1 - t0, 1e-3)))
         alpha = a0 + (a1 - a0) * q
     if L.get("twinkle"):
-        alpha *= 1.0 - float(L["twinkle"]) * (0.5 + 0.5 * math.sin(2 * math.pi * (lt + ph) / 1.1))
+        alpha *= 1.0 - float(L["twinkle"]) * (0.5 + 0.5 * math.sin(2 * math.pi * (lt + ph) / float(L.get("twinkle_period", 1.1))))
     if L.get("pop") is not None:
         k = D.ease_out_back((lt - float(L["pop"])) / 0.45)
         if lt < float(L["pop"]):
@@ -134,8 +135,10 @@ def draw_layers(img, s, lt, dur, p, out_w, out_h, camera):
         src, ox, oy, k = li
         left, top, vw, vh = view(s.get("motion", "zoom_in"), p, s.get("focus"), out_w, out_h, camera,
                                  float(L.get("depth", 1.0)))
-        ax, ay = (L.get("anchor") or [0.5, 0.5])
-        ax, ay = ax * DW, ay * DH
+        if L.get("anchor"):
+            ax, ay = L["anchor"][0] * DW, L["anchor"][1] * DH
+        else:  # no anchor: grow, pop and sway around the layer's own centre
+            ax, ay = (ox + src.width / 2) / k, (oy + src.height / 2) / k
         N = np.array([[1 / k, 0, ox / k], [0, 1 / k, oy / k], [0, 0, 1.0]])
         c, si = math.cos(math.radians(ang)), math.sin(math.radians(ang))
         Lm = (np.array([[1, 0, ax + dx], [0, 1, ay + dy], [0, 0, 1.0]]) @

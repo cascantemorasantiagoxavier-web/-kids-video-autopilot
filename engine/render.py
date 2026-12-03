@@ -65,7 +65,7 @@ def _sync_layers(s, words, lead):
             continue
         for wd in words:
             if re.sub(r"[^a-z0-9']", "", wd["text"].lower()).startswith(target):
-                L["pop"] = round(lead + wd["start"], 3)
+                L["pop"] = round(lead + wd["start"] + float(L.get("delay", 0)), 3)
                 break
 
 
@@ -83,7 +83,7 @@ def build(plan, date_iso, synth, vertical=False):
             src.append({"type": "illustration", "svg": svg, "narration": s["narration"],
                         "motion": s.get("motion") or m.get("motion") or "zoom_in",
                         "layers": s.get("layers") or m.get("layers"), "ambient": s.get("ambient") or m.get("ambient"),
-                        "focus": s.get("focus") or m.get("focus")})
+                        "focus": s.get("focus") or m.get("focus"), "fit": s.get("fit")})
     else:
         tl = Timeline(cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"])
         src = [dict(s) for s in plan["scenes"]]
@@ -368,7 +368,7 @@ def draw_vertical(tl, s, lt, plan):
     src = D.load_rgb(D.rasterize(key, 2160))
     dur = (s["end"] - s["start"]) + tl.T
     p = D.smooth(lt / dur)
-    cw, ch = VCARD
+    cw, ch = (1040, 585) if s.get("fit") == "wide" else VCARD  # "wide": split screens and side labels stay whole
     card = _kenburns(src, cw, ch, s.get("motion", "zoom_in"), p, s.get("focus")).convert("RGBA")
     _animate(card, s, lt, dur, p, cw, ch)
     card = card.convert("RGB")

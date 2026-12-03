@@ -54,7 +54,7 @@ plan = {
   "scenes": [{"from": "s01", "narration": "An octopus has three hearts. Yes, three!", "motion": "zoom_in"},
              {"from": "s04", "narration": "Two hearts push blood past the gills, and one big heart feeds the body."},
              {"from": "s06", "narration": "And its blood is blue, because it carries oxygen with copper, not iron like ours!"},
-             {"from": "s19", "narration": "So remember, an octopus is blue-blooded for real. An octopus has three hearts. Yes, three!"}]}}
+             {"from": "s19", "fit": "wide", "narration": "So remember, an octopus is blue-blooded for real. An octopus has three hearts. Yes, three!"}]}}
 # moving parts and extra pictures from build_art.py
 LAY = json.load(open("plans/2026-12-04/layers.json"))
 ICONS = {"c1": "c1.svg", "c2": "c2.svg", "c3": "c3.svg", "c4": "c4.svg", "c5": "c5.svg"}

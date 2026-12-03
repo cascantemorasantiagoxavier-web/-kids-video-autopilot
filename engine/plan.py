@@ -142,15 +142,15 @@ def check_svg(path):
 
 AMBIENT = {"bubbles", "rays", "motes", "snow", "sparkles"}
 LAYER_KEYS = {"svg", "blink", "bob", "period", "sway", "anchor", "pulse", "pulse_period", "grow", "move", "fade",
-              "twinkle", "breathe", "pop", "on_word", "depth", "phase"}
+              "twinkle", "twinkle_period", "breathe", "pop", "on_word", "delay", "depth", "phase"}
 
 
 def check_layers(d, s):
     """Animated layers (engine/anim.py): safe SVGs, known keys, gentle motion only."""
     errs = []
     layers = s.get("layers") or []
-    if not isinstance(layers, list) or len(layers) > 8:
-        return ["layers must be a list of at most 8"]
+    if not isinstance(layers, list) or len(layers) > 10:
+        return ["layers must be a list of at most 10"]
     for k, L in enumerate(layers):
         if not isinstance(L, dict) or not L.get("svg"):
             errs.append(f"layer {k + 1} needs an svg")

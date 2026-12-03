@@ -92,14 +92,112 @@
     0.45
    ],
    "chapter": "Meet the reindeer",
-   "narration": "You could never find food in the dark for 3 months, but reindeer do it every winter. How? Their eyes even change color! Today you are going to discover five real reindeer superpowers. Some of them sound like magic, but every single one is true. Ready? Let's go to the top of the world!"
+   "narration": "You could never find food in the dark for 3 months, but reindeer do it every winter. How? Their eyes even change color! Today you are going to discover five real reindeer superpowers. Some of them sound like magic, but every single one is true. Ready? Let's go to the top of the world!",
+   "layers": [
+    {
+     "svg": "s01_aurora.svg",
+     "twinkle": 0.35,
+     "twinkle_period": 5.0,
+     "anchor": [
+      0.5,
+      0.2
+     ]
+    },
+    {
+     "svg": "s01_moon.svg",
+     "bob": 5,
+     "period": 5.0
+    },
+    {
+     "svg": "s01_deer.svg",
+     "anchor": [
+      0.3958333333333333,
+      0.6666666666666666
+     ],
+     "bob": 4,
+     "period": 4.2,
+     "sway": 0.6,
+     "blink": "s01_deer_blink.svg"
+    },
+    {
+     "svg": "s01_calf.svg",
+     "anchor": [
+      0.6979166666666666,
+      0.7731481481481481
+     ],
+     "bob": 6,
+     "period": 2.6,
+     "phase": 1
+    },
+    {
+     "svg": "s01_b.svg",
+     "on_word": "eyes",
+     "bob": 5
+    }
+   ],
+   "ambient": [
+    "snow",
+    "sparkles"
+   ]
   },
   {
    "id": "s02",
    "type": "illustration",
    "svg": "s02.svg",
    "motion": "still",
-   "narration": "Reindeer live in the Arctic, the cold land near the North Pole. Up there, summer is super strange. The sun stays in the sky all day and all night, for weeks and weeks! And winter is the opposite. The sun hardly comes up at all, and the days are dark and blue, like the moment just after sunset. So how do you find food when it's that dark? Reindeer have some amazing tricks."
+   "narration": "Reindeer live in the Arctic, the cold land near the North Pole. Up there, summer is super strange. The sun stays in the sky all day and all night, for weeks and weeks! And winter is the opposite. The sun hardly comes up at all, and the days are dark and blue, like the moment just after sunset. So how do you find food when it's that dark? Reindeer have some amazing tricks.",
+   "layers": [
+    {
+     "svg": "s02_sun.svg",
+     "sway": 6,
+     "period": 5,
+     "anchor": [
+      0.25,
+      0.24074074074074073
+     ],
+     "bob": 6
+    },
+    {
+     "svg": "s02_moon.svg",
+     "bob": 8,
+     "period": 4.5,
+     "anchor": [
+      0.75,
+      0.23148148148148148
+     ]
+    },
+    {
+     "svg": "s02_d1.svg",
+     "anchor": [
+      0.19791666666666666,
+      0.7731481481481481
+     ],
+     "bob": 4,
+     "period": 3.0,
+     "blink": "s02_d1_blink.svg"
+    },
+    {
+     "svg": "s02_d2.svg",
+     "anchor": [
+      0.7083333333333334,
+      0.7731481481481481
+     ],
+     "bob": 4,
+     "period": 3.4,
+     "phase": 1,
+     "blink": "s02_d2_blink.svg"
+    },
+    {
+     "svg": "s02_l1.svg",
+     "on_word": "summer",
+     "bob": 4
+    },
+    {
+     "svg": "s02_l2.svg",
+     "on_word": "winter",
+     "bob": 4
+    }
+   ]
   },
   {
    "id": "s03",
@@ -114,14 +212,72 @@
    "type": "illustration",
    "svg": "s04.svg",
    "motion": "zoom_in",
-   "narration": "At the back of a reindeer's eye, there is a special shiny layer that works like a tiny mirror. It's the reason animal eyes glow when you shine a flashlight at them at night. In summer, this mirror is gold. But scientists discovered something amazing. In winter, it turns deep blue! You would only see it if you shined a light into their eyes, but it really changes."
+   "narration": "At the back of a reindeer's eye, there is a special shiny layer that works like a tiny mirror. It's the reason animal eyes glow when you shine a flashlight at them at night. In summer, this mirror is gold. But scientists discovered something amazing. In winter, it turns deep blue! You would only see it if you shined a light into their eyes, but it really changes.",
+   "layers": [
+    {
+     "svg": "s04_e1.svg",
+     "breathe": 0.025,
+     "period": 3.6,
+     "anchor": [
+      0.2604166666666667,
+      0.5185185185185185
+     ]
+    },
+    {
+     "svg": "s04_e2.svg",
+     "breathe": 0.025,
+     "period": 3.6,
+     "phase": 1.8,
+     "anchor": [
+      0.7395833333333334,
+      0.5185185185185185
+     ]
+    },
+    {
+     "svg": "s04_l1.svg",
+     "on_word": "summer",
+     "bob": 4
+    },
+    {
+     "svg": "s04_l2.svg",
+     "on_word": "winter",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
   },
   {
    "id": "s05",
    "type": "illustration",
    "svg": "s05.svg",
    "motion": "pan_right",
-   "narration": "So why blue? The blue mirror helps reindeer catch more of the dim winter light. That way they can see much better in the long, blue twilight, so they can find their way and spot danger. Their eyesight gets a little less sharp, but it gets way better in the dark. That's a great trade when you live in the Arctic winter!"
+   "narration": "So why blue? The blue mirror helps reindeer catch more of the dim winter light. That way they can see much better in the long, blue twilight, so they can find their way and spot danger. Their eyesight gets a little less sharp, but it gets way better in the dark. That's a great trade when you live in the Arctic winter!",
+   "layers": [
+    {
+     "svg": "s05_deer.svg",
+     "anchor": [
+      0.3958333333333333,
+      0.6875
+     ],
+     "bob": 5,
+     "period": 1.6,
+     "move": [
+      180,
+      0
+     ],
+     "blink": "s05_deer_blink.svg"
+    },
+    {
+     "svg": "s05_l.svg",
+     "on_word": "find",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "snow"
+   ]
   },
   {
    "id": "s06",
@@ -136,13 +292,90 @@
    "type": "illustration",
    "svg": "s07.svg",
    "motion": "pan_left",
-   "narration": "When reindeer walk, you can hear a funny sound. Click, click, click! It comes from a stretchy tendon in their legs that snaps over a little bone with every step. Scientists think the clicking helps the herd stay together when it's foggy or snowing, and they can't see each other very well. It's like saying, I'm right here, follow me!"
+   "narration": "When reindeer walk, you can hear a funny sound. Click, click, click! It comes from a stretchy tendon in their legs that snaps over a little bone with every step. Scientists think the clicking helps the herd stay together when it's foggy or snowing, and they can't see each other very well. It's like saying, I'm right here, follow me!",
+   "layers": [
+    {
+     "svg": "s07_far.svg",
+     "anchor": [
+      0.21875,
+      0.6944444444444444
+     ],
+     "bob": 4,
+     "period": 1.5,
+     "move": [
+      140,
+      0
+     ],
+     "blink": "s07_far_blink.svg"
+    },
+    {
+     "svg": "s07_far2.svg",
+     "anchor": [
+      0.7708333333333334,
+      0.6944444444444444
+     ],
+     "bob": 4,
+     "period": 1.7,
+     "move": [
+      120,
+      0
+     ],
+     "phase": 0.7,
+     "blink": "s07_far2_blink.svg"
+    },
+    {
+     "svg": "s07_fog.svg",
+     "move": [
+      -160,
+      0
+     ]
+    },
+    {
+     "svg": "s07_near.svg",
+     "anchor": [
+      0.4479166666666667,
+      0.7129629629629629
+     ],
+     "bob": 5,
+     "period": 1.4,
+     "move": [
+      160,
+      0
+     ],
+     "phase": 0.3,
+     "blink": "s07_near_blink.svg"
+    },
+    {
+     "svg": "s07_c1.svg",
+     "on_word": "click",
+     "delay": 0.0,
+     "bob": 6,
+     "phase": 0
+    },
+    {
+     "svg": "s07_c2.svg",
+     "on_word": "click",
+     "delay": 0.45,
+     "bob": 6,
+     "phase": 1
+    },
+    {
+     "svg": "s07_c3.svg",
+     "on_word": "click",
+     "delay": 0.9,
+     "bob": 6,
+     "phase": 2
+    }
+   ],
+   "ambient": [
+    "snow"
+   ]
   },
   {
    "id": "s08",
    "type": "quiz",
    "question": "Why do reindeer go click when they walk?",
-   "svg": "s07.svg",
+   "svg": "s07_full.svg",
    "options": [
     "To stay together in fog",
     "To scare away snowflakes",
@@ -166,7 +399,33 @@
    "type": "illustration",
    "svg": "s10.svg",
    "motion": "zoom_in",
-   "narration": "In summer, the bottom of a reindeer's hoof has soft, spongy pads. They grip the wet, squishy ground, just like sneakers. But when winter comes, the pads shrink and get hard. That leaves a sharp edge around the hoof that grips the ice, so reindeer don't slip. They even use their hooves like shovels to dig through the snow and find their favorite winter food, a crunchy treat called lichen, also known as reindeer moss."
+   "narration": "In summer, the bottom of a reindeer's hoof has soft, spongy pads. They grip the wet, squishy ground, just like sneakers. But when winter comes, the pads shrink and get hard. That leaves a sharp edge around the hoof that grips the ice, so reindeer don't slip. They even use their hooves like shovels to dig through the snow and find their favorite winter food, a crunchy treat called lichen, also known as reindeer moss.",
+   "layers": [
+    {
+     "svg": "s10_h1.svg",
+     "bob": 6,
+     "period": 3.2
+    },
+    {
+     "svg": "s10_h2.svg",
+     "bob": 6,
+     "period": 3.2,
+     "phase": 1.6
+    },
+    {
+     "svg": "s10_l1.svg",
+     "on_word": "summer",
+     "bob": 4
+    },
+    {
+     "svg": "s10_l2.svg",
+     "on_word": "winter",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
   },
   {
    "id": "s11",
@@ -180,7 +439,7 @@
    "id": "s12",
    "type": "quiz",
    "question": "Which reindeer still have antlers in the middle of winter?",
-   "svg": "s13.svg",
+   "svg": "s13_full.svg",
    "options": [
     "Only the boys",
     "Only the girls",
@@ -196,7 +455,59 @@
    "type": "illustration",
    "svg": "s13.svg",
    "motion": "pan_right",
-   "narration": "Every year, reindeer antlers fall off and grow back again. The boys drop theirs in late fall, around November. But the girls keep their antlers all winter long, until their babies are born in the spring. Moms use their antlers to protect the little spots where they dug up food, so they and their calves can eat."
+   "narration": "Every year, reindeer antlers fall off and grow back again. The boys drop theirs in late fall, around November. But the girls keep their antlers all winter long, until their babies are born in the spring. Moms use their antlers to protect the little spots where they dug up food, so they and their calves can eat.",
+   "layers": [
+    {
+     "svg": "s13_dad.svg",
+     "anchor": [
+      0.171875,
+      0.7222222222222222
+     ],
+     "bob": 4,
+     "period": 3.6,
+     "blink": "s13_dad_blink.svg"
+    },
+    {
+     "svg": "s13_mom.svg",
+     "anchor": [
+      0.46875,
+      0.6944444444444444
+     ],
+     "bob": 4,
+     "period": 3.0,
+     "phase": 1,
+     "blink": "s13_mom_blink.svg"
+    },
+    {
+     "svg": "s13_calf.svg",
+     "anchor": [
+      0.8125,
+      0.7986111111111112
+     ],
+     "bob": 7,
+     "period": 2.2,
+     "phase": 0.5
+    },
+    {
+     "svg": "s13_l1.svg",
+     "on_word": "boys",
+     "bob": 4
+    },
+    {
+     "svg": "s13_l2.svg",
+     "on_word": "girls",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s13_mom_b.svg",
+     "on_word": "moms",
+     "bob": 6
+    }
+   ],
+   "ambient": [
+    "snow"
+   ]
   },
   {
    "id": "s14",
@@ -211,7 +522,53 @@
    "type": "illustration",
    "svg": "s15.svg",
    "motion": "zoom_out",
-   "narration": "A reindeer's thick coat has special hairs that are hollow, with air trapped inside, like tiny straws. That air keeps the cold out and the body heat in. And here's the fun part. The air also helps reindeer float! So when the herd needs to cross a river, they just swim across. They can swim about four to six miles an hour, and run up to fifty miles an hour!"
+   "narration": "A reindeer's thick coat has special hairs that are hollow, with air trapped inside, like tiny straws. That air keeps the cold out and the body heat in. And here's the fun part. The air also helps reindeer float! So when the herd needs to cross a river, they just swim across. They can swim about four to six miles an hour, and run up to fifty miles an hour!",
+   "layers": [
+    {
+     "svg": "s15_deer.svg",
+     "anchor": [
+      0.2916666666666667,
+      0.5925925925925926
+     ],
+     "bob": 10,
+     "period": 2.4,
+     "sway": 2,
+     "move": [
+      140,
+      0
+     ]
+    },
+    {
+     "svg": "s15_water.svg",
+     "bob": 6,
+     "period": 2.4,
+     "phase": 0.6
+    },
+    {
+     "svg": "s15_zoom.svg",
+     "on_word": "hollow",
+     "bob": 4
+    },
+    {
+     "svg": "s15_air.svg",
+     "on_word": "hollow",
+     "delay": 0.6,
+     "breathe": 0.04,
+     "period": 1.6,
+     "anchor": [
+      0.7760416666666666,
+      0.2962962962962963
+     ]
+    },
+    {
+     "svg": "s15_l.svg",
+     "on_word": "air",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
   },
   {
    "id": "s16",
@@ -233,7 +590,78 @@
    "svg": "s17.svg",
    "motion": "zoom_out",
    "chapter": "Recap",
-   "narration": "So let's remember the five reindeer superpowers. Eyes that turn blue in winter. Legs that go click. Hooves that work like snow boots. Antlers for the girls too. And a fluffy coat that floats. Reindeer really are built for life at the top of the world!"
+   "narration": "So let's remember the five reindeer superpowers. Eyes that turn blue in winter. Legs that go click. Hooves that work like snow boots. Antlers for the girls too. And a fluffy coat that floats. Reindeer really are built for life at the top of the world!",
+   "layers": [
+    {
+     "svg": "s17_aurora.svg",
+     "twinkle": 0.35,
+     "twinkle_period": 5.0
+    },
+    {
+     "svg": "s17_d1.svg",
+     "anchor": [
+      0.2916666666666667,
+      0.7546296296296297
+     ],
+     "bob": 4,
+     "period": 3.4,
+     "blink": "s17_d1_blink.svg"
+    },
+    {
+     "svg": "s17_d2.svg",
+     "anchor": [
+      0.5104166666666666,
+      0.7407407407407407
+     ],
+     "bob": 4,
+     "period": 3.0,
+     "phase": 1,
+     "blink": "s17_d2_blink.svg"
+    },
+    {
+     "svg": "s17_calf.svg",
+     "anchor": [
+      0.7291666666666666,
+      0.8194444444444444
+     ],
+     "bob": 6,
+     "period": 2.2
+    },
+    {
+     "svg": "s17_i1.svg",
+     "on_word": "eyes",
+     "bob": 4,
+     "phase": 0.0
+    },
+    {
+     "svg": "s17_i2.svg",
+     "on_word": "legs",
+     "bob": 4,
+     "phase": 0.5
+    },
+    {
+     "svg": "s17_i3.svg",
+     "on_word": "hooves",
+     "bob": 4,
+     "phase": 1.0
+    },
+    {
+     "svg": "s17_i4.svg",
+     "on_word": "antlers",
+     "bob": 4,
+     "phase": 1.5
+    },
+    {
+     "svg": "s17_i5.svg",
+     "on_word": "fluffy",
+     "bob": 4,
+     "phase": 2.0
+    }
+   ],
+   "ambient": [
+    "snow",
+    "sparkles"
+   ]
   }
  ],
  "outro": {
@@ -253,7 +681,8 @@
    },
    {
     "from": "s04",
-    "narration": "In summer, a shiny mirror at the back of their eyes is gold. But in winter, it turns deep blue!"
+    "narration": "In summer, a shiny mirror at the back of their eyes is gold. But in winter, it turns deep blue!",
+    "fit": "wide"
    },
    {
     "from": "s05",
@@ -261,7 +690,8 @@
    },
    {
     "from": "s17",
-    "narration": "So next time you see a reindeer in winter, remember: those eyes are secretly blue. Did you know reindeer eyes change color?"
+    "narration": "So next time you see a reindeer in winter, remember: those eyes are secretly blue. Did you know reindeer eyes change color?",
+    "fit": "wide"
    }
   ]
  }
