@@ -205,7 +205,8 @@
    "heading": "Superpower #1",
    "subheading": "Color-changing eyes",
    "chapter": "Superpower 1: Color-changing eyes",
-   "narration": "Superpower number one: color-changing eyes!"
+   "narration": "Superpower number one: color-changing eyes!",
+   "icon_svg": "c03.svg"
   },
   {
    "id": "s04",
@@ -285,7 +286,8 @@
    "heading": "Superpower #2",
    "subheading": "Legs that go click",
    "chapter": "Superpower 2: Clicking knees",
-   "narration": "Superpower number two: legs that go click!"
+   "narration": "Superpower number two: legs that go click!",
+   "icon_svg": "c06.svg"
   },
   {
    "id": "s07",
@@ -392,7 +394,8 @@
    "heading": "Superpower #3",
    "subheading": "Hooves like snow boots",
    "chapter": "Superpower 3: Snow-boot hooves",
-   "narration": "Superpower number three: hooves that change like snow boots!"
+   "narration": "Superpower number three: hooves that change like snow boots!",
+   "icon_svg": "c09.svg"
   },
   {
    "id": "s10",
@@ -433,7 +436,8 @@
    "heading": "Superpower #4",
    "subheading": "Antlers for girls too",
    "chapter": "Superpower 4: Antlers for girls",
-   "narration": "Superpower number four is all about antlers."
+   "narration": "Superpower number four is all about antlers.",
+   "icon_svg": "c11.svg"
   },
   {
    "id": "s12",
@@ -515,7 +519,8 @@
    "heading": "Superpower #5",
    "subheading": "A fur coat that floats",
    "chapter": "Superpower 5: Floating fur",
-   "narration": "And superpower number five: a fur coat that floats!"
+   "narration": "And superpower number five: a fur coat that floats!",
+   "icon_svg": "c14.svg"
   },
   {
    "id": "s15",

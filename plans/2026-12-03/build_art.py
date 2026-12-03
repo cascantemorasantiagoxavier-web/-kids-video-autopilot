@@ -222,6 +222,16 @@ ambient("s17", "snow", "sparkles")
 for sid in ("s07", "s13"):
     save(f"{sid}_full.svg", scene(*[uniq_ids(f, f"p{k}_") for k, f in enumerate(FULL[sid])]))
 
+# ---------------------------------------------------------------- superpower cards (small framed pictures)
+save("c03.svg", scene(arctic_sky("night"), glow_stars(60, 41), aurora_pro(260, seed=41), big_eye(960, 600, 230, "blue")))
+save("c06.svg", scene(arctic_sky("fog"), snow_hills(760, "#c3cfe3", "#f4f7fc", "#dbe4f1"), snowfield(860, 7, "#f4f7fc", "#dbe4f1"),
+                      deer(760, 990, 0.95, coat="light", pose="walk"), pro_bubble(1450, 300, "CLICK!", 90)))
+save("c09.svg", scene(arctic_sky("day"), snowfield(820), hoof_pro(960, 540, True)))
+save("c11.svg", scene(arctic_sky("day"), cloud(400, 180, 1.0), snow_hills(770, "#cfe0f7", "#ffffff", "#dbe7fa"), snowfield(860),
+                      deer(700, 1000, 1.0, coat="brown"), pro_label(1450, 300, "GIRLS TOO!", 96, "#ffb3d1")))
+save("c14.svg", scene(arctic_sky("summer"), tundra_summer(560), river, deer(760, 820, 0.95, pose="swim", face="joy", shadow=False),
+                      water_front, pro_label(1450, 300, "SPLASH!", 96, "#ffd23f")))
+
 # ---------------------------------------------------------------- thumbnail: the glowing blue winter eye, up close
 save("thumb.svg", scene(arctic_sky("night"), glow_stars(90, 31), aurora_pro(220, seed=31), snow_hills(820),
                         deer(240, 1430, 2.25, eye="blue", glow=True, face="surprised"),
