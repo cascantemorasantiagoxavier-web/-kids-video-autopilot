@@ -150,8 +150,13 @@ def _kenburns(src, out_w, out_h, motion, p, focus=None):
     if focus:
         cx = cx + (focus[0] - 0.5) * (1 - 1 / scale)
         cy = cy + (focus[1] - 0.5) * (1 - 1 / scale)
-    vw, vh = 1 / scale, (out_h / out_w) * (sw / sh) / scale  # view size in 0..1 units
-    vh = min(vh, 1.0)
+    # view size in 0..1 source units, keeping the output's aspect ratio (no stretching)
+    if out_w / out_h >= sw / sh:
+        vw = 1 / scale
+        vh = vw * (sw / sh) / (out_w / out_h)
+    else:
+        vh = 1 / scale
+        vw = vh * (sh / sw) * (out_w / out_h)
     cx = D.clamp(cx, vw / 2, 1 - vw / 2)
     cy = D.clamp(cy, vh / 2, 1 - vh / 2)
     x0, y0 = (cx - vw / 2) * sw, (cy - vh / 2) * sh
@@ -276,7 +281,8 @@ def draw_quiz(tl, s, lt):
                 alpha = 0.4
         panel = D.rounded_panel(w, h, 36, col + (255,), (255, 255, 255, 255), 6)
         tick = revealed and ans == i
-        txt = D.fit_text(f"{opts[i]}", "bold", w - 170, h - 20, 58, stroke_ratio=0.0, fill=(255, 255, 255), shadow=True)
+        txt = D.fit_text(f"{opts[i]}", "bold", w - 170, h - 20, 74 if h > 250 else 58, stroke_ratio=0.0,
+                         fill=(255, 255, 255), shadow=True)
         tile = panel.copy()
         badge_r = min(52, h // 2 - 12)
         bd = ImageDraw.Draw(tile)
@@ -315,7 +321,7 @@ def draw_vertical(tl, s, lt, plan):
     img = bg.copy()
     src = D.load_rgb(D.rasterize(key, 2160))
     dur = (s["end"] - s["start"]) + tl.T
-    card = _kenburns(src, 1000, 562, s.get("motion", "zoom_in"), D.smooth(lt / dur))
+    card = _kenburns(src, 1040, 585, s.get("motion", "zoom_in"), D.smooth(lt / dur))
     D.paste_center(img, D.rounded_image(card, 40, 10), W / 2, 900)
     if s["index"] == 0 and plan["short"].get("hook_text"):
         k = D.ease_out_back(lt / 0.4)

@@ -1,0 +1,268 @@
+{
+ "date": "2026-12-03",
+ "format": "fun_facts",
+ "topic": "Five real reindeer superpowers for surviving the Arctic winter",
+ "topic_key": "reindeer-winter-superpowers",
+ "research": {
+  "summary": "December is reindeer season for kids. Verified facts: the tapetum lucidum turns from gold in summer to deep blue in winter and makes the retina more sensitive in dim light, at some cost to sharpness (Stokkan et al. 2013, Proc R Soc B; UCL; National Geographic). A tendon slipping over a small bone in the foot makes a clicking sound that likely helps herds stay together in fog or snowstorms (Ohio State CFAES; San Diego Zoo). Hoof pads are soft and spongy in summer and shrink and harden in winter, exposing a sharp rim for ice grip and for digging to reach lichen (San Diego Zoo; Whipsnade Zoo; PBS). Reindeer are the only deer species where females grow antlers; males drop theirs around November, females keep them through winter until calves are born in spring and use them to defend feeding spots (PBS Nature; Britannica). Hollow guard hairs trap air for warmth and help them float; adults swim 4-6 mph and can run up to 50 mph (San Diego Zoo).",
+  "sources": [
+   {
+    "title": "Shifting mirrors: adaptive changes in retinal reflections to winter darkness in Arctic reindeer (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24174115/"
+   },
+   {
+    "title": "National Geographic: What color are reindeer eyes? Depends on the season",
+    "url": "https://www.nationalgeographic.com/animals/article/reindeer-eyes-color-change-season-uv"
+   },
+   {
+    "title": "San Diego Zoo Animals & Plants: Reindeer",
+    "url": "https://animals.sandiegozoo.org/node/182"
+   },
+   {
+    "title": "Ohio State CFAES: 8 tiny facts about reindeer",
+    "url": "https://cfaes.osu.edu/news/articles/8-tiny-facts-about-reindeer-click-plus-9th"
+   },
+   {
+    "title": "PBS Nature: Reindeer fact sheet",
+    "url": "https://www.pbs.org/wnet/nature/blog/reindeer-fact-sheet"
+   },
+   {
+    "title": "Britannica: Reindeer",
+    "url": "https://www.britannica.com/animal/reindeer"
+   }
+  ]
+ },
+ "hooks": [
+  "You could never find food in the dark for 3 months, but reindeer do it every winter. How?",
+  "Every winter, reindeer eyes turn from gold to blue, and you will never guess why they do it.",
+  "What if your eyes turned blue every winter so you could see in the dark? Reindeer eyes do exactly that.",
+  "Reindeer have 5 real superpowers, and you probably never knew that number 1 was even possible.",
+  "Why do reindeer eyes turn blue every winter? The answer is the first of 5 superpowers you never knew they had."
+ ],
+ "hook": "You could never find food in the dark for 3 months, but reindeer do it every winter. How?",
+ "titles": [
+  "5 Reindeer Superpowers Kids Never Knew",
+  "Reindeer Superpowers for Kids: 5 True Facts",
+  "5 Real Reindeer Superpowers (Number 1 Is Wild)",
+  "Why Reindeer Eyes Turn Blue + 4 More Reindeer Facts",
+  "The 5 Secret Superpowers of Real Reindeer",
+  "How Reindeer Survive 3 Dark Winter Months",
+  "Reindeer Eyes Change Color?! 5 Facts for Kids",
+  "Real Reindeer Facts for Kids in 6 Minutes",
+  "5 Ways Reindeer Beat the Arctic Winter",
+  "Do Girl Reindeer Have Antlers? 5 Reindeer Facts"
+ ],
+ "title": "5 Reindeer Superpowers Kids Never Knew",
+ "thumbnail_text": "EYES TURN BLUE?",
+ "thumbnail": {
+  "svg": "thumb.svg",
+  "text_side": "left",
+  "zoom": 1.0
+ },
+ "description": "Reindeer eyes really turn from gold to blue in winter! Discover 5 true reindeer superpowers for kids: color-changing eyes, clicking knees, snow-boot hooves, antlers for girls too, and a fur coat that floats.\nA fun animal science video for kids, with a quiz and a would-you-rather question.",
+ "tags": [
+  "reindeer facts for kids",
+  "reindeer",
+  "animal facts for kids",
+  "arctic animals",
+  "winter animals for kids",
+  "reindeer eyes",
+  "do female reindeer have antlers",
+  "christmas animals for kids",
+  "science for kids"
+ ],
+ "search_queries": [
+  "reindeer facts for kids",
+  "do reindeer eyes change color",
+  "do girl reindeer have antlers"
+ ],
+ "palette": {
+  "bg1": "#2B59FF",
+  "bg2": "#7B2FF7",
+  "accent": "#FFD23F"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "type": "illustration",
+   "svg": "s01.svg",
+   "motion": "zoom_in",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "chapter": "Meet the reindeer",
+   "narration": "You could never find food in the dark for 3 months, but reindeer do it every winter. How? Their eyes even change color! Today you are going to discover five real reindeer superpowers. Some of them sound like magic, but every single one is true. Ready? Let's go to the top of the world!"
+  },
+  {
+   "id": "s02",
+   "type": "illustration",
+   "svg": "s02.svg",
+   "motion": "still",
+   "narration": "Reindeer live in the Arctic, the cold land near the North Pole. Up there, summer is super strange. The sun stays in the sky all day and all night, for weeks and weeks! And winter is the opposite. The sun hardly comes up at all, and the days are dark and blue, like the moment just after sunset. So how do you find food when it's that dark? Reindeer have some amazing tricks."
+  },
+  {
+   "id": "s03",
+   "type": "card",
+   "heading": "Superpower #1",
+   "subheading": "Color-changing eyes",
+   "chapter": "Superpower 1: Color-changing eyes",
+   "narration": "Superpower number one: color-changing eyes!"
+  },
+  {
+   "id": "s04",
+   "type": "illustration",
+   "svg": "s04.svg",
+   "motion": "zoom_in",
+   "narration": "At the back of a reindeer's eye, there is a special shiny layer that works like a tiny mirror. It's the reason animal eyes glow when you shine a flashlight at them at night. In summer, this mirror is gold. But scientists discovered something amazing. In winter, it turns deep blue! You would only see it if you shined a light into their eyes, but it really changes."
+  },
+  {
+   "id": "s05",
+   "type": "illustration",
+   "svg": "s05.svg",
+   "motion": "pan_right",
+   "narration": "So why blue? The blue mirror helps reindeer catch more of the dim winter light. That way they can see much better in the long, blue twilight, so they can find their way and spot danger. Their eyesight gets a little less sharp, but it gets way better in the dark. That's a great trade when you live in the Arctic winter!"
+  },
+  {
+   "id": "s06",
+   "type": "card",
+   "heading": "Superpower #2",
+   "subheading": "Legs that go click",
+   "chapter": "Superpower 2: Clicking knees",
+   "narration": "Superpower number two: legs that go click!"
+  },
+  {
+   "id": "s07",
+   "type": "illustration",
+   "svg": "s07.svg",
+   "motion": "pan_left",
+   "narration": "When reindeer walk, you can hear a funny sound. Click, click, click! It comes from a stretchy tendon in their legs that snaps over a little bone with every step. Scientists think the clicking helps the herd stay together when it's foggy or snowing, and they can't see each other very well. It's like saying, I'm right here, follow me!"
+  },
+  {
+   "id": "s08",
+   "type": "quiz",
+   "question": "Why do reindeer go click when they walk?",
+   "svg": "s07.svg",
+   "options": [
+    "To stay together in fog",
+    "To scare away snowflakes",
+    "To sing a song"
+   ],
+   "answer": 0,
+   "countdown": 5,
+   "narration": "Quiz time! Why do reindeer make that clicking sound? Is it A, to stay together in fog? B, to scare away snowflakes? Or C, to sing a song? You have five seconds!",
+   "reveal": "It's A! The clicking helps the herd find each other when they can't see. Great job if you got it!"
+  },
+  {
+   "id": "s09",
+   "type": "card",
+   "heading": "Superpower #3",
+   "subheading": "Hooves like snow boots",
+   "chapter": "Superpower 3: Snow-boot hooves",
+   "narration": "Superpower number three: hooves that change like snow boots!"
+  },
+  {
+   "id": "s10",
+   "type": "illustration",
+   "svg": "s10.svg",
+   "motion": "zoom_in",
+   "narration": "In summer, the bottom of a reindeer's hoof has soft, spongy pads. They grip the wet, squishy ground, just like sneakers. But when winter comes, the pads shrink and get hard. That leaves a sharp edge around the hoof that grips the ice, so reindeer don't slip. They even use their hooves like shovels to dig through the snow and find their favorite winter food, a crunchy treat called lichen, also known as reindeer moss."
+  },
+  {
+   "id": "s11",
+   "type": "card",
+   "heading": "Superpower #4",
+   "subheading": "Antlers for girls too",
+   "chapter": "Superpower 4: Antlers for girls",
+   "narration": "Superpower number four is all about antlers."
+  },
+  {
+   "id": "s12",
+   "type": "quiz",
+   "question": "Which reindeer still have antlers in the middle of winter?",
+   "svg": "s13.svg",
+   "options": [
+    "Only the boys",
+    "Only the girls",
+    "No reindeer at all"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "Here's a tricky one. In the middle of winter, which reindeer still have antlers? A, only the boys. B, only the girls. Or C, no reindeer at all? Think fast!",
+   "reveal": "It's B, the girls! Reindeer are the only kind of deer where the girls grow antlers too."
+  },
+  {
+   "id": "s13",
+   "type": "illustration",
+   "svg": "s13.svg",
+   "motion": "pan_right",
+   "narration": "Every year, reindeer antlers fall off and grow back again. The boys drop theirs in late fall, around November. But the girls keep their antlers all winter long, until their babies are born in the spring. Moms use their antlers to protect the little spots where they dug up food, so they and their calves can eat."
+  },
+  {
+   "id": "s14",
+   "type": "card",
+   "heading": "Superpower #5",
+   "subheading": "A fur coat that floats",
+   "chapter": "Superpower 5: Floating fur",
+   "narration": "And superpower number five: a fur coat that floats!"
+  },
+  {
+   "id": "s15",
+   "type": "illustration",
+   "svg": "s15.svg",
+   "motion": "zoom_out",
+   "narration": "A reindeer's thick coat has special hairs that are hollow, with air trapped inside, like tiny straws. That air keeps the cold out and the body heat in. And here's the fun part. The air also helps reindeer float! So when the herd needs to cross a river, they just swim across. They can swim about four to six miles an hour, and run up to fifty miles an hour!"
+  },
+  {
+   "id": "s16",
+   "type": "quiz",
+   "question": "Would you rather have...",
+   "options": [
+    "Eyes that turn blue",
+    "Legs that go click"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "chapter": "Your turn",
+   "narration": "Now it's your turn to choose. Would you rather have eyes that turn blue in winter, or legs that go click when you walk?",
+   "reveal": "Ooh, both would be so cool. I think I would pick the blue eyes, so I could see in the dark!"
+  },
+  {
+   "id": "s17",
+   "type": "illustration",
+   "svg": "s17.svg",
+   "motion": "zoom_out",
+   "chapter": "Recap",
+   "narration": "So let's remember the five reindeer superpowers. Eyes that turn blue in winter. Legs that go click. Hooves that work like snow boots. Antlers for the girls too. And a fluffy coat that floats. Reindeer really are built for life at the top of the world!"
+  }
+ ],
+ "outro": {
+  "heading": "See you tomorrow!",
+  "subheading": "Stay curious!",
+  "narration": "That's all for today. Stay curious, and see you tomorrow for another amazing adventure!"
+ },
+ "short": {
+  "title": "Reindeer eyes turn BLUE in winter?! #shorts",
+  "description": "Real reindeer eyes change color with the seasons! A true animal fact for kids.",
+  "hook_text": "Reindeer eyes turn BLUE?!",
+  "scenes": [
+   {
+    "from": "s01",
+    "narration": "Did you know reindeer eyes change color?",
+    "motion": "zoom_in"
+   },
+   {
+    "from": "s04",
+    "narration": "In summer, a shiny mirror at the back of their eyes is gold. But in winter, it turns deep blue!"
+   },
+   {
+    "from": "s05",
+    "narration": "The blue mirror helps them see in the long, dark Arctic winter, when the sun hardly comes up."
+   },
+   {
+    "from": "s17",
+    "narration": "So next time you see a reindeer in winter, remember: those eyes are secretly blue. Did you know reindeer eyes change color?"
+   }
+  ]
+ }
+}

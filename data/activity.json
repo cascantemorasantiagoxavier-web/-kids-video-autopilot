@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "at": "2026-12-03T04:35:47Z",
+  "level": "info",
+  "message": "2026-01-01: building the timeline (voice for 6 scenes)"
+ },
+ {
+  "at": "2026-12-03T04:36:32Z",
+  "level": "info",
+  "message": "2026-01-01: rendering the vertical Short"
+ }
+]
