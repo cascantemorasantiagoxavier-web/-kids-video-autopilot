@@ -452,6 +452,13 @@ def render_video(tl, plan, out_dir, name, date_iso=None):
     step = int(math.ceil(n / slices))
     jobs = [(a, min(n, a + step), os.path.join(out_dir, f"{name}_slice{k:03d}.mp4"))
             for k, a in enumerate(range(0, n, step))]
+    # rasterise every picture once, before the workers start, so they only ever read finished files
+    for s in tl.scenes:
+        if s.get("svg_path"):
+            for w in ((1400, 2160) if tl.vertical else (tl.W * 2, 900)):
+                D.rasterize(s["svg_path"], w)
+        if s.get("icon_svg_path"):
+            D.rasterize(s["icon_svg_path"], 900)
     _JOB.update(tl=tl, plan=plan, crf=config()["video"]["crf"])
     t0 = time.time()
     ctx = mp.get_context("fork")

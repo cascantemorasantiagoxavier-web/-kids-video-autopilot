@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Autopilot · Centro de operaciones</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #070a14;
+  --panel: #0d1324;
+  --panel-2: #111a31;
+  --line: #1d2a4a;
+  --text-primary: #e9eefc;
+  --text-secondary: #8d9bc2;
+  --text-faint: #5b6890;
+  --accent: #38e8ff;
+  --accent-2: #a78bfa;
+  --series-1: #338ced;
+  --good: #0aac23;
+  --good-ink: #5be37a;
+  --warning: #d28e05;
+  --warning-ink: #ffc24a;
+  --critical: #eb6263;
+  --critical-ink: #ff8b8c;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text-primary); font: 14px/1.45 var(--sans); }
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px; opacity: .25;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%);
+}
+main { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 20px 20px 60px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.brand .core {
+  width: 38px; height: 38px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 35% 35%, #c6f7ff, var(--accent) 45%, #0b4f8a 100%);
+  box-shadow: 0 0 22px rgba(56,232,255,.55);
+  animation: breathe 3.2s ease-in-out infinite;
+}
+.brand .core::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid rgba(56,232,255,.35); }
+@keyframes breathe { 50% { box-shadow: 0 0 34px rgba(56,232,255,.85); transform: scale(1.04); } }
+.brand h1 { margin: 0; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+.brand small { display: block; color: var(--text-secondary); letter-spacing: .08em; font-size: 11px; text-transform: uppercase; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 12px; color: var(--text-secondary); font-family: var(--mono); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); }
+.dot.good { background: var(--good-ink); box-shadow: 0 0 10px var(--good-ink); }
+.dot.warning { background: var(--warning-ink); box-shadow: 0 0 10px var(--warning-ink); }
+.dot.critical { background: var(--critical-ink); box-shadow: 0 0 10px var(--critical-ink); }
+.dot.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
+.card { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; position: relative; overflow: hidden; }
+.card h2 { margin: 0 0 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.card h2 .tag { margin-left: auto; font-family: var(--mono); letter-spacing: 0; text-transform: none; color: var(--text-faint); font-weight: 500; }
+.span-8 { grid-column: span 8; } .span-4 { grid-column: span 4; } .span-6 { grid-column: span 6; } .span-12 { grid-column: span 12; } .span-3 { grid-column: span 3; }
+@media (max-width: 980px) { .span-8, .span-4, .span-6, .span-3 { grid-column: span 12; } }
+
+/* current production */
+.now { display: grid; grid-template-columns: 300px 1fr; gap: 18px; }
+@media (max-width: 720px) { .now { grid-template-columns: 1fr; } }
+.thumb { width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: #0a1020; border: 1px solid var(--line); object-fit: cover; display: block; }
+.thumb.empty { display: grid; place-items: center; color: var(--text-faint); font-family: var(--mono); font-size: 12px; }
+.now .date { font-family: var(--mono); color: var(--accent); font-size: 12px; }
+.now .title { font-size: 22px; font-weight: 800; margin: 4px 0 6px; line-height: 1.2; }
+.now .topic { color: var(--text-secondary); margin: 0 0 14px; }
+.stages { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 8px 0 12px; }
+@media (max-width: 720px) { .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stage { border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 10.5px; overflow-wrap: anywhere; hyphens: auto; color: var(--text-faint); background: rgba(255,255,255,.015); }
+.stage .ic { display: block; font-size: 16px; margin-bottom: 2px; filter: grayscale(1); opacity: .6; }
+.stage.done { color: var(--good-ink); border-color: rgba(10,172,35,.45); }
+.stage.done .ic { filter: none; opacity: 1; }
+.stage.active { color: var(--text-primary); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset, 0 0 18px rgba(56,232,255,.25); }
+.stage.active .ic { filter: none; opacity: 1; animation: pulse 1.4s infinite; }
+.stage.bad { color: var(--critical-ink); border-color: rgba(235,98,99,.6); }
+.bar { height: 8px; border-radius: 99px; background: #0a1124; border: 1px solid var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--series-1), var(--accent)); border-radius: 99px; transition: width .6s ease; }
+.detail { font-family: var(--mono); color: var(--text-secondary); font-size: 12px; margin-top: 8px; min-height: 18px; }
+.steps { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.steps span { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--text-faint); }
+.steps span.in_progress { color: var(--accent); border-color: var(--accent); }
+.steps span.success { color: var(--good-ink); }
+.steps span.failure { color: var(--critical-ink); border-color: var(--critical); }
+
+/* next publish */
+.count { font-family: var(--mono); font-size: 40px; font-weight: 700; letter-spacing: .02em; color: var(--text-primary); }
+.sub { color: var(--text-secondary); font-size: 12px; }
+.checks { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.checks li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 12px; align-items: start; }
+.checks li b { font-weight: 600; }
+.checks li .why { display: block; color: var(--text-faint); font-family: var(--mono); font-size: 11px; word-break: break-word; }
+.ok-ic { color: var(--good-ink); } .bad-ic { color: var(--critical-ink); } .warn-ic { color: var(--warning-ink); }
+
+/* KPI */
+.kpi .v { font-size: 30px; font-weight: 800; font-family: var(--mono); letter-spacing: -.01em; }
+.kpi .l { color: var(--text-secondary); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.kpi .d { color: var(--text-faint); font-size: 12px; font-family: var(--mono); margin-top: 2px; }
+.kpi svg { width: 100%; height: 34px; margin-top: 6px; display: block; }
+
+/* charts */
+.chart { position: relative; }
+.chart svg { width: 100%; height: 230px; display: block; }
+.chart .empty { height: 230px; display: grid; place-items: center; color: var(--text-faint); font-family: var(--mono); font-size: 12px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; padding: 20px; }
+.axis text { fill: var(--text-faint); font: 11px var(--mono); }
+.gridline { stroke: var(--line); stroke-width: 1; }
+.tip { position: absolute; pointer-events: none; background: #0b1226; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12px; min-width: 120px; opacity: 0; transition: opacity .12s; box-shadow: 0 8px 30px rgba(0,0,0,.4); z-index: 5; }
+.tip .tv { font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--text-primary); }
+.tip .tl { color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+.tip .tl::before { content: ""; width: 12px; height: 2px; background: var(--series-1); display: inline-block; }
+.tip .td { color: var(--text-faint); font-family: var(--mono); font-size: 11px; }
+
+/* table */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 10px; border-bottom: 1px solid rgba(29,42,74,.6); vertical-align: middle; }
+td.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+td.date { font-family: var(--mono); white-space: nowrap; color: var(--text-secondary); }
+th.num { text-align: right; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-family: var(--mono); padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.badge.good { color: var(--good-ink); border-color: rgba(10,172,35,.5); }
+.badge.warning { color: var(--warning-ink); border-color: rgba(210,142,5,.55); }
+.badge.critical { color: var(--critical-ink); border-color: rgba(235,98,99,.6); }
+.badge.info { color: var(--accent); border-color: rgba(56,232,255,.45); }
+.tablewrap { overflow-x: auto; }
+.mini-thumb { width: 72px; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #0a1020; display: block; }
+
+/* feed */
+.feed { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; }
+.feed li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(29,42,74,.6); font-size: 12.5px; }
+.feed .at { color: var(--text-faint); font-family: var(--mono); font-size: 11px; display: block; }
+.costs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.costs div { background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.costs b { display: block; font-family: var(--mono); font-size: 18px; }
+.costs span { color: var(--text-faint); font-size: 11px; }
+footer { color: var(--text-faint); font-size: 12px; margin-top: 18px; font-family: var(--mono); }
+.sr { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand">
+      <div class="core" aria-hidden="true"></div>
+      <div><h1>Kids Autopilot</h1><small>Centro de operaciones · Claude + GitHub Actions</small></div>
+    </div>
+    <span class="pill"><span class="dot" id="sysDot"></span><span id="sysText">Conectando…</span></span>
+    <span class="pill" id="clock">--:--</span>
+    <span class="pill" title="Última revisión del sistema">tick <span id="lastTick">—</span></span>
+  </header>
+
+  <section class="grid">
+    <article class="card span-8">
+      <h2>Producción en curso <span class="tag" id="nowTag"></span></h2>
+      <div class="now">
+        <div><div class="thumb empty" id="nowThumb">sin miniatura aún</div></div>
+        <div>
+          <div class="date" id="nowDate">—</div>
+          <div class="title" id="nowTitle">Esperando el plan de hoy</div>
+          <p class="topic" id="nowTopic"></p>
+          <div class="stages" id="stages"></div>
+          <div class="bar" aria-label="Progreso"><i id="nowBar"></i></div>
+          <div class="detail" id="nowDetail"></div>
+          <div class="steps" id="runSteps"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card span-4">
+      <h2>Próxima publicación</h2>
+      <div class="count" id="countdown">--:--:--</div>
+      <div class="sub" id="nextWhat">—</div>
+      <ul class="checks" id="checks"></ul>
+    </article>
+
+    <article class="card span-3 kpi"><div class="l">Suscriptores</div><div class="v" id="kSubs">—</div><div class="d" id="kSubsD"></div><svg id="sparkSubs" aria-hidden="true"></svg></article>
+    <article class="card span-3 kpi"><div class="l">Vistas del canal</div><div class="v" id="kViews">—</div><div class="d" id="kViewsD"></div><svg id="sparkViews" aria-hidden="true"></svg></article>
+    <article class="card span-3 kpi"><div class="l">Videos publicados</div><div class="v" id="kPub">—</div><div class="d" id="kPubD"></div></article>
+    <article class="card span-3 kpi"><div class="l">Shorts publicados</div><div class="v" id="kShorts">—</div><div class="d" id="kShortsD"></div></article>
+
+    <article class="card span-6">
+      <h2>Suscriptores en el tiempo <span class="tag">YouTube Data API</span></h2>
+      <div class="chart" id="chartSubs"></div>
+    </article>
+    <article class="card span-6">
+      <h2>Vistas por video <span class="tag">videos principales y Shorts</span></h2>
+      <div class="chart" id="chartViews"></div>
+    </article>
+
+    <article class="card span-8">
+      <h2>Historial de producción <span class="tag" id="histTag"></span></h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th></th><th>Fecha</th><th>Video</th><th>Estado</th><th class="num">Duración</th><th class="num">Vistas</th><th class="num">Me gusta</th><th class="num">% visto</th><th class="num">Subs</th></tr></thead>
+        <tbody id="hist"></tbody>
+      </table></div>
+    </article>
+
+    <article class="card span-4">
+      <h2>Errores y notificaciones</h2>
+      <ul class="feed" id="feed"></ul>
+      <h2 style="margin-top:16px">Consumo de hoy</h2>
+      <div class="costs">
+        <div><b id="cUnits">0</b><span>unidades API YouTube / <span id="cUnitsMax">10000</span></span></div>
+        <div><b id="cTts">0</b><span>caracteres de voz</span></div>
+        <div><b id="cRender">0</b><span>min de render</span></div>
+      </div>
+    </article>
+  </section>
+  <footer id="foot">Datos: repositorio · se actualiza solo cada 30 s</footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const host = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : null;
+  const pathRepo = location.pathname.split("/").filter(Boolean)[0];
+  const OWNER = host || "cascantemorasantiagoxavier-web";
+  const REPO = host && pathRepo ? pathRepo : "-kids-video-autopilot";
+  const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/`;
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}/`;
+  const REL = `https://github.com/${OWNER}/${REPO}/releases/download/`;
+  const TZ = "America/Costa_Rica";
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const fmt = n => n == null ? "—" : Number(n).toLocaleString("es-CR");
+  const S = { state: null, stats: null, activity: [], costs: {}, doctor: null, live: null, runs: [], config: null };
+
+  const STAGES = [
+    ["research", "🔎", "Investigación"], ["plan", "📝", "Guion y QA"], ["voice", "🎙️", "Voz"],
+    ["edit", "🎬", "Edición"], ["mix", "🎵", "Música"], ["qa", "✅", "Miniatura y QA"],
+    ["upload", "⬆️", "Subida"], ["live", "📺", "Publicado"]];
+  const STATUS = {
+    waiting_plan: ["Esperando plan", "info", 0], plan_rejected: ["Plan rechazado por QA", "critical", 1],
+    planned: ["Plan aprobado", "info", 2], producing: ["Produciendo", "info", 2], produced: ["Listo para subir", "info", 6],
+    uploaded: ["Subido · programado", "warning", 7], live: ["Publicado ✓", "good", 8], failed: ["Falló", "critical", -1],
+    locked_private: ["Privado (falta auditoría API)", "critical", 7], skipped: ["Omitido", "info", 0] };
+  const LIVE_STAGE = { research: 0, voice: 2, edit: 3, short: 3, mix: 4, thumbnail: 5, qa: 5, upload: 6, scheduled: 7, publishing: 7, live: 8 };
+
+  async function getJSON(url, fallback) {
+    try {
+      const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return fallback;
+      return await r.json();
+    } catch { return fallback; }
+  }
+
+  async function loadAll() {
+    const [state, stats, activity, costs, doctor, live, config] = await Promise.all([
+      getJSON(RAW + "data/state.json", null), getJSON(RAW + "data/stats.json", null), getJSON(RAW + "data/activity.json", []),
+      getJSON(RAW + "data/costs.json", {}), getJSON(RAW + "data/doctor.json", null), getJSON(RAW + "data/live.json", null),
+      getJSON(RAW + "config.json", null)]);
+    Object.assign(S, { state, stats, activity: activity || [], costs: costs || {}, doctor, live, config });
+    await loadRuns();
+    render();
+  }
+  async function loadRuns() {
+    const r = await getJSON(API + "actions/runs?per_page=6", null);
+    S.runs = r && r.workflow_runs ? r.workflow_runs : [];
+    const running = S.runs.find(x => x.status === "in_progress" && x.name === "Pipeline");
+    S.jobSteps = [];
+    if (running) {
+      const j = await getJSON(API + `actions/runs/${running.id}/jobs`, null);
+      S.jobSteps = j && j.jobs && j.jobs[0] ? j.jobs[0].steps : [];
+      S.runningUrl = running.html_url;
+    } else S.runningUrl = null;
+  }
+
+  function days() { return S.state ? Object.values(S.state.days || {}).sort((a, b) => a.date < b.date ? 1 : -1) : []; }
+
+  function currentDay() {
+    const ds = days();
+    if (S.live && S.live.date) { const d = ds.find(x => x.date === S.live.date); if (d && d.status !== "live") return d; }
+    return ds.find(d => !["live", "failed", "skipped"].includes(d.status)) || ds[0] || null;
+  }
+
+  function renderNow() {
+    const d = currentDay();
+    const st = $("stages"); st.replaceChildren();
+    let idx = d ? (STATUS[d.status] || ["", "", 0])[2] : 0;
+    const live = S.live && d && S.live.date === d.date ? S.live : null;
+    const freshLive = live && (Date.now() - new Date(live.at).getTime()) < 3 * 3600e3;
+    if (freshLive && LIVE_STAGE[live.stage] != null && d && !["produced", "uploaded", "live", "locked_private"].includes(d.status)) idx = LIVE_STAGE[live.stage];
+    if (d && d.status === "waiting_plan" && freshLive && live.stage === "research") idx = 0;
+    STAGES.forEach(([key, ic, label], i) => {
+      const c = el("div", "stage"); const s = el("span", "ic", ic); c.append(s, el("span", null, label));
+      if (d && d.status === "failed" && i === Math.max(0, idx)) c.classList.add("bad");
+      else if (i < idx || (d && d.status === "live")) c.classList.add("done");
+      else if (i === idx) c.classList.add("active");
+      st.append(c);
+    });
+    $("nowDate").textContent = d ? fmtDate(d.date) : "—";
+    $("nowTitle").textContent = d && d.title ? d.title : (freshLive && live.stage === "research" ? "Claude está investigando el tema de hoy…" : "Esperando el plan de hoy");
+    $("nowTopic").textContent = d && d.topic ? d.topic : "";
+    const [lab, tone] = d ? (STATUS[d.status] || [d.status, "info"]) : ["Sin actividad", "info"];
+    const tag = $("nowTag"); tag.replaceChildren(badge(lab, tone));
+    let pct = 0;
+    if (d && ["produced", "uploaded", "live", "locked_private"].includes(d.status)) pct = 100;
+    else if (freshLive && live.pct != null) pct = live.pct;
+    else pct = Math.max(0, idx) / 8 * 100;
+    $("nowBar").style.width = pct.toFixed(0) + "%";
+    let detail = freshLive ? `${live.detail || live.stage} · ${ago(live.at)}` : "";
+    if (d && d.status === "plan_rejected" && d.plan_qa) detail = "QA: " + (d.plan_qa.errors || []).slice(0, 2).join(" · ");
+    if (d && d.errors && d.errors.length && ["failed", "planned"].includes(d.status)) detail = "Último error: " + d.errors[d.errors.length - 1].message;
+    $("nowDetail").textContent = detail;
+    const th = $("nowThumb");
+    if (d && d.release) setThumb(th, REL + d.release + "/thumb.jpg"); else { th.replaceChildren(); th.className = "thumb empty"; th.textContent = "sin miniatura aún"; }
+    const rs = $("runSteps"); rs.replaceChildren();
+    (S.jobSteps || []).filter(s => !/^(Set up job|Post |Complete job)/.test(s.name)).forEach(s => {
+      rs.append(el("span", s.status === "in_progress" ? "in_progress" : (s.conclusion || ""), s.name));
+    });
+    if (S.runningUrl) { const a = el("a", null, "ver ejecución ↗"); a.href = S.runningUrl; a.target = "_blank"; a.rel = "noopener"; a.style.fontSize = "12px"; rs.append(a); }
+  }
+
+  function setThumb(node, url) {
+    if (node.tagName === "IMG" && node.dataset.src === url) return;
+    const img = new Image(); img.className = "thumb"; img.alt = "Miniatura"; img.dataset.src = url; img.id = node.id;
+    img.onerror = () => { const e = el("div", "thumb empty", "miniatura no disponible"); e.id = img.id; img.replaceWith(e); };
+    img.src = url; node.replaceWith(img);
+  }
+
+  function nextPublish() {
+    const cfg = S.config ? S.config.schedule : { publish_time: "15:00" };
+    const now = Date.now();
+    for (const d of days().slice().reverse()) {
+      if (d.publish_at && new Date(d.publish_at).getTime() > now) return { at: new Date(d.publish_at), what: d.title || d.date, sure: true };
+    }
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
+    const [h, m] = (cfg.publish_time || "15:00").split(":").map(Number);
+    let t = new Date(`${today}T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00-06:00`);
+    if (t.getTime() < now) t = new Date(t.getTime() + 86400e3);
+    return { at: t, what: "horario diario configurado", sure: false };
+  }
+
+  function renderNext() {
+    const n = nextPublish(); S.next = n;
+    $("nextWhat").textContent = `${n.sure ? "Programado: " : ""}${n.what} · ${n.at.toLocaleString("es-CR", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" })} (hora CR)`;
+    const ul = $("checks"); ul.replaceChildren();
+    const checks = S.doctor ? S.doctor.checks : [];
+    const yt = S.state && S.state.system ? S.state.system.youtube_connected : false;
+    const items = checks.length ? checks : [{ name: "Diagnóstico", ok: false, detail: "aún no se ha corrido el Doctor" }];
+    items.forEach(c => {
+      const li = el("li"); const optional = /ntfy|long uploads/i.test(c.name);
+      li.append(el("span", c.ok ? "ok-ic" : (optional ? "warn-ic" : "bad-ic"), c.ok ? "●" : (optional ? "◐" : "○")));
+      const t = el("div"); t.append(el("b", null, c.name), el("span", "why", c.detail)); li.append(t); ul.append(li);
+    });
+    if (S.doctor) { const li = el("li"); li.append(el("span", null, ""), el("span", "why", "revisado " + ago(S.doctor.at))); ul.append(li); }
+    const dot = $("sysDot"), txt = $("sysText");
+    const failed = days().some(d => ["failed", "locked_private", "plan_rejected"].includes(d.status) && d.date >= daysAgo(2));
+    const running = (S.runs || []).some(r => r.status === "in_progress");
+    dot.className = "dot " + (failed ? "critical" : !yt ? "warning" : "good") + (running ? " pulse" : "");
+    txt.textContent = failed ? "Requiere atención" : !yt ? "Produciendo · YouTube sin conectar" : running ? "Trabajando" : "Operativo";
+    const lt = S.state && S.state.system && S.state.system.last_tick;
+    $("lastTick").textContent = lt ? ago(lt) : "—";
+  }
+
+  function tickClock() {
+    $("clock").textContent = new Date().toLocaleTimeString("es-CR", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " CR";
+    if (S.next) {
+      let s = Math.max(0, Math.floor((S.next.at.getTime() - Date.now()) / 1000));
+      const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
+      $("countdown").textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+  }
+
+  function renderKPIs() {
+    const ch = S.stats && S.stats.channel ? S.stats.channel : null;
+    const series = ch && ch.series ? ch.series : [];
+    $("kSubs").textContent = ch ? fmt(ch.subscribers) : "—";
+    $("kViews").textContent = ch ? fmt(ch.views) : "—";
+    const delta = (k) => {
+      if (series.length < 2) return "";
+      const last = series[series.length - 1][k]; const dayAgo = series.find(p => new Date(p.at).getTime() > Date.now() - 86400e3) || series[0];
+      const dd = last - dayAgo[k]; return (dd >= 0 ? "+" : "") + fmt(dd) + " en 24 h";
+    };
+    $("kSubsD").textContent = ch ? delta("subscribers") : "conecta YouTube para ver datos";
+    $("kViewsD").textContent = ch ? delta("views") : "";
+    spark($("sparkSubs"), series.map(p => p.subscribers));
+    spark($("sparkViews"), series.map(p => p.views));
+    const ds = days();
+    const pub = ds.filter(d => d.status === "live").length, up = ds.filter(d => d.video_id).length;
+    $("kPub").textContent = fmt(pub); $("kPubD").textContent = `${up} subidos · ${ds.filter(d => d.status === "produced").length} listos`;
+    const sl = ds.filter(d => d.short_status === "live").length;
+    $("kShorts").textContent = fmt(sl); $("kShortsD").textContent = `${ds.filter(d => d.short_id).length} subidos`;
+  }
+
+  function spark(svg, vals) {
+    svg.replaceChildren(); vals = vals.filter(v => v != null);
+    if (vals.length < 2) return;
+    const w = 200, h = 34, mn = Math.min(...vals), mx = Math.max(...vals), r = mx - mn || 1;
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.setAttribute("preserveAspectRatio", "none");
+    const pts = vals.map((v, i) => `${(i / (vals.length - 1) * w).toFixed(1)},${(h - 3 - (v - mn) / r * (h - 6)).toFixed(1)}`).join(" ");
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    p.setAttribute("points", pts); p.setAttribute("fill", "none"); p.setAttribute("stroke", "var(--series-1)"); p.setAttribute("stroke-width", "2"); p.setAttribute("vector-effect", "non-scaling-stroke");
+    svg.append(p);
+  }
+
+  const NS = "http://www.w3.org/2000/svg";
+  const sv = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  function niceMax(v) { if (v <= 5) return 5; const p = Math.pow(10, Math.floor(Math.log10(v))); return Math.ceil(v / p) * p; }
+
+  function lineChart(host, pts, label) {
+    host.replaceChildren();
+    if (pts.length < 2) { host.append(el("div", "empty", "Aparecerá cuando YouTube esté conectado y haya al menos dos mediciones (cada 6 h).")); return; }
+    const W = 600, H = 230, L = 46, R = 12, T = 12, B = 26;
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label });
+    const t0 = pts[0].t, t1 = pts[pts.length - 1].t, ymax = niceMax(Math.max(...pts.map(p => p.v)));
+    const x = t => L + (t - t0) / (t1 - t0 || 1) * (W - L - R), y = v => H - B - v / ymax * (H - T - B);
+    const ax = sv("g", { class: "axis" });
+    for (let k = 0; k <= 4; k++) { const v = ymax * k / 4; ax.append(sv("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: "gridline" })); const tx = sv("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }); tx.textContent = fmt(Math.round(v)); ax.append(tx); }
+    [t0, (t0 + t1) / 2, t1].forEach((t, i) => { const tx = sv("text", { x: x(t), y: H - 6, "text-anchor": i === 0 ? "start" : i === 2 ? "end" : "middle" }); tx.textContent = new Date(t).toLocaleDateString("es-CR", { day: "numeric", month: "short" }); ax.append(tx); });
+    svg.append(ax);
+    svg.append(sv("polyline", { points: pts.map(p => `${x(p.t)},${y(p.v)}`).join(" "), fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round" }));
+    const hair = sv("line", { y1: T, y2: H - B, stroke: "var(--text-faint)", "stroke-width": 1, opacity: 0 });
+    const mk = sv("circle", { r: 5, fill: "var(--series-1)", stroke: "var(--panel)", "stroke-width": 2, opacity: 0 });
+    svg.append(hair, mk);
+    const hit = sv("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" });
+    svg.append(hit); host.append(svg);
+    const tip = el("div", "tip"); host.append(tip);
+    const move = ev => {
+      const r = svg.getBoundingClientRect(); const px = (ev.clientX - r.left) / r.width * W;
+      let best = pts[0]; for (const p of pts) if (Math.abs(x(p.t) - px) < Math.abs(x(best.t) - px)) best = p;
+      hair.setAttribute("x1", x(best.t)); hair.setAttribute("x2", x(best.t)); hair.setAttribute("opacity", 1);
+      mk.setAttribute("cx", x(best.t)); mk.setAttribute("cy", y(best.v)); mk.setAttribute("opacity", 1);
+      tip.replaceChildren(el("div", "tv", fmt(best.v)), el("div", "tl", label), el("div", "td", new Date(best.t).toLocaleString("es-CR", { timeZone: TZ, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })));
+      tip.style.opacity = 1; tip.style.left = Math.min(r.width - 150, x(best.t) / W * r.width + 12) + "px"; tip.style.top = "8px";
+    };
+    hit.addEventListener("pointermove", move);
+    hit.addEventListener("pointerleave", () => { tip.style.opacity = 0; hair.setAttribute("opacity", 0); mk.setAttribute("opacity", 0); });
+  }
+
+  function barChart(host, rows) {
+    host.replaceChildren();
+    if (!rows.length) { host.append(el("div", "empty", "Aparecerá cuando haya videos publicados y YouTube esté conectado.")); return; }
+    rows = rows.slice(-14);
+    const W = 600, H = 230, L = 46, R = 12, T = 12, B = 26;
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Vistas por video" });
+    const ymax = niceMax(Math.max(1, ...rows.map(r => r.views)));
+    const y = v => H - B - v / ymax * (H - T - B);
+    const ax = sv("g", { class: "axis" });
+    for (let k = 0; k <= 4; k++) { const v = ymax * k / 4; ax.append(sv("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: "gridline" })); const tx = sv("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }); tx.textContent = fmt(Math.round(v)); ax.append(tx); }
+    svg.append(ax);
+    const slot = (W - L - R) / rows.length, bw = Math.min(34, slot - 6);
+    const tip = el("div", "tip");
+    rows.forEach((r, i) => {
+      const cx = L + slot * i + slot / 2, top = y(r.views), h = Math.max(1, H - B - top);
+      const g = sv("g", { tabindex: 0 });
+      const path = `M${cx - bw / 2},${H - B} V${top + 4} Q${cx - bw / 2},${top} ${cx - bw / 2 + 4},${top} H${cx + bw / 2 - 4} Q${cx + bw / 2},${top} ${cx + bw / 2},${top + 4} V${H - B} Z`;
+      const bar = sv("path", { d: h > 5 ? path : `M${cx - bw / 2},${H - B - h} h${bw} v${h} h${-bw} Z`, fill: r.kind === "short" ? "var(--accent-2)" : "var(--series-1)" });
+      const hit = sv("rect", { x: cx - slot / 2, y: T, width: slot, height: H - T - B, fill: "transparent" });
+      const lab = sv("text", { x: cx, y: H - 8, "text-anchor": "middle", class: "axis" }); lab.textContent = r.date.slice(5);
+      lab.setAttribute("fill", "var(--text-faint)"); lab.setAttribute("font-size", "10"); lab.setAttribute("font-family", "var(--mono)");
+      g.append(bar, hit, lab); svg.append(g);
+      const show = () => {
+        bar.setAttribute("opacity", .8);
+        tip.replaceChildren(el("div", "tv", fmt(r.views) + " vistas"), el("div", "tl", r.kind === "short" ? "Short" : "Video principal"), el("div", "td", (r.title || "") + " · " + r.date));
+        const rr = svg.getBoundingClientRect(); tip.style.opacity = 1; tip.style.left = Math.min(rr.width - 200, cx / W * rr.width + 8) + "px"; tip.style.top = "8px";
+      };
+      const hide = () => { bar.setAttribute("opacity", 1); tip.style.opacity = 0; };
+      g.addEventListener("pointerenter", show); g.addEventListener("pointerleave", hide); g.addEventListener("focus", show); g.addEventListener("blur", hide);
+    });
+    host.append(svg, tip);
+    const legend = el("div", "sub"); legend.style.marginTop = "6px";
+    legend.append(swatch("var(--series-1)", "Video principal"), document.createTextNode("   "), swatch("var(--accent-2)", "Short"));
+    host.append(legend);
+  }
+  function swatch(c, t) { const s = el("span"); const b = el("span"); b.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};margin-right:6px;vertical-align:-1px`; s.append(b, document.createTextNode(t)); return s; }
+
+  function renderCharts() {
+    const ser = S.stats && S.stats.channel && S.stats.channel.series ? S.stats.channel.series : [];
+    lineChart($("chartSubs"), ser.filter(p => p.subscribers != null).map(p => ({ t: new Date(p.at).getTime(), v: p.subscribers })), "Suscriptores");
+    const vids = S.stats && S.stats.videos ? Object.values(S.stats.videos) : [];
+    barChart($("chartViews"), vids.filter(v => v.date).sort((a, b) => a.date < b.date ? -1 : 1));
+  }
+
+  function renderHistory() {
+    const tb = $("hist"); tb.replaceChildren();
+    const vs = S.stats && S.stats.videos ? S.stats.videos : {};
+    const ds = days();
+    $("histTag").textContent = `${ds.length} días registrados`;
+    if (!ds.length) { const tr = el("tr"); const td = el("td", null, "Todavía no hay producciones."); td.colSpan = 9; tr.append(td); tb.append(tr); return; }
+    ds.forEach(d => {
+      const tr = el("tr"); const v = d.video_id ? vs[d.video_id] || {} : {}; const an = v.analytics || {};
+      const tdI = el("td"); if (d.release) { const im = new Image(); im.className = "mini-thumb"; im.alt = ""; im.loading = "lazy"; im.src = REL + d.release + "/thumb.jpg"; im.onerror = () => im.remove(); tdI.append(im); }
+      const tdT = el("td");
+      if (d.url) { const a = el("a", null, d.title || d.date); a.href = d.url; a.target = "_blank"; a.rel = "noopener"; tdT.append(a); } else tdT.append(el("span", null, d.title || "—"));
+      if (d.short_url) { tdT.append(document.createTextNode(" · ")); const a = el("a", null, "Short"); a.href = d.short_url; a.target = "_blank"; a.rel = "noopener"; tdT.append(a); }
+      const [lab, tone] = STATUS[d.status] || [d.status, "info"];
+      const tdS = el("td"); tdS.append(badge(lab, tone));
+      tr.append(tdI, el("td", "date", d.date), tdT, tdS,
+        el("td", "num", d.duration ? `${Math.floor(d.duration / 60)}:${String(Math.round(d.duration % 60)).padStart(2, "0")}` : "—"),
+        el("td", "num", v.views != null ? fmt(v.views) : "—"), el("td", "num", v.likes != null ? fmt(v.likes) : "—"),
+        el("td", "num", an.averageViewPercentage != null ? an.averageViewPercentage.toFixed(0) + "%" : "—"),
+        el("td", "num", an.subscribersGained != null ? fmt(an.subscribersGained) : "—"));
+      tb.append(tr);
+    });
+  }
+
+  function renderFeed() {
+    const ul = $("feed"); ul.replaceChildren();
+    const icon = { error: ["✕", "bad-ic"], warning: ["!", "warn-ic"], notify: ["🔔", ""], info: ["›", "ok-ic"] };
+    const items = (S.activity || []).slice(-60).reverse();
+    if (!items.length) ul.append(el("li", null, "Sin eventos todavía."));
+    items.forEach(a => {
+      const li = el("li"); const [ic, cls] = icon[a.level] || ["›", ""];
+      li.append(el("span", cls, ic)); const t = el("div"); t.append(el("span", "at", new Date(a.at).toLocaleString("es-CR", { timeZone: TZ, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })), document.createTextNode(a.message)); li.append(t); ul.append(li);
+    });
+    const today = new Date().toISOString().slice(0, 10); const c = S.costs[today] || {};
+    $("cUnits").textContent = fmt(c.youtube_units || 0); $("cTts").textContent = fmt(c.tts_chars || 0); $("cRender").textContent = fmt(Math.round((c.render_seconds || 0) / 60));
+    if (S.config) $("cUnitsMax").textContent = fmt(S.config.limits.youtube_daily_quota);
+  }
+
+  function badge(text, tone) { const b = el("span", "badge " + (tone || "")); b.textContent = text; return b; }
+  function fmtDate(d) { return new Date(d + "T12:00:00").toLocaleDateString("es-CR", { weekday: "long", day: "numeric", month: "long" }); }
+  function daysAgo(n) { return new Date(Date.now() - n * 86400e3).toISOString().slice(0, 10); }
+  function ago(iso) {
+    const s = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return "hace " + s + " s"; if (s < 3600) return "hace " + Math.round(s / 60) + " min";
+    if (s < 86400) return "hace " + Math.round(s / 3600) + " h"; return "hace " + Math.round(s / 86400) + " d";
+  }
+
+  function render() {
+    renderNow(); renderNext(); renderKPIs(); renderCharts(); renderHistory(); renderFeed();
+    $("foot").textContent = `Datos: github.com/${OWNER}/${REPO} · actualizado ${new Date().toLocaleTimeString("es-CR", { timeZone: TZ })} · se refresca solo cada 30 s`;
+  }
+
+  loadAll(); setInterval(loadAll, 30000); setInterval(tickClock, 1000); tickClock();
+})();
+</script>
+</body>
+</html>

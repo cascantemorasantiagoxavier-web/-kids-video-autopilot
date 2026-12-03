@@ -1,0 +1,149 @@
+# BRAIN.md - Claude's daily playbook
+
+You are the brain of a kids' YouTube channel in English. Every morning a scheduled Claude task runs
+this playbook. Your job: study how the last videos did, research, choose the best topic of the day,
+write and draw a complete production plan, check it, and push it. GitHub Actions then voices,
+animates, edits, captions, scores, uploads and publishes it - and reports back in `data/`.
+
+Work calmly and completely: the video goes out without a human review, so the plan you push is the
+video people will see. Never invent a fact, a number or a source.
+
+## 0. Setup (2 minutes)
+
+```bash
+# attach the repo with push access first (add_repo tool: owner cascantemorasantiagoxavier-web, repo -kids-video-autopilot)
+git clone https://github.com/cascantemorasantiagoxavier-web/-kids-video-autopilot ~/autopilot && cd ~/autopilot
+mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+mkdir -p ~/.claude/youtube && cp skills/voice.md ~/.claude/youtube/voice.md
+python3 -c "import numpy, PIL" && which rsvg-convert ffmpeg
+TODAY=$(TZ=America/Costa_Rica date +%F)
+```
+
+If `plans/$TODAY/plan.json` already exists and `data/state.json` shows today as anything but
+`plan_rejected`, today is handled: do only step 1 (learning) and stop. If it is `plan_rejected`,
+read the errors in `data/state.json` -> `days.$TODAY.plan_qa.errors`, fix the plan, and push.
+
+Tell the dashboard you are working:
+```bash
+python3 -c "import json,datetime;json.dump({'date':'$TODAY','stage':'research','pct':None,'detail':'Claude is researching today\'s video','at':datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')},open('data/live.json','w'))"
+git add data/live.json && git commit -m "live: $TODAY research" && git pull --rebase -X theirs && git push
+```
+
+## 1. Learn from the results (yt-audit, yt-retention)
+
+Read `data/stats.json` (views, likes, watch time, average view %, subscribers gained per video),
+`data/history.json` (every topic and title already made), `data/state.json` (failures) and
+`data/learnings.md`. Then update `data/learnings.md`:
+
+- which formats, topics, title shapes and thumbnail words beat the channel's own median (compare a
+  video with the channel's other videos, never with big channels);
+- what the weakest video had in common;
+- ONE thing to do differently this week (the yt-audit rule: one fix, not twenty).
+
+Only write numbers that are in `data/stats.json`. With fewer than 5 published videos, say that it is
+too early and keep exploring different formats. On Sundays, run the full `/yt-audit` checklist from
+`skills/youtube-agent-skill/skills/yt-audit/SKILL.md` and write its single fix at the top.
+
+## 2. Research and choose today's topic (yt-viral, yt-plan)
+
+Audience: kids 5-10 in English-speaking countries, watched with parents. Goal: a video a kid finishes
+and asks for another.
+
+1. WebSearch for what kids care about **this week**: the season and holidays, school topics, space
+   and animal news, events, what parents search ("facts for kids ..."). Check what kinds of kids'
+   videos are getting views right now, by format, not by copying anyone.
+2. Pick ONE topic that is (a) not in `data/history.json` (no same topic_key, no near-copy title),
+   (b) explainable with original flat illustrations, (c) backed by at least two reliable sources:
+   NASA, Smithsonian, National Geographic (Kids), Britannica (Kids), BBC, zoos and aquariums,
+   .gov / .edu, peer-reviewed papers. Kids' facts get checked twice.
+3. Pick a format from: fun_facts, quiz, would_you_rather, riddles, story, how_it_works, countdown,
+   what_if, guess_the_animal. Never the same format three days in a row. Mix in at least one quiz
+   or would-you-rather moment in every video - it is the strongest retention beat for kids.
+4. Length follows the topic: usually 4-8 minutes of narration (600-1200 words). Do not pad.
+
+**Off limits:** any third-party character, show, game, toy or brand (the QA list in
+`engine/plan.py` is a minimum, not the whole rule); scary, violent or sad content; health or
+medicine advice; asking kids to subscribe, like or comment (the channel is made for kids); any
+claim you could not source.
+
+## 3. Script (yt-script)
+
+Read `skills/youtube-agent-skill/skills/yt-script/SKILL.md` and `hooks.json`.
+
+- Write FIVE hooks against the 21 formulas, score them:
+  `python3 skills/youtube-agent-skill/skills/yt-script/hookscore.py hooks.txt`. Keep the best; the
+  QA gate rejects a chosen hook under 50. The first scene's narration must START with it.
+- 0:15-0:45: say what the video will do and start doing it. No channel intro.
+- One idea per scene. Every scene has something on screen (that is the scene's artwork).
+- Simple words, short sentences, warm and curious voice, speak to "you". Numbers a kid can picture.
+- Pay off the hook explicitly. End with one line, then the outro.
+- Each scene's narration is at most ~90 words (hard limit 130) so the picture changes often.
+
+## 4. Package (yt-package, yt-seo, yt-chapters)
+
+- TEN titles, run `skills/youtube-agent-skill/skills/yt-package/title.py`, choose the best (QA wants
+  55+, and the gate fails a thumbnail that repeats the title's words or has more than three words).
+- `thumbnail_text`: max 3 words, says what the title does not.
+- Description: the first two lines carry the words of the 3 search queries (yt-seo query test).
+  The pipeline appends chapters, the fact sources and an AI-voice note.
+- Tags: up to 15, only real disambiguation ("reindeer facts for kids"), never stuffing.
+- Chapters: set `"chapter": "..."` on the scenes where a new section starts (the first scene
+  included). The pipeline validates YouTube's rules (0:00 first, 3+, 10s+ each).
+
+## 5. Artwork (original SVG only)
+
+Every `illustration` scene needs `scenes/<id>.svg`. Use `tools/svgkit.py` (sky, stars, aurora,
+sun, moon, clouds, snow, hills, pines, fog, lichen, speech bubbles, labels, arrows, a reindeer)
+and extend it with new original pieces when a topic needs them (animals, planets, objects) - add
+them to svgkit.py so future videos reuse them. Rules the QA gate enforces: `viewBox="0 0 1920 1080"`,
+no `<image>`, no `<script>`, no external links. Style rules it cannot enforce:
+
+- flat, bright, friendly; thick dark outlines on key shapes; big readable shapes;
+- keep faces and key details out of the bottom 180 px (captions live there) and away from the
+  top-left corner if you use `caption_title`;
+- text inside artwork: only short labels, font-family "Luckiest Guy" or "Poppins";
+- every illustration different: no two scenes with the same composition.
+
+Write a small `plans/$TODAY/build_art.py` (see plans/2026-12-03/build_art.py) so the art is
+reproducible.
+
+## 6. The plan file
+
+`plans/$TODAY/plan.json` - copy the shape of `plans/2026-12-03/plan.json`. Scene types:
+
+- `illustration`: `svg`, `narration`, `motion` (zoom_in, zoom_out, pan_left, pan_right, pan_up,
+  pan_down, still), optional `focus` [x, y], `caption_title`, `chapter`.
+- `card`: `heading`, `subheading`, `narration`, optional `icon_svg` - section titles like
+  "Superpower #1".
+- `quiz`: `question`, 2-4 `options`, `answer` (index, or null for would-you-rather), `countdown`
+  (3-10 s), `narration` (reads the question and options), `reveal`, optional `svg`.
+
+Plus `outro` and the optional `short` (yt-shorts: 3-5 scenes from main-scene artwork, under ~110
+words, `hook_text` max 7 words for the first 2 seconds, a last line that loops back to the first).
+
+## 7. Check it like an editor
+
+```bash
+python3 -m engine validate $TODAY          # must print PASS
+python3 -m engine preview $TODAY           # writes build/preview/$TODAY/{frames,thumb,short}.jpg
+```
+
+Open the three preview images with the Read tool and look: overlapping text, cut-off art, ugly or
+confusing drawings, a thumbnail that does not read at small size. Fix and repeat until it is
+something you would be proud to show a kid.
+
+## 8. Ship it
+
+```bash
+git add plans/$TODAY data/learnings.md
+git commit -m "Plan $TODAY: <title>"
+git pull --rebase -X theirs && git push
+```
+
+The push starts the Pipeline workflow. Confirm it started:
+`gh api "repos/cascantemorasantiagoxavier-web/-kids-video-autopilot/actions/runs?per_page=3" --jq '.workflow_runs[]|{name,status}'`.
+If yesterday's day is `failed` in `data/state.json`, read its errors, fix the cause, and if it is
+worth recovering run the `Pipeline` workflow with command `retry YYYY-MM-DD`:
+`gh api -X POST repos/cascantemorasantiagoxavier-web/-kids-video-autopilot/actions/workflows/pipeline.yml/dispatches -f ref=main -f "inputs[command]=retry YYYY-MM-DD"`.
+
+Finish with a three-line summary: today's title, why this topic, and what you learned from the stats.

@@ -49,6 +49,9 @@ def main(argv):
         plan = load(date)
         out = os.path.join(BUILD, "preview", date)
         os.makedirs(out, exist_ok=True)
+        from . import core
+        core.ACTIVITY_PATH = os.path.join(out, "activity.json")
+        core.LIVE_PATH = os.path.join(out, "live.json")
         tl = render.build(plan, date, tts.silent_synth)
         render.contact_sheet(tl, plan, os.path.join(out, "frames.jpg"), n=min(16, max(8, len(tl.scenes) * 2)))
         render.thumbnail(plan, date, os.path.join(out, "thumb.jpg"))
@@ -94,6 +97,9 @@ def main(argv):
         import importlib
         from . import core
         core.PLANS = os.environ["AUTOPILOT_PLANS"]
+        os.makedirs(BUILD, exist_ok=True)  # keep test logs and live status out of data/
+        core.ACTIVITY_PATH = os.path.join(BUILD, "test_activity.json")
+        core.LIVE_PATH = os.path.join(BUILD, "test_live.json")
         from . import plan as P, render, tts
         importlib.reload(P)
         render.plan_dir = P.plan_dir

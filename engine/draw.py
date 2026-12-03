@@ -73,7 +73,7 @@ def rasterize(svg_path, width):
     h = hashlib.sha1(open(svg_path, "rb").read()).hexdigest()[:16]
     out = os.path.join(RASTER, f"{h}_{width}.png")
     if not os.path.exists(out):
-        tmp = out + ".part.png"
+        tmp = f"{out}.{os.getpid()}.part.png"  # per-process temp name: parallel workers never collide
         subprocess.run(["rsvg-convert", "-w", str(width), "-b", "white", "-o", tmp, svg_path], check=True,
                        capture_output=True, timeout=120)
         os.replace(tmp, out)
