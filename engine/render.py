@@ -323,10 +323,12 @@ def draw_vertical(tl, s, lt, plan):
     dur = (s["end"] - s["start"]) + tl.T
     card = _kenburns(src, 1040, 585, s.get("motion", "zoom_in"), D.smooth(lt / dur))
     D.paste_center(img, D.rounded_image(card, 40, 10), W / 2, 900)
-    if s["index"] == 0 and plan["short"].get("hook_text"):
-        k = D.ease_out_back(lt / 0.4)
+    if plan["short"].get("hook_text"):
         hook = D.fit_text(plan["short"]["hook_text"].upper(), "title", 980, 420, 112, stroke_ratio=0.08, fill=D.YELLOW)
-        D.paste_center(img, hook, W / 2, 400, k)
+        if s["index"] == 0:  # the on-screen hook pops in big for the first scene ...
+            D.paste_center(img, hook, W / 2, 400, D.ease_out_back(lt / 0.4))
+        else:                # ... then stays as a smaller header so the top never goes empty
+            D.paste_center(img, hook, W / 2, 400, 0.78)
     return img
 
 
