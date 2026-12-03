@@ -90,7 +90,7 @@
    "date": "2026-12-04",
    "status": "producing",
    "attempts": {
-    "produce": 1
+    "produce": 2
    },
    "errors": [],
    "events": [
@@ -108,6 +108,10 @@
     },
     {
      "at": "2026-12-03T13:40:53Z",
+     "status": "producing"
+    },
+    {
+     "at": "2026-12-03T13:47:15Z",
      "status": "producing"
     }
    ],
@@ -147,5 +151,5 @@
   "last_tick": "2026-12-03T13:47:13Z",
   "youtube_connected": false
  },
- "updated": "2026-12-03T13:47:13Z"
+ "updated": "2026-12-03T13:47:15Z"
 }
