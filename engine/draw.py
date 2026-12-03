@@ -159,6 +159,8 @@ def paste_center(dst, img, cx, cy, scale=1.0, alpha=1.0):
         img = img.copy()
         img.putalpha(img.split()[3].point(lambda v: int(v * alpha)))
     x, y = int(cx - img.width / 2), int(cy - img.height / 2)
+    if x >= dst.width or y >= dst.height or x + img.width <= 0 or y + img.height <= 0:
+        return  # entirely off-canvas (e.g. the mascot before it flies in)
     dst.alpha_composite(img, (max(0, x), max(0, y)), (max(0, -x), max(0, -y)))
 
 
