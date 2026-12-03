@@ -34,11 +34,19 @@
    "topic": "Five real reindeer superpowers for surviving the Arctic winter",
    "title": "5 Reindeer Superpowers Kids Never Knew",
    "format": "fun_facts"
+  },
+  "2026-12-02": {
+   "date": "2026-12-02",
+   "status": "waiting_plan",
+   "attempts": {},
+   "errors": [],
+   "events": [],
+   "deadline_alerted": true
   }
  },
  "system": {
   "last_tick": "2026-12-03T04:37:22Z",
   "youtube_connected": false
  },
- "updated": "2026-12-03T04:47:30Z"
+ "updated": "2026-12-03T04:47:32Z"
 }
