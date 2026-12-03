@@ -43,5 +43,10 @@
   "at": "2026-12-03T04:59:56Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - 5 Reindeer Superpowers Kids Never Knew is rendered and waiting."
+ },
+ {
+  "at": "2026-12-03T05:05:08Z",
+  "level": "info",
+  "message": "2026-12-03: building the timeline (voice for 17 scenes)"
  }
 ]
