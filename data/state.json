@@ -88,7 +88,7 @@
   },
   "2026-12-04": {
    "date": "2026-12-04",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 1
    },
@@ -101,6 +101,10 @@
     {
      "at": "2026-12-03T13:11:49Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-03T13:27:20Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "eef1a05359a5",
@@ -113,12 +117,30 @@
    },
    "topic": "Five true octopus facts that sound fake: three hearts, blue blood, brainy arms, disguise and squeezing",
    "title": "5 Octopus Facts That Sound Fake (But Are True)",
-   "format": "quiz"
+   "format": "quiz",
+   "release": "day-2026-12-04",
+   "duration": 348.9,
+   "chapters": [
+    "0:00 Meet the octopus",
+    "0:50 Fact 1: Three hearts",
+    "1:22 Fact 2: Blue blood",
+    "1:50 Quick quiz",
+    "2:12 Fact 3: Brainy arms",
+    "3:02 Fact 4: Disguise",
+    "3:51 Fact 5: The great squeeze",
+    "4:37 Your turn",
+    "5:19 Recap"
+   ],
+   "loudness": -14.1,
+   "render_seconds": 666,
+   "has_short": true,
+   "short_duration": 22.3,
+   "produced_at": "2026-12-03T13:27:20Z"
   }
  },
  "system": {
   "last_tick": "2026-12-03T13:11:47Z",
   "youtube_connected": false
  },
- "updated": "2026-12-03T13:11:49Z"
+ "updated": "2026-12-03T13:27:20Z"
 }
