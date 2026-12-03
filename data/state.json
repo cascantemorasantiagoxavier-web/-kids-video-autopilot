@@ -2,7 +2,7 @@
  "days": {
   "2026-12-03": {
    "date": "2026-12-03",
-   "status": "producing",
+   "status": "planned",
    "attempts": {
     "produce": 1
    },
@@ -11,6 +11,11 @@
      "at": "2026-12-03T04:47:30Z",
      "stage": "produce",
      "message": "FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/-kids-video-autopilot/-kids-video-autopilot/build/raster/dd844256c60b9cda_2160.png.part.png' -> '/home/runner/work/-kids-video-autopilot/-kids-video-autopilot/build/raster/dd844256c60b9cda_2160.png'"
+    },
+    {
+     "at": "2026-12-03T12:20:32Z",
+     "stage": "produce",
+     "message": "ValueError: Coordinate 'right' is less than 'left'"
     }
    ],
    "events": [
@@ -78,5 +83,5 @@
   "last_tick": "2026-12-03T12:17:33Z",
   "youtube_connected": false
  },
- "updated": "2026-12-03T12:17:33Z"
+ "updated": "2026-12-03T12:20:33Z"
 }
