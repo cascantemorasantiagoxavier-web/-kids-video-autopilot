@@ -1,0 +1,40 @@
+{
+ "at": "2026-12-03T04:31:34Z",
+ "checks": [
+  {
+   "name": "ffmpeg",
+   "ok": true,
+   "detail": "/usr/bin/ffmpeg"
+  },
+  {
+   "name": "rsvg-convert (SVG artwork)",
+   "ok": true,
+   "detail": "/usr/bin/rsvg-convert"
+  },
+  {
+   "name": "fonts",
+   "ok": true,
+   "detail": "LuckiestGuy-Regular.ttf, Poppins-Black.ttf, Poppins-ExtraBold.ttf, Poppins-SemiBold.ttf"
+  },
+  {
+   "name": "voice (edge neural TTS)",
+   "ok": true,
+   "detail": "3.4s of audio, 10 word timings"
+  },
+  {
+   "name": "YouTube connection",
+   "ok": false,
+   "detail": "secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN not set"
+  },
+  {
+   "name": "phone notifications (ntfy)",
+   "ok": false,
+   "detail": "secret NTFY_TOPIC not set (optional)"
+  },
+  {
+   "name": "file storage (GitHub Releases)",
+   "ok": true,
+   "detail": "readable"
+  }
+ ]
+}
