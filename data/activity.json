@@ -113,5 +113,10 @@
   "at": "2026-12-03T13:27:21Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - 5 Octopus Facts That Sound Fake (But Are True) is rendered and waiting."
+ },
+ {
+  "at": "2026-12-03T13:40:55Z",
+  "level": "info",
+  "message": "2026-12-04: building the timeline (voice for 19 scenes)"
  }
 ]
