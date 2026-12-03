@@ -1,1 +1,32 @@
-{"days": {}, "system": {}}
+{
+ "days": {
+  "2026-12-03": {
+   "date": "2026-12-03",
+   "status": "planned",
+   "attempts": {},
+   "errors": [],
+   "events": [
+    {
+     "at": "2026-12-03T04:37:23Z",
+     "status": "planned"
+    }
+   ],
+   "plan_hash": "92f82d040d9b",
+   "plan_qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "estimated_seconds": 304,
+    "words": 761
+   },
+   "topic": "Five real reindeer superpowers for surviving the Arctic winter",
+   "title": "5 Reindeer Superpowers Kids Never Knew",
+   "format": "fun_facts"
+  }
+ },
+ "system": {
+  "last_tick": "2026-12-03T04:37:22Z",
+  "youtube_connected": false
+ },
+ "updated": "2026-12-03T04:37:23Z"
+}
