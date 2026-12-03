@@ -2,7 +2,7 @@
  "days": {
   "2026-12-03": {
    "date": "2026-12-03",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 1
    },
@@ -58,6 +58,10 @@
     {
      "at": "2026-12-03T13:58:10Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-03T14:14:06Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "92f82d040d9b",
@@ -84,15 +88,15 @@
     "4:32 Recap"
    ],
    "loudness": -14.2,
-   "render_seconds": 540,
+   "render_seconds": 820,
    "has_short": true,
    "short_duration": 24.9,
-   "produced_at": "2026-12-03T12:37:53Z",
+   "produced_at": "2026-12-03T14:14:06Z",
    "waiting_youtube": true
   },
   "2026-12-04": {
    "date": "2026-12-04",
-   "status": "produced",
+   "status": "producing",
    "attempts": {
     "produce": 2
    },
@@ -117,10 +121,6 @@
     {
      "at": "2026-12-03T13:47:15Z",
      "status": "producing"
-    },
-    {
-     "at": "2026-12-03T13:57:35Z",
-     "status": "produced"
     }
    ],
    "plan_hash": "eef1a05359a5",
@@ -148,10 +148,10 @@
     "5:19 Recap"
    ],
    "loudness": -14.1,
-   "render_seconds": 533,
+   "render_seconds": 666,
    "has_short": true,
    "short_duration": 22.3,
-   "produced_at": "2026-12-03T13:57:35Z",
+   "produced_at": "2026-12-03T13:27:20Z",
    "waiting_youtube": true
   }
  },
@@ -159,5 +159,5 @@
   "last_tick": "2026-12-03T13:58:10Z",
   "youtube_connected": false
  },
- "updated": "2026-12-03T13:58:10Z"
+ "updated": "2026-12-03T14:14:06Z"
 }
