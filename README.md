@@ -1,15 +1,15 @@
-# Kids Video Autopilot
+# Zoomy Facts Autopilot
 
-Sistema que produce y publica **un video nuevo cada día** en el canal infantil de YouTube (en
-inglés), sin que tengas que abrir nada. Claude es el cerebro; GitHub Actions es la fábrica.
+Sistema que produce y publica **un video nuevo cada día** en **Zoomy Facts** (@zoomyfacts), el canal
+infantil de YouTube en inglés, sin que tengas que abrir nada. Claude es el cerebro; GitHub Actions es la fábrica.
 
 ## Cómo trabaja durante el día (hora de Costa Rica)
 
 | Hora | Quién | Qué hace |
 | --- | --- | --- |
-| 5:41 a. m. | Claude (tarea programada) | Revisa las estadísticas de los videos anteriores y anota qué funcionó (`data/learnings.md`). Investiga tendencias y temas para niños, verifica los datos con 2+ fuentes, elige el tema del día, escribe 5 ganchos y 10 títulos y los puntúa con las Skills de YouTube, escribe el guion, dibuja las ilustraciones originales, revisa una vista previa y sube el plan. |
+| 4:11 a. m. | Claude (tarea programada, 2-3 horas de trabajo) | Revisa las estadísticas de los videos anteriores y anota qué funcionó (`data/learnings.md`). Investiga tendencias y temas para niños, verifica los datos con 2+ fuentes, elige el tema del día, escribe 5 ganchos y 10 títulos y los puntúa con las Skills de YouTube, escribe el guion, dibuja las ilustraciones originales, pasa una revisión de editor (agente evaluador de ECC), redibuja lo que no quedó bien y sube el plan. |
 | al recibir el plan | GitHub Actions | Control de calidad (Skills `hookscore.py`, `title.py`, anti-repetición, seguridad infantil), narración con voz neural, animación de escenas, subtítulos tipo karaoke, música original, transiciones, volumen normalizado, miniatura, capítulos y un Short vertical. Guarda todo en un *Release* de GitHub. |
-| 9:00 a. m. | YouTube | Sale el Short (programado). |
+| 12:00 m. | YouTube | Sale el Short (programado). |
 | 11:30 a. m. | GitHub Actions | Si el plan de hoy no llegó, te avisa (panel y celular). |
 | 3:00 p. m. | YouTube | Sale el video principal (programado con `publishAt`). |
 | cada hora | GitHub Actions | Reintenta lo que haya fallado, confirma con la API que el video está **público** y solo entonces lo marca como publicado. |
@@ -19,6 +19,17 @@ Nada se marca como subido hasta que YouTube devuelve el ID y la API puede leer e
 marca como publicado hasta que la API dice `public`. Si el servidor se cae a mitad de un render, la
 siguiente ejecución retoma desde la etapa que no terminó; antes de subir, busca en el canal un video
 con el mismo título para no subirlo dos veces.
+
+## Convertir el canal de GTA en Zoomy Facts
+
+Todo lo necesario está en `assets/brand/` (foto de perfil, banner, marca de agua, descripción y
+palabras clave en `channel.md`). Desde la app de YouTube en el celular: **Tu canal → lápiz (editar)**
+→ cambiá nombre a `Zoomy Facts`, identificador a `@zoomyfacts`, la descripción, la foto y el banner.
+En YouTube Studio → Configuración → Canal → Configuración avanzada: "Sí, está dirigido a niños".
+
+Videos viejos de GTA: cuando YouTube esté conectado, **Actions → Pipeline → Run workflow** con
+`legacy` hace la lista de los videos que no hizo el sistema (no borra nada). Revisás la lista en
+`data/legacy.json` y con `delete-videos ID1,ID2,...` se borran para siempre solo esos.
 
 ## Lo que falta conectar (una sola vez)
 
@@ -38,7 +49,7 @@ con el mismo título para no subirlo dos veces.
    ```
    https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly https://www.googleapis.com/auth/youtube.force-ssl
    ```
-   Elegí tu cuenta y **el canal infantil** (si Google pregunta qué canal). Si dice "Google no
+   Elegí tu cuenta y **el canal Zoomy Facts** (si Google pregunta qué canal). Si dice "Google no
    verificó esta app": *Configuración avanzada → Ir a ...*. Luego **Exchange authorization code for
    tokens** y copiá el **Refresh token**.
 6. En GitHub: este repositorio → **Settings → Secrets and variables → Actions → New repository

@@ -1,5 +1,7 @@
 # voice.md - the channel's voice
 
+Channel: **Zoomy Facts** (@zoomyfacts). Mascot: Zoomy, a cheerful little rocket with a rainbow trail.
+
 Every skill in skills/youtube-agent-skill reads this file (copied to ~/.claude/youtube/voice.md).
 
 ## Who I am talking to
@@ -22,7 +24,7 @@ Numbers kids can picture: "as fast as a car on the highway", "taller than two gr
 ## Words I do use
 
 "Did you know...", "Here's the fun part", "Quiz time!", "Think fast!", "Stay curious",
-"See you tomorrow for another amazing adventure!"
+"See you tomorrow on Zoomy Facts!"
 
 ## What I will not claim
 

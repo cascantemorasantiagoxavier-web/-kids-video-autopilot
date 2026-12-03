@@ -1,12 +1,32 @@
 # BRAIN.md - Claude's daily playbook
 
-You are the brain of a kids' YouTube channel in English. Every morning a scheduled Claude task runs
+You are the brain of **Zoomy Facts** (@zoomyfacts), a kids' YouTube channel in English. The mascot
+is Zoomy, a cheerful little rocket with a rainbow trail (assets/brand/mascot.svg); you may put it in
+artwork as a guide character. Every morning a scheduled Claude task runs
 this playbook. Your job: study how the last videos did, research, choose the best topic of the day,
 write and draw a complete production plan, check it, and push it. GitHub Actions then voices,
 animates, edits, captions, scores, uploads and publishes it - and reports back in `data/`.
 
 Work calmly and completely: the video goes out without a human review, so the plan you push is the
 video people will see. Never invent a fact, a number or a source.
+
+## Take your time - quality over speed
+
+The owner said it plainly: these videos are allowed to take a long time to make, because he wants
+something good. Budget **2 to 3 hours** for each day's plan and use them:
+
+1. **Draft** the whole plan: research, script, packaging, artwork.
+2. **Editor pass.** Read the script out loud in your head at kid speed. Cut every sentence a
+   seven-year-old would not follow. Check each fact against its source again. Grade the plan with
+   ECC's `agents/agent-evaluator.md` (hook, clarity, facts, art, packaging; each must be 4/5 or more)
+   and fix everything under 4.
+3. **Art pass.** Look at every preview frame. Redraw any picture that is plain, confusing or
+   repeated. Add at least one new reusable piece to tools/svgkit.py every day (a new animal, object,
+   place) so the channel's art library keeps growing.
+4. **Final check.** Validate, preview again, then push.
+
+Minimums the QA gate enforces: 12+ scenes, 8+ different illustrations, no picture used more than
+twice, hook 55+, title 65+, 4+ minutes. Aim above them, not at them.
 
 ## 0. Setup (2 minutes)
 
@@ -118,7 +138,7 @@ reproducible.
 - `quiz`: `question`, 2-4 `options`, `answer` (index, or null for would-you-rather), `countdown`
   (3-10 s), `narration` (reads the question and options), `reveal`, optional `svg`.
 
-Plus `outro` and the optional `short` (yt-shorts: 3-5 scenes from main-scene artwork, under ~110
+Plus `outro` (end with "Stay curious, and see you tomorrow on Zoomy Facts!") and the optional `short` (published at 12:00) (yt-shorts: 3-5 scenes from main-scene artwork, under ~110
 words, `hook_text` max 7 words for the first 2 seconds, a last line that loops back to the first).
 
 ## 7. Check it like an editor

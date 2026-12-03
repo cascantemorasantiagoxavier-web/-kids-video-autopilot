@@ -8,6 +8,8 @@
   python -m engine retry DATE           give a failed day a fresh set of attempts
   python -m engine rerender DATE        render a ready (not yet uploaded) day again
   python -m engine status               print the state of recent days
+  python -m engine legacy               list channel videos the autopilot did not make (read-only)
+  python -m engine delete-videos IDS    permanently delete listed legacy videos (ids from `legacy` only)
   python -m engine test-render          render the test fixture offline (tone instead of voice)
 """
 from __future__ import annotations
@@ -97,6 +99,37 @@ def main(argv):
         d.update(status="planned", attempts={})
         save_state(s)
         tick()
+        return 0
+
+    if cmd == "legacy":
+        # list videos on the channel that the autopilot did NOT make (the old GTA uploads), read-only
+        from . import youtube as Y
+        from .core import DATA, iso, now, save_json
+        s = state()
+        ours = {d.get(k) for d in s["days"].values() for k in ("video_id", "short_id") if d.get(k)}
+        ch = Y.channel()
+        old = [v for v in Y.list_uploads(ch["uploads"]) if v["id"] not in ours]
+        save_json(os.path.join(DATA, "legacy.json"), {"at": iso(now()), "channel": ch["title"], "videos": old})
+        for v in old:
+            print(f"{v['id']}  {(v['published'] or '')[:10]}  {v['title']}")
+        print(f"{len(old)} videos not made by the autopilot (saved to data/legacy.json)")
+        commit("legacy video list")
+        return 0
+
+    if cmd == "delete-videos":
+        # permanently delete ONLY ids listed in data/legacy.json - never an autopilot video
+        from . import youtube as Y
+        from .core import DATA, load_json, log
+        allowed = {v["id"] for v in load_json(os.path.join(DATA, "legacy.json"), {}).get("videos", [])}
+        ids = [x.strip() for x in " ".join(args).replace(",", " ").split() if x.strip()]
+        bad = [x for x in ids if x not in allowed]
+        if bad or not ids:
+            print("refused: every id must come from data/legacy.json (run `legacy` first): " + ", ".join(bad))
+            return 1
+        for vid in ids:
+            Y.delete_video(vid)
+            log("warning", f"deleted old video {vid} from the channel (owner's request)")
+        commit(f"deleted {len(ids)} old videos")
         return 0
 
     if cmd == "status":

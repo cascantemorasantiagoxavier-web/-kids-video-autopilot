@@ -247,6 +247,14 @@ def validate(date_iso, plan=None, history=None):
     elif th.get("scene") not in ids:
         errors.append("thumbnail needs {'scene': <an illustration scene id>} or {'svg': 'thumb.svg'}")
 
+    arts = [s.get("svg") for s in scenes if s.get("svg")]
+    distinct = len(set(arts))
+    if distinct < q.get("min_distinct_art", 0):
+        errors.append(f"only {distinct} different illustrations; draw at least {q['min_distinct_art']} so the picture keeps changing")
+    for a in sorted(set(arts)):
+        if arts.count(a) > q.get("max_art_reuse", 99):
+            errors.append(f"{a} is used {arts.count(a)} times; at most {q['max_art_reuse']} - draw a new picture")
+
     script = full_script(plan)
     n_words = len(words(script))
     est = n_words / 150 * 60  # yt-script's runtime estimate, 150 wpm

@@ -214,17 +214,31 @@ def draw_card(tl, s, lt):
     return img
 
 
+MASCOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "brand", "mascot.png")
+
+
+def _mascot(width):
+    im = D.load_rgba(MASCOT)
+    r = width / im.width
+    return im.resize((int(im.width * r), int(im.height * r)), Image.BICUBIC)
+
+
 def draw_intro(tl, s, lt, plan):
     W, H = tl.W, tl.H
     img = _card_bg(tl, s, lt)
     D.confetti(img, lt, seed=5, n=80)
     name = config()["channel"].get("name") or ""
     if name:
-        a = D.ease_out_cubic(lt / 0.4)
-        D.paste_center(img, D.text_image(name.upper(), "black", 44, fill=(255, 255, 255), stroke=0), W / 2, H * 0.24, 1, a)
+        a = D.ease_out_back(lt / 0.45)
+        D.paste_center(img, D.text_image(name.upper(), "title", 84, fill=(255, 255, 255), stroke=7), W / 2, H * 0.2, a)
+    if os.path.exists(MASCOT):  # Zoomy flies across the screen, low, under the title
+        m = _mascot(int(W * 0.24))
+        p = D.smooth(lt / 2.6)
+        x = -m.width + (W + 2 * m.width) * p
+        D.paste_center(img, m, x, H * 0.8 - math.sin(p * math.pi) * H * 0.06)
     k = D.ease_out_back((lt - 0.15) / 0.55)
-    t = D.fit_text(plan["title"], "title", W * 0.82, H * 0.45, 130, stroke_ratio=0.07, fill=D.YELLOW)
-    D.paste_center(img, t, W / 2, H * 0.52, k * (1 + 0.02 * math.sin(lt * 6)))
+    t = D.fit_text(plan["title"], "title", W * 0.82, H * 0.4, 130, stroke_ratio=0.07, fill=D.YELLOW)
+    D.paste_center(img, t, W / 2, H * 0.47, k * (1 + 0.02 * math.sin(lt * 6)))
     return img
 
 

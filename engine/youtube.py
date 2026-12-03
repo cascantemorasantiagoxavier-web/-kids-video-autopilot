@@ -223,3 +223,24 @@ def analytics(ids, start_date):
         d = dict(zip(cols, row))
         out[d["video"]] = {k: d[k] for k in cols if k != "video"}
     return out
+
+
+# ------------------------------------------------------------------ cleaning up the old channel content
+
+def list_uploads(uploads_playlist):
+    """Every video on the channel (id, title, published date), newest first."""
+    out, token = [], None
+    while True:
+        r = _execute(api().playlistItems().list(part="snippet,contentDetails", playlistId=uploads_playlist,
+                                                maxResults=50, pageToken=token))
+        for it in r.get("items", []):
+            out.append({"id": it["contentDetails"]["videoId"], "title": it["snippet"]["title"],
+                        "published": it["contentDetails"].get("videoPublishedAt") or it["snippet"].get("publishedAt")})
+        token = r.get("nextPageToken")
+        if not token:
+            return out
+
+
+def delete_video(video_id):
+    """Permanent. Needs the youtube.force-ssl permission. Costs 50 quota units."""
+    _execute(api().videos().delete(id=video_id), cost="thumbnails.set")  # same 50-unit price
