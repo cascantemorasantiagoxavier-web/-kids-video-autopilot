@@ -88,7 +88,7 @@
   },
   "2026-12-04": {
    "date": "2026-12-04",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 2
    },
@@ -113,6 +113,10 @@
     {
      "at": "2026-12-03T13:47:15Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-03T13:57:35Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "eef1a05359a5",
@@ -140,10 +144,10 @@
     "5:19 Recap"
    ],
    "loudness": -14.1,
-   "render_seconds": 666,
+   "render_seconds": 533,
    "has_short": true,
    "short_duration": 22.3,
-   "produced_at": "2026-12-03T13:27:20Z",
+   "produced_at": "2026-12-03T13:57:35Z",
    "waiting_youtube": true
   }
  },
@@ -151,5 +155,5 @@
   "last_tick": "2026-12-03T13:47:13Z",
   "youtube_connected": false
  },
- "updated": "2026-12-03T13:47:15Z"
+ "updated": "2026-12-03T13:57:35Z"
 }

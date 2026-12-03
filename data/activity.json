@@ -128,5 +128,10 @@
   "at": "2026-12-03T13:56:47Z",
   "level": "info",
   "message": "2026-12-04: rendering the vertical Short"
+ },
+ {
+  "at": "2026-12-03T13:57:35Z",
+  "level": "info",
+  "message": "2026-12-04: video produced (349s, -14.1 LUFS, plus a Short)"
  }
 ]
