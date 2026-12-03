@@ -73,5 +73,10 @@
   "at": "2026-12-03T12:27:32Z",
   "level": "info",
   "message": "2026-12-03: building the timeline (voice for 17 scenes)"
+ },
+ {
+  "at": "2026-12-03T12:36:58Z",
+  "level": "info",
+  "message": "2026-12-03: rendering the vertical Short"
  }
 ]
