@@ -15,8 +15,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-PLANS = os.path.join(ROOT, "plans")
-BUILD = os.path.join(ROOT, "build")
+PLANS = os.environ.get("AUTOPILOT_PLANS") or os.path.join(ROOT, "plans")
+BUILD = os.environ.get("AUTOPILOT_BUILD") or os.path.join(ROOT, "build")
 ASSETS = os.path.join(ROOT, "assets")
 FONTS = os.path.join(ASSETS, "fonts")
 SKILLS = os.path.join(ROOT, "skills", "youtube-agent-skill", "skills")
@@ -116,8 +116,9 @@ def set_stage(s, d, status, **fields):
     save_state(s)
 
 
-def record_error(s, d, stage, message):
-    d["attempts"][stage] = d["attempts"].get(stage, 0) + 1
+def record_error(s, d, stage, message, count=True):
+    if count:
+        d["attempts"][stage] = d["attempts"].get(stage, 0) + 1
     d["errors"].append({"at": iso(now()), "stage": stage, "message": str(message)[:800]})
     d["errors"] = d["errors"][-20:]
     limit = config()["limits"]["max_attempts_per_stage"]
@@ -200,3 +201,22 @@ def commit(message):
         if r.returncode != 0:
             git("rebase", "--abort", check=False)
     raise RuntimeError("could not push data/ after 4 attempts")
+
+
+# --------------------------------------------------------------------------- live progress
+
+LIVE_PATH = os.path.join(DATA, "live.json")
+_LAST_LIVE = {"stage": None, "t": 0.0}
+
+
+def progress(date_iso, stage, pct=None, detail=""):
+    """What is happening right now, for the dashboard. Committed when the stage changes and at
+    most once a minute otherwise, so the control room stays live without flooding the history."""
+    import time as _t
+    save_json(LIVE_PATH, {"date": date_iso, "stage": stage, "pct": pct, "detail": detail, "at": iso(now())})
+    if stage != _LAST_LIVE["stage"] or _t.time() - _LAST_LIVE["t"] > 60:
+        _LAST_LIVE.update(stage=stage, t=_t.time())
+        try:
+            commit(f"live: {date_iso} {stage} {'' if pct is None else f'{pct:.0f}%'}")
+        except Exception as e:  # progress is cosmetic; never let it break production
+            print(f"[warning] live progress not pushed: {e}")

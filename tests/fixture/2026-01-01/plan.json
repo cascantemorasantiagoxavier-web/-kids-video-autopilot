@@ -1,0 +1,37 @@
+{
+  "date": "2026-01-01",
+  "format": "fun_facts",
+  "topic": "Test fixture: penguins in the cold",
+  "topic_key": "test-fixture-penguins",
+  "research": {"summary": "Fixture used only by the renderer test.", "sources": [{"title": "a", "url": "https://example.org/a"}, {"title": "b", "url": "https://example.org/b"}]},
+  "hooks": [
+    "You could stand on ice for 3 hours and freeze, but a penguin stands there for 3 months. How?",
+    "Penguins never get cold feet, and the reason is hiding inside their legs.",
+    "What if your feet could stay warm on ice for 100 days?",
+    "Why don't penguins freeze? Let's find out.",
+    "This bird lives where it is minus 40 degrees, and you will not believe how."
+  ],
+  "hook": "You could stand on ice for 3 hours and freeze, but a penguin stands there for 3 months. How?",
+  "titles": ["How Penguins Stay Warm at Minus 40", "Why Penguins Never Freeze", "Penguin Feet Secret", "Penguins vs Cold", "3 Penguin Tricks"],
+  "title": "How Penguins Stay Warm at Minus 40",
+  "thumbnail_text": "NEVER COLD",
+  "thumbnail": {"scene": "s02"},
+  "description": "Test fixture.",
+  "tags": ["penguins"],
+  "scenes": [
+    {"id": "s01", "type": "illustration", "svg": "sky.svg", "motion": "zoom_in", "chapter": "The cold question",
+     "narration": "You could stand on ice for 3 hours and freeze, but a penguin stands there for 3 months. How?"},
+    {"id": "s02", "type": "illustration", "svg": "penguin.svg", "motion": "pan_right", "caption_title": "Fact 1",
+     "narration": "Penguins have thick feathers packed tight like a cozy winter coat."},
+    {"id": "s03", "type": "card", "heading": "Fact 2", "subheading": "Warm blood swaps heat in their legs",
+     "narration": "Their legs work like a heat swapper, so their feet stay cool and their body stays warm.", "chapter": "Heat swapping legs"},
+    {"id": "s04", "type": "quiz", "question": "How do penguins keep warm in a storm?", "options": ["They huddle together", "They dig a hole", "They fly south"], "answer": 0, "countdown": 3,
+     "narration": "Quiz time! How do penguins keep warm in a storm?", "reveal": "They huddle together and take turns in the middle!", "svg": "penguin.svg", "chapter": "Quiz"},
+    {"id": "s05", "type": "quiz", "question": "Would you rather...", "options": ["Slide on ice", "Swim with fish"], "answer": null, "countdown": 3,
+     "narration": "Would you rather slide on ice or swim with fish?", "reveal": "Both sound fun to me!"},
+    {"id": "s06", "type": "illustration", "svg": "sky.svg", "motion": "pan_left", "narration": "And that is how penguins stay toasty."}
+  ],
+  "outro": {"heading": "See you tomorrow!", "subheading": "Keep wondering!", "narration": "See you tomorrow for another adventure!"},
+  "short": {"title": "Penguins never freeze #shorts", "description": "Test", "hook_text": "Why don't penguins freeze?",
+    "scenes": [{"from": "s02", "narration": "Why don't penguins freeze? Thick feathers!"}, {"svg": "sky.svg", "narration": "And they huddle together!"}]}
+}

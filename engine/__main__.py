@@ -1,0 +1,111 @@
+"""Command line.
+
+  python -m engine validate DATE        QA gate for plans/DATE/plan.json (exit 1 if it fails)
+  python -m engine preview DATE         key frames + thumbnail as images, no voice needed
+  python -m engine tick                 advance every recent day by as many stages as possible
+  python -m engine stats                refresh data/stats.json from YouTube
+  python -m engine doctor [--notify]    check every integration for real
+  python -m engine retry DATE           give a failed day a fresh set of attempts
+  python -m engine status               print the state of recent days
+  python -m engine test-render          render the test fixture offline (tone instead of voice)
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+from .core import BUILD, commit, config, state
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    cmd, args = argv[0], argv[1:]
+
+    if cmd == "validate":
+        from .plan import validate
+        rep = validate(args[0])
+        if "--json" in args:
+            print(json.dumps(rep, indent=1))
+        else:
+            print(f"\n{'PASS' if rep['ok'] else 'FAIL'}  {args[0]}  (~{rep.get('estimated_seconds', '?')}s, {rep.get('words', '?')} words)")
+            for e in rep["errors"]:
+                print("  x", e)
+            for w in rep["warnings"]:
+                print("  !", w)
+            for h in rep.get("hooks", [])[:5]:
+                print(f"  hook {h['verdict']:3d} {h['band']:<8} {h['formula']:<22} {h['hook'][:70]}")
+            if rep.get("title"):
+                t = rep["title"]
+                print(f"  title {t['score']}/100  " + "; ".join(m for _, m in t["issues"]))
+        return 0 if rep["ok"] else 1
+
+    if cmd == "preview":
+        from . import render, tts
+        from .plan import load
+        date = args[0]
+        plan = load(date)
+        out = os.path.join(BUILD, "preview", date)
+        os.makedirs(out, exist_ok=True)
+        tl = render.build(plan, date, tts.silent_synth)
+        render.contact_sheet(tl, plan, os.path.join(out, "frames.jpg"), n=min(16, max(8, len(tl.scenes) * 2)))
+        render.thumbnail(plan, date, os.path.join(out, "thumb.jpg"))
+        if plan.get("short"):
+            st = render.build(plan, date, tts.silent_synth, vertical=True)
+            render.contact_sheet(st, plan, os.path.join(out, "short.jpg"), n=4)
+        print(f"preview written to {out} (frames.jpg, thumb.jpg{', short.jpg' if plan.get('short') else ''})")
+        return 0
+
+    if cmd == "tick":
+        from .pipeline import tick
+        tick()
+        return 0
+
+    if cmd == "stats":
+        from .pipeline import stats
+        stats()
+        commit("stats")
+        return 0
+
+    if cmd == "doctor":
+        from .doctor import run
+        ok = run(send_test_notification="--notify" in args)
+        commit("doctor")
+        return 0 if ok else 1
+
+    if cmd == "retry":
+        from .pipeline import retry
+        retry(args[0])
+        commit(f"{args[0]}: retry")
+        return 0
+
+    if cmd == "status":
+        s = state()
+        for date in sorted(s["days"])[-10:]:
+            d = s["days"][date]
+            print(f"{date}  {d['status']:<15} {d.get('title') or ''}  {d.get('url') or ''}")
+        return 0
+
+    if cmd == "test-render":
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        os.environ.setdefault("AUTOPILOT_PLANS", os.path.join(here, "tests", "fixture"))
+        import importlib
+        from . import core
+        core.PLANS = os.environ["AUTOPILOT_PLANS"]
+        from . import plan as P, render, tts
+        importlib.reload(P)
+        render.plan_dir = P.plan_dir
+        config()["video"]["min_seconds"] = 10
+        p = P.load("2026-01-01")
+        res = render.produce(p, "2026-01-01", tts.silent_synth)
+        print(json.dumps(res["qa"], indent=1))
+        return 0 if res["qa"]["ok"] else 1
+
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

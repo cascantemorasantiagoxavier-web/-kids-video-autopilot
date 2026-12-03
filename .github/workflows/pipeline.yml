@@ -1,0 +1,70 @@
+name: Pipeline
+
+# Runs when Claude pushes a new plan, every hour as a safety net (retries, scheduled checks,
+# recovery after any failure), and on demand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ["plans/**", "config.json"]
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "tick | retry YYYY-MM-DD | doctor --notify | stats"
+        default: "tick"
+
+permissions:
+  contents: write
+
+# One pipeline at a time, never cancelled half way: no duplicate renders or uploads.
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+
+jobs:
+  autopilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg and the SVG renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg librsvg2-bin > /dev/null
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -q -r requirements.txt
+
+      - name: Run the autopilot
+        env:
+          COMMAND: ${{ github.event.inputs.command || 'tick' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "kids-autopilot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m engine $COMMAND
+
+      - name: Keep the build report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-report-${{ github.run_id }}
+          path: |
+            build/*/render.json
+            build/*/contact.jpg
+            build/*/thumb.jpg
+          if-no-files-found: ignore
+          retention-days: 14
