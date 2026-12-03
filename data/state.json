@@ -2,7 +2,7 @@
  "days": {
   "2026-12-03": {
    "date": "2026-12-03",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 2
    },
@@ -25,6 +25,10 @@
     {
      "at": "2026-12-03T04:51:17Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-03T04:59:55Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "92f82d040d9b",
@@ -37,7 +41,24 @@
    },
    "topic": "Five real reindeer superpowers for surviving the Arctic winter",
    "title": "5 Reindeer Superpowers Kids Never Knew",
-   "format": "fun_facts"
+   "format": "fun_facts",
+   "release": "day-2026-12-03",
+   "duration": 297.5,
+   "chapters": [
+    "0:00 Meet the reindeer",
+    "0:47 Superpower 1: Color-changing eyes",
+    "1:35 Superpower 2: Clicking knees",
+    "2:25 Superpower 3: Snow-boot hooves",
+    "2:57 Superpower 4: Antlers for girls",
+    "3:45 Superpower 5: Floating fur",
+    "4:13 Your turn",
+    "4:32 Recap"
+   ],
+   "loudness": -14.1,
+   "render_seconds": 429,
+   "has_short": true,
+   "short_duration": 24.9,
+   "produced_at": "2026-12-03T04:59:55Z"
   },
   "2026-12-02": {
    "date": "2026-12-02",
@@ -52,5 +73,5 @@
   "last_tick": "2026-12-03T04:51:15Z",
   "youtube_connected": false
  },
- "updated": "2026-12-03T04:51:17Z"
+ "updated": "2026-12-03T04:59:55Z"
 }
