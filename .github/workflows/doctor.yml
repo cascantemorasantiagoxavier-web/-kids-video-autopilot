@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # the newest state and plans, not the commit that queued this run
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg librsvg2-bin > /dev/null

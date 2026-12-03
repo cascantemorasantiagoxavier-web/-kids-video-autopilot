@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main  # the newest state and plans, not the commit that queued this run
 
       - name: Install ffmpeg and the SVG renderer
         run: |
