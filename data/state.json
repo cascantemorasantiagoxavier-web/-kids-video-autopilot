@@ -88,10 +88,8 @@
   },
   "2026-12-04": {
    "date": "2026-12-04",
-   "status": "produced",
-   "attempts": {
-    "produce": 1
-   },
+   "status": "planned",
+   "attempts": {},
    "errors": [],
    "events": [
     {
@@ -140,8 +138,8 @@
   }
  },
  "system": {
-  "last_tick": "2026-12-03T13:40:13Z",
+  "last_tick": "2026-12-03T13:40:51Z",
   "youtube_connected": false
  },
- "updated": "2026-12-03T13:40:13Z"
+ "updated": "2026-12-03T13:40:51Z"
 }
