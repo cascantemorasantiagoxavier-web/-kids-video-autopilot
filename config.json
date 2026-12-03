@@ -1,0 +1,61 @@
+{
+  "channel": {
+    "name": "",
+    "language": "en",
+    "audience": "Kids aged 5 to 10 in the US, UK, Canada, Australia and every other English-speaking country",
+    "made_for_kids": true,
+    "category_id": "27",
+    "default_tags": ["kids", "for kids", "learning for kids", "fun facts for kids"]
+  },
+  "schedule": {
+    "timezone": "America/Costa_Rica",
+    "publish_time": "15:00",
+    "plan_deadline": "11:30",
+    "min_lead_minutes": 20
+  },
+  "publishing": {
+    "mode": "auto",
+    "privacy": "public",
+    "contains_synthetic_media": false,
+    "upload_captions": true,
+    "confirm_public_grace_minutes": 90
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "crf": 20,
+    "min_seconds": 150,
+    "max_seconds": 900,
+    "intro_bumper": true,
+    "transition_seconds": 0.45
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "en-US-EmmaMultilingualNeural",
+    "rate": "-4%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "enabled": true,
+    "bed_db_under_voice": -23,
+    "bed_db_alone": -14
+  },
+  "shorts": {
+    "enabled": true,
+    "publish_time": "09:00",
+    "max_seconds": 58
+  },
+  "quality": {
+    "min_hook_score": 50,
+    "min_title_score": 55,
+    "min_scenes": 6,
+    "max_title_similarity": 0.6,
+    "max_script_similarity": 0.35
+  },
+  "limits": {
+    "max_attempts_per_stage": 3,
+    "youtube_daily_quota": 10000,
+    "max_tts_chars_per_day": 40000
+  }
+}
