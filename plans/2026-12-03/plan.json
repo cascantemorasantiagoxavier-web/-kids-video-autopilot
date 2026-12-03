@@ -293,7 +293,7 @@
    "id": "s07",
    "type": "illustration",
    "svg": "s07.svg",
-   "motion": "pan_left",
+   "motion": "still",
    "narration": "When reindeer walk, you can hear a funny sound. Click, click, click! It comes from a stretchy tendon in their legs that snaps over a little bone with every step. Scientists think the clicking helps the herd stay together when it's foggy or snowing, and they can't see each other very well. It's like saying, I'm right here, follow me!",
    "layers": [
     {
@@ -587,7 +587,8 @@
    "countdown": 5,
    "chapter": "Your turn",
    "narration": "Now it's your turn to choose. Would you rather have eyes that turn blue in winter, or legs that go click when you walk?",
-   "reveal": "Ooh, both would be so cool. I think I would pick the blue eyes, so I could see in the dark!"
+   "reveal": "Ooh, both would be so cool. I think I would pick the blue eyes, so I could see in the dark!",
+   "svg": "q16.svg"
   },
   {
    "id": "s17",

@@ -135,7 +135,7 @@ fog = fdef + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="70" fill="#fffff
                      for x, y, rx in [(300, 760, 420), (1000, 820, 520), (1700, 770, 420), (650, 900, 380)])
 lay("s07", "s07_fog.svg", fog, move=[-160, 0])
 deer_layer("s07", "s07_near.svg", 860, 1000, 0.92, coat="light", pose="walk", motion={"bob": 5, "period": 1.4, "move": [160, 0], "phase": 0.3})
-for k, (x, y, d) in enumerate([(470, 330, 0.0), (1040, 230, 0.45), (1560, 380, 0.9)]):
+for k, (x, y, d) in enumerate([(540, 330, 0.0), (1000, 200, 0.45), (1560, 290, 0.9)]):
     lay("s07", f"s07_c{k + 1}.svg", pro_bubble(x, y, "CLICK!", 66), on_word="click", delay=d, bob=6, phase=k)
 ambient("s07", "snow")
 
@@ -221,6 +221,14 @@ ambient("s17", "snow", "sparkles")
 # ---------------------------------------------------------------- flat pictures for quizzes (characters included)
 for sid in ("s07", "s13"):
     save(f"{sid}_full.svg", scene(*[uniq_ids(f, f"p{k}_") for k, f in enumerate(FULL[sid])]))
+
+# ---------------------------------------------------------------- would-you-rather picture
+save("q16.svg", scene(f'<clipPath id="QL"><rect width="960" height="1080"/></clipPath><clipPath id="QR"><rect x="960" width="960" height="1080"/></clipPath>'
+                      f'<g clip-path="url(#QL)">{arctic_sky("night")}{glow_stars(50, 51)}{aurora_pro(260, seed=51)}{big_eye(480, 600, 200, "blue")}</g>'
+                      f'<g clip-path="url(#QR)">{arctic_sky("fog")}{snowfield(860, 9, "#f4f7fc", "#dbe4f1")}'
+                      f'{uniq_ids(deer(1300, 990, 0.82, coat="light", pose="walk"), "qd_")}{pro_bubble(1660, 330, "CLICK!", 70)}</g>',
+                      '<rect x="952" y="0" width="16" height="1080" fill="#ffffff"/>',
+                      pro_label(480, 150, "BLUE EYES", 84, "#9fc4ff"), pro_label(1440, 150, "CLICKY LEGS", 84, "#ffd23f")))
 
 # ---------------------------------------------------------------- superpower cards (small framed pictures)
 save("c03.svg", scene(arctic_sky("night"), glow_stars(60, 41), aurora_pro(260, seed=41), big_eye(960, 600, 230, "blue")))
