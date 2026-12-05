@@ -1,7 +1,1 @@
-{
- "date": "2026-12-04",
- "stage": "qa",
- "pct": null,
- "detail": "final quality check",
- "at": "2026-12-03T15:13:44Z"
-}
+{"date": "2026-12-05", "stage": "research", "pct": null, "detail": "Claude is researching today's video", "at": "2026-12-05T10:12:05Z"}
