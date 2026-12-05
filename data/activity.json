@@ -258,5 +258,10 @@
   "at": "2026-12-05T11:03:12Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - Why Do Snowflakes Have 6 Arms? How Snow Is Made is rendered and waiting."
+ },
+ {
+  "at": "2026-12-05T20:55:29Z",
+  "level": "info",
+  "message": "stats: YouTube not connected yet"
  }
 ]
