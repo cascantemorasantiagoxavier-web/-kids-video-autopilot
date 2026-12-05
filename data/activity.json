@@ -248,5 +248,15 @@
   "at": "2026-12-05T11:03:11Z",
   "level": "info",
   "message": "2026-12-05: video produced (358s, -14.1 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-05T11:03:12Z",
+  "level": "warning",
+  "message": "2026-12-05: video is ready but YouTube is not connected yet (add the YT_* secrets)"
+ },
+ {
+  "at": "2026-12-05T11:03:12Z",
+  "level": "notify",
+  "message": "Video ready - YouTube not connected - Why Do Snowflakes Have 6 Arms? How Snow Is Made is rendered and waiting."
  }
 ]
