@@ -173,11 +173,34 @@
    "short_duration": 22.3,
    "produced_at": "2026-12-03T15:14:06Z",
    "waiting_youtube": true
+  },
+  "2026-12-05": {
+   "date": "2026-12-05",
+   "status": "planned",
+   "attempts": {},
+   "errors": [],
+   "events": [
+    {
+     "at": "2026-12-05T10:46:00Z",
+     "status": "planned"
+    }
+   ],
+   "plan_hash": "2123a27b9ab2",
+   "plan_qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "estimated_seconds": 362,
+    "words": 906
+   },
+   "topic": "How a snowflake is made: one snowflake's trip from a speck of dust in a freezing cloud, through six sides, six arms and branches, to a slow one-hour fall onto your mitten",
+   "title": "Why Do Snowflakes Have 6 Arms? How Snow Is Made",
+   "format": "how_it_works"
   }
  },
  "system": {
   "last_tick": "2026-12-05T10:45:59Z",
   "youtube_connected": false
  },
- "updated": "2026-12-05T10:45:59Z"
+ "updated": "2026-12-05T10:46:00Z"
 }

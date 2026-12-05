@@ -228,5 +228,10 @@
   "at": "2026-12-05T08:28:07Z",
   "level": "info",
   "message": "stats: YouTube not connected yet"
+ },
+ {
+  "at": "2026-12-05T10:46:00Z",
+  "level": "info",
+  "message": "2026-12-05: plan approved by QA - \"Why Do Snowflakes Have 6 Arms? How Snow Is Made\" (~362s)"
  }
 ]
