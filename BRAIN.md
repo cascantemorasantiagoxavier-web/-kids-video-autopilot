@@ -123,8 +123,11 @@ highlights, lashes, blush, smiles. Ready pieces: `octo()` (palettes, faces, pose
 brain, camouflage), `deer()` (coats, eye colours, glow, walk/swim, antlers on/off), `fish`,
 `fish_school`, `crab`, `coral_tree`, `brain_coral`, `sea_fan`, `anemone`, `seaweed`, `starfish`,
 `shell`, `pine_pro`, `lichen_pro`, `glossy_heart`, `glossy_drop`, `sparkle`, `pro_bubble`,
-`pro_label`, `badge`. Add at least one new reusable PRO piece every day (a new animal, object or
-place), built the same way.
+`pro_label`, `badge`, and (snow and sky, plans/2026-12-05) `snowflake_pro` (stellar, fern, sectored,
+plate, needle, simple, hexagon; optional face), `ice_hexagon`, `cute_face` (a face for any object),
+`cloud_pro`, `zoomy_pro` (the mascot in pro style), `mitten_pro`, `thermometer_pro`, `magnifier_pro`,
+`dust_speck`, `pollen_grain`, `cozy_house`, `water_molecule`, `ice_cube`. Add at least one new reusable PRO
+piece every day (a new animal, object or place), built the same way.
 
 **Living pictures (engine/anim.py):** draw the background as the scene `svg` and every character,
 bubble and label as a transparent layer (`layer_doc`) listed in the scene's `layers`. Each layer

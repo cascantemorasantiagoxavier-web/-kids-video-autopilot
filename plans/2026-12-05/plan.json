@@ -1,0 +1,1107 @@
+{
+ "date": "2026-12-05",
+ "format": "how_it_works",
+ "topic": "How a snowflake is made: one snowflake's trip from a speck of dust in a freezing cloud, through six sides, six arms and branches, to a slow one-hour fall onto your mitten",
+ "topic_key": "snowflake-how-it-forms",
+ "research": {
+  "summary": "Snow forms in clouds below freezing (0 C / 32 F) (UCAR SciEd). Clouds are tiny water droplets and ice crystals; water vapor is an invisible gas; dust and other particles give vapor a surface to form drops or ice on (NASA Science Kids). A snowflake begins when an extremely cold water droplet freezes onto a pollen or dust particle in the sky, making an ice crystal (NOAA); UCAR: ice crystals form around tiny bits of dust carried up by the wind. Ice crystals are six-sided because of how water molecules organize when they freeze (UCAR; NOAA SciJinks: a snowflake generally starts as a six-faceted prism); ice crystals usually have six sides, occasionally three or 12, never five or eight (NPR report with chemist Thomas Koop; hence 'star snowflakes almost always have 6'). Branches: vapor condenses on the first thing it touches, so a small bump catches more vapor and grows into a branch (SciJinks); a bump sticks out a bit farther than the rest of the crystal and grows faster (Caltech, Libbrecht); branches sprout from the corners (Caltech primer). Temperature sets the basic shape, humidity to a lesser extent: needles at 23 F, flat plates at 5 F (NOAA); columns and slender needles near -5 C (23 F), plates and stars near -15 C (5 F) (Caltech). All six arms see the same conditions at the same times, so they grow about the same (Caltech FAQ; NOAA); snowflakes that spin like tops stay symmetrical (UCAR). Snowflakes usually fall at about 1.5 mph and typically take about an hour to reach the ground (Britannica One Good Fact; Met Office: 1-4 mph, about 1.5 mph typical, roughly an hour). Each flake follows a slightly different path, so no two are alike (NOAA; SciJinks); 'probably no two' (UCAR). A snowflake can be one crystal or many stuck together, as many as 200 (UCAR; Caltech). Wilson 'Snowflake' Bentley, a farmer in Jericho, Vermont, took the first snowflake photograph in 1885 and photographed more than 5,000 snow crystals; he concluded every snowflake was unique (Smithsonian Institution Archives; Met Office). Snowflakes are clear ice; snow looks white because light reflects off the many crystal surfaces, like a pile of crushed glass (Caltech; Met Office). Fresh, uncompacted snow is 90 to 95 percent trapped air (NSIDC), said as 'about nine parts air and one part ice'. Fresh porous snow absorbs sound, so it is quieter after a snowfall (AccuWeather, citing University of Kentucky acoustics professor David Herrin; NSIDC). Honeycomb cells are hexagons (common knowledge, used only as a picture). 'Slower than you walk' compares 1.5 mph with an ordinary walking pace.",
+  "sources": [
+   {
+    "title": "NOAA: How do snowflakes form? Get the science behind snow",
+    "url": "https://www.noaa.gov/stories/how-do-snowflakes-form-science-behind-snow"
+   },
+   {
+    "title": "NOAA SciJinks: How do snowflakes form?",
+    "url": "https://scijinks.gov/about/k-12-education/ice-snow/how-do-snowflakes-form"
+   },
+   {
+    "title": "UCAR Center for Science Education (kids): What are snowflakes?",
+    "url": "https://scied.ucar.edu/kids/snowstorms-blizzards/snowflakes"
+   },
+   {
+    "title": "NASA Science Kids: How do clouds form?",
+    "url": "https://science.nasa.gov/kids/earth/how-do-clouds-form/"
+   },
+   {
+    "title": "Caltech (K. Libbrecht): A snowflake primer",
+    "url": "https://www.its.caltech.edu/~atomic/snowcrystals/primer/primer-old.htm"
+   },
+   {
+    "title": "Caltech (K. Libbrecht): Snow crystal branching",
+    "url": "https://www.its.caltech.edu/~atomic/snowcrystals/dendrites/dendrite.htm"
+   },
+   {
+    "title": "Caltech (K. Libbrecht): Snowflake FAQs",
+    "url": "https://www.its.caltech.edu/~atomic/snowcrystals/faqs/faqs.htm"
+   },
+   {
+    "title": "SnowCrystals.com (K. Libbrecht): Why is snow white?",
+    "url": "https://snowcrystals.com/white/white.html"
+   },
+   {
+    "title": "NPR: What's wrong with this snowflake?",
+    "url": "https://www.npr.org/2009/12/23/121827582/whats-wrong-with-this-snowflake"
+   },
+   {
+    "title": "Britannica: How fast is a snowflake?",
+    "url": "https://britannica.com/one-good-fact/how-fast-is-a-snowflake"
+   },
+   {
+    "title": "Met Office: 10 facts about snow",
+    "url": "https://www.metoffice.gov.uk/learning/snow/10-facts-about-snow"
+   },
+   {
+    "title": "Smithsonian Institution Archives: Wilson A. Bentley, pioneering photographer of snowflakes",
+    "url": "https://torch.si.edu/2015/02/wilson-a-bentley-pioneering-photographer-of-snowflakes"
+   },
+   {
+    "title": "NSIDC: Why snow matters",
+    "url": "https://nsidc.org/learn/parts-cryosphere/snow/why-snow-matters"
+   },
+   {
+    "title": "AccuWeather: Why does it become so quiet after a fresh snowfall?",
+    "url": "https://www.accuweather.com/en/weather-news/why-does-it-become-so-quiet-after-a-fresh-snowfall/352439"
+   }
+  ]
+ },
+ "hooks": [
+  "You will never find a snowflake with 8 arms, but star snowflakes almost always have 6. How does a star like that grow from 1 speck of dust?",
+  "Every star-shaped snowflake you have ever seen has 6 arms. But how does a speck of dust grow them before it lands?",
+  "A snowflake takes about 1 hour to fall to your mitten. But what happens to it before it lands?",
+  "You have caught a snowflake on your mitten, but did you know it started as 1 tiny speck of dust? How?",
+  "You could never fall for a whole hour, but a snowflake does it every time it snows. How?"
+ ],
+ "hook": "You will never find a snowflake with 8 arms, but star snowflakes almost always have 6. How does a star like that grow from 1 speck of dust?",
+ "titles": [
+  "Why Do Snowflakes Have 6 Arms? How Snow Is Made",
+  "How Snowflakes Form: From 1 Speck to 6 Arms",
+  "How Is a Snowflake Made? Watch 1 Grow in a Cloud",
+  "Why Every Snowflake Has 6 Sides (Snow Science for Kids)",
+  "How Do Snowflakes Form? 1 Snowflake's Trip for Kids",
+  "The 1-Hour Trip of a Snowflake: How Snow Forms",
+  "Snowflakes for Kids: Why They Have 6 Arms",
+  "How Snowflakes Grow 6 Arms (Snow Science for Kids)",
+  "Where Do Snowflakes Come From? 4 Steps for Kids",
+  "How a Snowflake Grows: 4 Steps From Cloud to Mitten"
+ ],
+ "title": "Why Do Snowflakes Have 6 Arms? How Snow Is Made",
+ "thumbnail_text": "FROM DUST?!",
+ "thumbnail": {
+  "svg": "thumb.svg",
+  "text_side": "left",
+  "zoom": 1.0
+ },
+ "description": "Why do snowflakes have 6 sides and 6 arms? How do snowflakes form? In this snow science video for kids, follow one snowflake from a tiny speck of dust in a freezing cloud all the way down to your mitten.\nLearn how snow is made, why snowflakes look so different, why snow looks white, and what Wilson \"Snowflake\" Bentley discovered, with two quizzes and a would-you-rather question.",
+ "tags": [
+  "how do snowflakes form",
+  "how is snow made",
+  "why do snowflakes have 6 sides",
+  "snowflakes for kids",
+  "snow science for kids",
+  "how snowflakes are made",
+  "snowflake facts for kids",
+  "winter science for kids",
+  "weather for kids",
+  "no two snowflakes are alike",
+  "why is snow white",
+  "Wilson Bentley snowflakes",
+  "science for kids"
+ ],
+ "search_queries": [
+  "why do snowflakes have 6 sides",
+  "how do snowflakes form for kids",
+  "how is snow made"
+ ],
+ "palette": {
+  "bg1": "#2A5BD7",
+  "bg2": "#7B5CFF",
+  "accent": "#FFD23F"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "type": "illustration",
+   "svg": "s01.svg",
+   "motion": "zoom_in",
+   "narration": "You will never find a snowflake with 8 arms, but star snowflakes almost always have 6. How does a star like that grow from 1 speck of dust? Today we are going to follow one little snowflake on its whole trip, from high up in a winter cloud all the way down to your mitten. The trip has four big steps. Ready? Let's go!",
+   "chapter": "Meet our snowflake",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "layers": [
+    {
+     "svg": "s01_flake.svg",
+     "anchor": [
+      0.640625,
+      0.3055555555555556
+     ],
+     "move": [
+      230,
+      150
+     ],
+     "sway": 6,
+     "bob": 8,
+     "period": 3.4,
+     "blink": "s01_flake_blink.svg"
+    },
+    {
+     "svg": "s01_mitten.svg",
+     "anchor": [
+      0.7760416666666666,
+      0.7129629629629629
+     ],
+     "bob": 6,
+     "period": 3.4,
+     "sway": 1.5
+    },
+    {
+     "svg": "s01_b1.svg",
+     "on_word": "never",
+     "bob": 5,
+     "phase": 0.4
+    },
+    {
+     "svg": "s01_b2.svg",
+     "on_word": "star",
+     "bob": 5,
+     "phase": 1.2
+    },
+    {
+     "svg": "s01_b3.svg",
+     "on_word": "four",
+     "bob": 5,
+     "phase": 2.0
+    }
+   ],
+   "ambient": [
+    "snow",
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "illustration",
+   "svg": "s02.svg",
+   "motion": "pan_right",
+   "narration": "Our trip starts way up high, inside a big gray winter cloud. A cloud is made of tiny water droplets, far too small to see one by one. Around them floats water vapor. That's water as an invisible gas. To make snow, the cloud has to be really cold, below freezing. That means colder than thirty-two degrees Fahrenheit, or zero degrees Celsius.",
+   "layers": [
+    {
+     "svg": "s02_zoomy.svg",
+     "anchor": [
+      0.2708333333333333,
+      0.5555555555555556
+     ],
+     "move": [
+      150,
+      -40
+     ],
+     "bob": 12,
+     "period": 3.0,
+     "sway": 2,
+     "blink": "s02_zoomy_blink.svg"
+    },
+    {
+     "svg": "s02_drops.svg",
+     "on_word": "droplets",
+     "bob": 4
+    },
+    {
+     "svg": "s02_vapor.svg",
+     "on_word": "vapor",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s02_thermo.svg",
+     "anchor": [
+      0.8541666666666666,
+      0.6
+     ],
+     "bob": 5,
+     "period": 3.6
+    },
+    {
+     "svg": "s02_cold.svg",
+     "on_word": "freezing",
+     "bob": 4,
+     "phase": 2
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "c1",
+   "type": "card",
+   "heading": "Step 1",
+   "subheading": "A tiny speck",
+   "narration": "Step one: a tiny speck!",
+   "icon_svg": "c1.svg",
+   "chapter": "Step 1: A speck of dust"
+  },
+  {
+   "id": "s04",
+   "type": "illustration",
+   "svg": "s04.svg",
+   "motion": "zoom_in",
+   "narration": "The wind can carry tiny bits of dust and pollen way up into the sky. Here's the fun part. Inside the freezing cloud, a super cold droplet of water freezes onto one of those specks. And just like that, we have a tiny ice crystal. It is the seed of our snowflake, and it's much too small for you to see!",
+   "focus": [
+    0.46,
+    0.46
+   ],
+   "layers": [
+    {
+     "svg": "s04_speck.svg",
+     "anchor": [
+      0.4375,
+      0.48148148148148145
+     ],
+     "bob": 6,
+     "period": 3.2,
+     "blink": "s04_speck_blink.svg"
+    },
+    {
+     "svg": "s04_drop.svg",
+     "fade": [
+      1,
+      0,
+      0.55,
+      0.68
+     ],
+     "move": [
+      -120,
+      110
+     ],
+     "bob": 5,
+     "period": 2.4,
+     "blink": "s04_drop_blink.svg"
+    },
+    {
+     "svg": "s04_ice.svg",
+     "on_word": "crystal",
+     "bob": 6,
+     "period": 3.2,
+     "anchor": [
+      0.4375,
+      0.48148148148148145
+     ]
+    },
+    {
+     "svg": "s04_dust.svg",
+     "on_word": "dust",
+     "bob": 4
+    },
+    {
+     "svg": "s04_pollen.svg",
+     "on_word": "pollen",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s04_small.svg",
+     "on_word": "small",
+     "bob": 4,
+     "phase": 2
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "card",
+   "heading": "Step 2",
+   "subheading": "Six sides",
+   "narration": "Step two: six sides!",
+   "icon_svg": "c2.svg",
+   "chapter": "Step 2: Six sides"
+  },
+  {
+   "id": "s06",
+   "type": "illustration",
+   "svg": "s06.svg",
+   "motion": "still",
+   "narration": "Ice is made of water molecules. They are the tiniest pieces of water there are. When water freezes, these little pieces link up in a pattern with six sides, called a hexagon. So our ice crystal starts out with six sides too, just like a cell in a honeycomb. Let's count the sides together. One, two, three, four, five, six!",
+   "layers": [
+    {
+     "svg": "s06_hex.svg",
+     "anchor": [
+      0.5,
+      0.5
+     ],
+     "bob": 8,
+     "period": 3.4,
+     "blink": "s06_hex_blink.svg"
+    },
+    {
+     "svg": "s06_n1.svg",
+     "on_word": "one",
+     "bob": 4,
+     "phase": 0.0
+    },
+    {
+     "svg": "s06_n2.svg",
+     "on_word": "two",
+     "bob": 4,
+     "phase": 0.5
+    },
+    {
+     "svg": "s06_n3.svg",
+     "on_word": "three",
+     "bob": 4,
+     "phase": 1.0
+    },
+    {
+     "svg": "s06_n4.svg",
+     "on_word": "four",
+     "bob": 4,
+     "phase": 1.5
+    },
+    {
+     "svg": "s06_n5.svg",
+     "on_word": "five",
+     "bob": 4,
+     "phase": 2.0
+    },
+    {
+     "svg": "s06_n6.svg",
+     "on_word": "five",
+     "bob": 4,
+     "phase": 2.5,
+     "delay": 0.55
+    },
+    {
+     "svg": "s06_mol.svg",
+     "on_word": "molecules",
+     "bob": 6,
+     "phase": 1.0
+    },
+    {
+     "svg": "s06_hexlabel.svg",
+     "on_word": "hexagon",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "quiz",
+   "question": "How many sides does an ice crystal have?",
+   "options": [
+    "Four",
+    "Six",
+    "Eight"
+   ],
+   "answer": 1,
+   "countdown": 6,
+   "narration": "Quiz time! How many sides does an ice crystal have? Four, six, or eight? Think fast!",
+   "reveal": "Six! That's why you will never find a snowflake with five or eight sides. Great job if you got it!",
+   "svg": "q1.svg"
+  },
+  {
+   "id": "c3",
+   "type": "card",
+   "heading": "Step 3",
+   "subheading": "Growing arms",
+   "narration": "Step three: growing arms!",
+   "icon_svg": "c3.svg",
+   "chapter": "Step 3: Growing arms"
+  },
+  {
+   "id": "s09",
+   "type": "illustration",
+   "svg": "s09.svg",
+   "motion": "zoom_in",
+   "narration": "Now our crystal starts to grow. Water vapor in the cloud bumps into it and freezes right on, bit by bit. Look at the six corners. They stick out a little farther than the flat sides, so they catch more water vapor. That means the corners grow the fastest, and they stretch out into six arms!",
+   "focus": [
+    0.5,
+    0.48
+   ],
+   "layers": [
+    {
+     "svg": "s09_arms.svg",
+     "grow": [
+      0.42,
+      1.0
+     ],
+     "anchor": [
+      0.5,
+      0.48148148148148145
+     ],
+     "sway": 1
+    },
+    {
+     "svg": "s09_plate.svg",
+     "anchor": [
+      0.5,
+      0.48148148148148145
+     ],
+     "sway": 1,
+     "blink": "s09_plate_blink.svg"
+    },
+    {
+     "svg": "s09_vapor.svg",
+     "twinkle": 0.35,
+     "twinkle_period": 1.4
+    },
+    {
+     "svg": "s09_l1.svg",
+     "on_word": "corners",
+     "bob": 4
+    },
+    {
+     "svg": "s09_l2.svg",
+     "on_word": "fastest",
+     "bob": 4,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "motes",
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "illustration",
+   "svg": "s10.svg",
+   "motion": "zoom_out",
+   "narration": "Then the same trick happens again and again. Little bumps on each arm stick out, catch more vapor, and grow into side branches. Bumps on those branches can grow even more branches. That's how a tiny hexagon turns into a sparkly star!",
+   "layers": [
+    {
+     "svg": "s10_a.svg",
+     "bob": 6,
+     "period": 3.2
+    },
+    {
+     "svg": "s10_b.svg",
+     "on_word": "trick",
+     "bob": 6,
+     "period": 3.2,
+     "phase": 0.8
+    },
+    {
+     "svg": "s10_c.svg",
+     "on_word": "branches",
+     "bob": 6,
+     "period": 3.2,
+     "phase": 1.6
+    },
+    {
+     "svg": "s10_star.svg",
+     "on_word": "sparkly",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s11",
+   "type": "illustration",
+   "svg": "s11.svg",
+   "motion": "still",
+   "narration": "And here's a cool secret. How cold it is changes the shape. When the air is just a little colder than freezing, crystals can grow into long, thin needles. When it's much colder, they grow into flat plates and fancy stars. How wet the air is changes the shape too.",
+   "layers": [
+    {
+     "svg": "s11_needles.svg",
+     "pop": 0.4,
+     "bob": 6,
+     "period": 3.4
+    },
+    {
+     "svg": "s11_stars.svg",
+     "pop": 0.9,
+     "bob": 6,
+     "period": 3.4,
+     "phase": 1.2
+    },
+    {
+     "svg": "s11_l1.svg",
+     "on_word": "needles",
+     "bob": 4
+    },
+    {
+     "svg": "s11_l2.svg",
+     "on_word": "plates",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s11_wet.svg",
+     "on_word": "wet",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "card",
+   "heading": "Step 4",
+   "subheading": "The long fall",
+   "narration": "Step four: the long fall!",
+   "icon_svg": "c4.svg",
+   "chapter": "Step 4: The long fall"
+  },
+  {
+   "id": "s13",
+   "type": "illustration",
+   "svg": "s13.svg",
+   "motion": "pan_down",
+   "narration": "When our snowflake gets heavy enough, it starts to fall. But it is in no hurry! Snowflakes usually fall at about one and a half miles an hour. That's slower than you walk! A snowflake can take about an hour to reach the ground.",
+   "layers": [
+    {
+     "svg": "s13_flake.svg",
+     "anchor": [
+      0.3854166666666667,
+      0.3055555555555556
+     ],
+     "move": [
+      260,
+      420
+     ],
+     "sway": 8,
+     "bob": 6,
+     "period": 3.0,
+     "blink": "s13_flake_blink.svg"
+    },
+    {
+     "svg": "s13_mph.svg",
+     "on_word": "one",
+     "bob": 4
+    },
+    {
+     "svg": "s13_walk.svg",
+     "on_word": "slower",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s13_hour.svg",
+     "on_word": "ground",
+     "bob": 4,
+     "phase": 2
+    }
+   ],
+   "ambient": [
+    "snow"
+   ]
+  },
+  {
+   "id": "s14",
+   "type": "illustration",
+   "svg": "s14.svg",
+   "motion": "zoom_out",
+   "narration": "On the way down, it floats through air that's a little colder here and a little wetter there. Every change adds a new pattern to the arms. All six arms feel the same weather at the same time, so they grow almost the same. And a snowflake that spins like a top as it falls stays nice and even.",
+   "layers": [
+    {
+     "svg": "s14_ring.svg",
+     "on_word": "same",
+     "bob": 5,
+     "period": 3.6
+    },
+    {
+     "svg": "s14_spin.svg",
+     "sway": 12,
+     "period": 2.6,
+     "anchor": [
+      0.5,
+      0.48148148148148145
+     ]
+    },
+    {
+     "svg": "s14_flake.svg",
+     "sway": 10,
+     "period": 2.6,
+     "anchor": [
+      0.5,
+      0.48148148148148145
+     ],
+     "bob": 4,
+     "blink": "s14_flake_blink.svg"
+    },
+    {
+     "svg": "s14_l1.svg",
+     "on_word": "same",
+     "bob": 4
+    },
+    {
+     "svg": "s14_l2.svg",
+     "on_word": "spins",
+     "bob": 4,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "sparkles",
+    "motes"
+   ]
+  },
+  {
+   "id": "s15",
+   "type": "illustration",
+   "svg": "s15.svg",
+   "motion": "still",
+   "narration": "Every snowflake takes its own path through the sky, so each one meets slightly different weather. That's why scientists say you will probably never find two snowflakes that are exactly the same. Some snowflakes are just one crystal. Others are lots of crystals stuck together, as many as two hundred!",
+   "chapter": "No two alike",
+   "layers": [
+    {
+     "svg": "s15_f1.svg",
+     "pop": 0.3,
+     "bob": 3,
+     "period": 3.0,
+     "phase": 0.0
+    },
+    {
+     "svg": "s15_f2.svg",
+     "pop": 0.7,
+     "bob": 3,
+     "period": 3.3,
+     "phase": 0.5
+    },
+    {
+     "svg": "s15_f3.svg",
+     "pop": 1.1,
+     "bob": 3,
+     "period": 3.6,
+     "phase": 1.0
+    },
+    {
+     "svg": "s15_f4.svg",
+     "pop": 1.5000000000000002,
+     "bob": 3,
+     "period": 3.9,
+     "phase": 1.5
+    },
+    {
+     "svg": "s15_f5.svg",
+     "pop": 1.9000000000000001,
+     "bob": 3,
+     "period": 4.2,
+     "phase": 2.0
+    },
+    {
+     "svg": "s15_f6.svg",
+     "pop": 2.3,
+     "bob": 3,
+     "period": 4.5,
+     "phase": 2.5
+    },
+    {
+     "svg": "s15_l1.svg",
+     "on_word": "never",
+     "bob": 4
+    },
+    {
+     "svg": "s15_l2.svg",
+     "on_word": "hundred",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s16",
+   "type": "illustration",
+   "svg": "s16.svg",
+   "motion": "zoom_out",
+   "narration": "Here's a true story. In 1885, a farmer in Vermont named Wilson Bentley became the first person to take a photo of a single snowflake. People called him Snowflake Bentley. He photographed more than five thousand snowflakes, and he found that every single one was different!",
+   "layers": [
+    {
+     "svg": "s16_p1.svg",
+     "on_word": "photographed",
+     "delay": 0.0,
+     "bob": 5,
+     "phase": 0.0
+    },
+    {
+     "svg": "s16_p2.svg",
+     "on_word": "photographed",
+     "delay": 0.35,
+     "bob": 5,
+     "phase": 0.7
+    },
+    {
+     "svg": "s16_p3.svg",
+     "on_word": "photographed",
+     "delay": 0.7,
+     "bob": 5,
+     "phase": 1.4
+    },
+    {
+     "svg": "s16_year.svg",
+     "on_word": "farmer",
+     "bob": 4
+    },
+    {
+     "svg": "s16_name.svg",
+     "on_word": "called",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s16_count.svg",
+     "on_word": "thousand",
+     "bob": 4,
+     "phase": 2
+    }
+   ],
+   "ambient": [
+    "snow"
+   ]
+  },
+  {
+   "id": "s17",
+   "type": "illustration",
+   "svg": "s17.svg",
+   "motion": "zoom_out",
+   "narration": "Now here's a puzzle. Snowflakes are made of ice, and ice is clear, like a window. So why does a big pile of snow look white?",
+   "chapter": "Why snow looks white",
+   "layers": [
+    {
+     "svg": "s17_cube.svg",
+     "on_word": "clear",
+     "bob": 4,
+     "period": 3.4
+    },
+    {
+     "svg": "s17_snow.svg",
+     "on_word": "white",
+     "bob": 4,
+     "period": 3.4,
+     "phase": 1.2
+    },
+    {
+     "svg": "s17_q.svg",
+     "on_word": "why",
+     "pulse": 0.06,
+     "pulse_period": 1.6,
+     "anchor": [
+      0.5,
+      0.45
+     ]
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "quiz",
+   "question": "Why does snow look white?",
+   "options": [
+    "Clouds paint it",
+    "Light bounces off the crystals",
+    "It's full of milk"
+   ],
+   "answer": 1,
+   "countdown": 6,
+   "narration": "Quiz time! Why does snow look white? Do clouds paint it? Does light bounce off the crystals? Or is it full of milk? Think fast!",
+   "reveal": "Light bounces off the crystals! Snow has so many tiny ice faces that almost all the light bounces back to your eyes, so it looks white. A pile of crushed glass looks white for the same reason.",
+   "svg": "q2.svg"
+  },
+  {
+   "id": "s19",
+   "type": "illustration",
+   "svg": "s19.svg",
+   "motion": "zoom_out",
+   "narration": "At last, our snowflake lands, maybe right on your mitten! Fresh, fluffy snow is mostly air, trapped between all those branches. It's about nine parts air and just one part ice! All that fluffy snow soaks up sounds, and that's why a snowy day can feel so quiet.",
+   "layers": [
+    {
+     "svg": "s19_mitten.svg",
+     "bob": 4,
+     "period": 3.4,
+     "anchor": [
+      0.3333333333333333,
+      0.65
+     ]
+    },
+    {
+     "svg": "s19_flake.svg",
+     "bob": 4,
+     "period": 3.4,
+     "sway": 2,
+     "anchor": [
+      0.3385416666666667,
+      0.24074074074074073
+     ]
+    },
+    {
+     "svg": "s19_zoom.svg",
+     "on_word": "fluffy",
+     "bob": 4,
+     "period": 3.6,
+     "phase": 0.6
+    },
+    {
+     "svg": "s19_air.svg",
+     "on_word": "nine",
+     "bob": 4
+    },
+    {
+     "svg": "s19_quiet.svg",
+     "on_word": "quiet",
+     "bob": 4,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "snow",
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "quiz",
+   "question": "Would you rather be...",
+   "options": [
+    "A star snowflake",
+    "A needle snowflake"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "narration": "Last one, and there is no wrong answer. Would you rather be a star snowflake with six sparkly arms, or a long, thin needle snowflake?",
+   "reveal": "Ooh, tough choice! I think I would pick the star, so I could wave all six arms on the way down.",
+   "svg": "q3.svg"
+  },
+  {
+   "id": "s21",
+   "type": "illustration",
+   "svg": "s21.svg",
+   "motion": "zoom_out",
+   "narration": "Let's remember our snowflake's trip. Step one, a tiny speck of dust. Step two, a six-sided crystal. Step three, six arms and lots of branches. Step four, a long, slow fall. So now you know why a snowflake never has eight arms. Next time it snows, look closely. Every flake you see made that whole trip, just to land on you!",
+   "chapter": "Recap",
+   "layers": [
+    {
+     "svg": "s21_s1.svg",
+     "on_word": "speck",
+     "bob": 5,
+     "phase": 0.0
+    },
+    {
+     "svg": "s21_s2.svg",
+     "on_word": "six",
+     "bob": 5,
+     "phase": 0.6
+    },
+    {
+     "svg": "s21_s3.svg",
+     "on_word": "arms",
+     "bob": 5,
+     "phase": 1.2
+    },
+    {
+     "svg": "s21_s4.svg",
+     "on_word": "fall",
+     "bob": 5,
+     "phase": 1.7999999999999998
+    },
+    {
+     "svg": "s21_zoomy.svg",
+     "bob": 10,
+     "period": 3.0,
+     "sway": 2,
+     "anchor": [
+      0.8125,
+      0.19444444444444445
+     ],
+     "blink": "s21_zoomy_blink.svg"
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  }
+ ],
+ "outro": {
+  "heading": "See you tomorrow!",
+  "subheading": "Stay curious!",
+  "narration": "That's all for today. Stay curious, and see you tomorrow on Zoomy Facts!"
+ },
+ "short": {
+  "title": "Every snowflake grows from DUST?! #shorts",
+  "description": "Every snowflake grows around a tiny speck of dust high in a freezing cloud. How snow is made, a true science fact for kids.",
+  "hook_text": "Snowflakes grow from... dust?!",
+  "scenes": [
+   {
+    "from": "s04",
+    "fit": "tall",
+    "motion": "zoom_in",
+    "layers": [
+     {
+      "svg": "s04_speck.svg",
+      "anchor": [
+       0.4375,
+       0.48148148148148145
+      ],
+      "bob": 6,
+      "period": 3.2,
+      "blink": "s04_speck_blink.svg"
+     },
+     {
+      "svg": "s04_drop.svg",
+      "fade": [
+       1,
+       0,
+       0.55,
+       0.68
+      ],
+      "move": [
+       -120,
+       110
+      ],
+      "bob": 5,
+      "period": 2.4,
+      "blink": "s04_drop_blink.svg"
+     },
+     {
+      "svg": "s04_ice.svg",
+      "on_word": "crystal",
+      "bob": 6,
+      "period": 3.2,
+      "anchor": [
+       0.4375,
+       0.48148148148148145
+      ]
+     }
+    ],
+    "narration": "Every snowflake grows around a tiny speck of dust, high up in a freezing cloud!",
+    "ambient": [
+     "motes"
+    ]
+   },
+   {
+    "from": "s06",
+    "fit": "tall",
+    "layers": [
+     {
+      "svg": "s06_hex.svg",
+      "anchor": [
+       0.5,
+       0.5
+      ],
+      "bob": 8,
+      "period": 3.4,
+      "blink": "s06_hex_blink.svg"
+     },
+     {
+      "svg": "s06_n1.svg",
+      "on_word": "one",
+      "bob": 4,
+      "phase": 0.0
+     },
+     {
+      "svg": "s06_n2.svg",
+      "on_word": "two",
+      "bob": 4,
+      "phase": 0.5
+     },
+     {
+      "svg": "s06_n3.svg",
+      "on_word": "three",
+      "bob": 4,
+      "phase": 1.0
+     },
+     {
+      "svg": "s06_n4.svg",
+      "on_word": "four",
+      "bob": 4,
+      "phase": 1.5
+     },
+     {
+      "svg": "s06_n5.svg",
+      "on_word": "five",
+      "bob": 4,
+      "phase": 2.0
+     },
+     {
+      "svg": "s06_n6.svg",
+      "on_word": "five",
+      "bob": 4,
+      "phase": 2.5,
+      "delay": 0.55
+     }
+    ],
+    "narration": "A super cold droplet freezes onto the speck, in a shape with six sides.",
+    "ambient": [
+     "sparkles"
+    ]
+   },
+   {
+    "from": "s10",
+    "fit": "wide",
+    "narration": "The corners catch the most water vapor, so they grow into six arms, and then into branches."
+   },
+   {
+    "from": "s15",
+    "fit": "tall",
+    "layers": [
+     {
+      "svg": "s15_f1.svg",
+      "pop": 0.3,
+      "bob": 3,
+      "period": 3.0,
+      "phase": 0.0
+     },
+     {
+      "svg": "s15_f2.svg",
+      "pop": 0.7,
+      "bob": 3,
+      "period": 3.3,
+      "phase": 0.5
+     },
+     {
+      "svg": "s15_f3.svg",
+      "pop": 1.1,
+      "bob": 3,
+      "period": 3.6,
+      "phase": 1.0
+     },
+     {
+      "svg": "s15_f4.svg",
+      "pop": 1.5000000000000002,
+      "bob": 3,
+      "period": 3.9,
+      "phase": 1.5
+     },
+     {
+      "svg": "s15_f5.svg",
+      "pop": 1.9000000000000001,
+      "bob": 3,
+      "period": 4.2,
+      "phase": 2.0
+     },
+     {
+      "svg": "s15_f6.svg",
+      "pop": 2.3,
+      "bob": 3,
+      "period": 4.5,
+      "phase": 2.5
+     },
+     {
+      "svg": "s15_l1.svg",
+      "on_word": "never",
+      "bob": 4
+     }
+    ],
+    "narration": "Every flake takes its own path down, so probably no two are exactly the same. But every single one began the same way.",
+    "ambient": [
+     "sparkles"
+    ]
+   }
+  ]
+ }
+}

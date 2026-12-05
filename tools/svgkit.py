@@ -1076,3 +1076,483 @@ def deer(x, y, s=1.0, coat="brown", eye="gold", glow=False, antlers=1.0, face="h
     if pose == "swim":
         g = f'<g transform="translate(0 150)">{tail + body + neck + mane + head}</g>'
     return out + f'<g transform="translate({x} {y}) scale({sx} {s})">{g}</g>'
+
+
+# ================================================================ SNOW & SKY (Dec 2026, snowflake video)
+# Reusable pieces: cute_face() for any object, snowflake_pro() (six-fold, many kinds, optional face),
+# ice_hexagon() (the baby crystal), cloud_pro(), zoomy_pro() (the channel mascot in pro style),
+# mitten_pro(), thermometer_pro(), magnifier_pro(), dust_speck(), pollen_grain(), cozy_house().
+
+def cute_face(x, y, s=1.0, mood="happy", line="#1b3a6b", iris="#2f7bff", blush="#ff8fb0", look=(0, 0),
+              eye_gap=46, eye_r=24, mouth_y=40, lashes=True):
+    """A cartoon face for any object. (x, y) is the point between the eyes.
+    mood: happy, joy, blink, surprised, wink, calm, curious."""
+    lx, ly = look
+    out = ""
+    for k, ex in enumerate((-eye_gap, eye_gap)):
+        closed = mood in ("joy", "blink") or (mood == "wink" and k == 1)
+        if closed:
+            if mood == "blink":
+                out += (f'<path d="M{ex - eye_r} {2} Q {ex} {eye_r * 0.8:.1f} {ex + eye_r} {2}" stroke="{line}" '
+                        f'stroke-width="{eye_r * 0.3:.1f}" fill="none" stroke-linecap="round"/>')
+                if lashes:
+                    out += (f'<path d="M{ex - eye_r * 0.9:.1f} 4 l {-eye_r * 0.4:.1f} {-eye_r * 0.25:.1f} M{ex + eye_r * 0.9:.1f} 4 '
+                            f'l {eye_r * 0.4:.1f} {-eye_r * 0.25:.1f}" stroke="{line}" stroke-width="{eye_r * 0.18:.1f}" stroke-linecap="round"/>')
+            else:
+                out += (f'<path d="M{ex - eye_r} {eye_r * 0.3:.1f} Q {ex} {-eye_r * 0.9:.1f} {ex + eye_r} {eye_r * 0.3:.1f}" '
+                        f'stroke="{line}" stroke-width="{eye_r * 0.3:.1f}" fill="none" stroke-linecap="round"/>')
+            continue
+        rr = eye_r * (1.12 if mood == "surprised" else 1.0)
+        ig, idef = radial([(0, _shade(iris, 0.55), 1), (0.7, iris, 1), (1, _shade(iris, -0.45), 1)], cx=0.5, cy=0.62, r=0.6)
+        pr = 0.66 if mood != "surprised" else 0.52
+        out += (idef + f'<ellipse cx="{ex}" cy="0" rx="{rr * 0.88:.1f}" ry="{rr:.1f}" fill="#ffffff" stroke="{line}" stroke-width="{eye_r * 0.2:.1f}"/>'
+                f'<ellipse cx="{ex}" cy="{rr * 0.45:.1f}" rx="{rr * 0.7:.1f}" ry="{rr * 0.38:.1f}" fill="#dfe8ff" opacity="0.6"/>'
+                f'<circle cx="{ex + lx:.1f}" cy="{rr * 0.12 + ly:.1f}" r="{rr * pr:.1f}" fill="url(#{ig})"/>'
+                f'<circle cx="{ex + lx:.1f}" cy="{rr * 0.12 + ly:.1f}" r="{rr * pr * 0.52:.1f}" fill="#120f1f"/>'
+                f'<circle cx="{ex + lx + rr * 0.24:.1f}" cy="{ly - rr * 0.22:.1f}" r="{rr * 0.22:.1f}" fill="#ffffff"/>'
+                f'<circle cx="{ex + lx - rr * 0.2:.1f}" cy="{ly + rr * 0.34:.1f}" r="{rr * 0.1:.1f}" fill="#ffffff"/>')
+        if lashes:
+            sd = -1 if ex < 0 else 1
+            out += (f'<path d="M{ex + sd * rr * 0.55:.1f} {-rr * 0.82:.1f} l {sd * rr * 0.3:.1f} {-rr * 0.32:.1f} '
+                    f'M{ex + sd * rr * 0.82:.1f} {-rr * 0.5:.1f} l {sd * rr * 0.36:.1f} {-rr * 0.18:.1f}" stroke="{line}" '
+                    f'stroke-width="{eye_r * 0.16:.1f}" stroke-linecap="round"/>')
+        if mood == "surprised":
+            out += f'<path d="M{ex - rr * 0.6:.1f} {-rr * 1.5:.1f} q {rr * 0.6:.1f} {-rr * 0.45:.1f} {rr * 1.2:.1f} 0" stroke="{line}" stroke-width="{eye_r * 0.18:.1f}" fill="none" stroke-linecap="round"/>'
+        if mood == "curious" and ex > 0:
+            out += f'<path d="M{ex - rr * 0.6:.1f} {-rr * 1.45:.1f} q {rr * 0.6:.1f} {-rr * 0.3:.1f} {rr * 1.1:.1f} {rr * 0.1:.1f}" stroke="{line}" stroke-width="{eye_r * 0.18:.1f}" fill="none" stroke-linecap="round"/>'
+    m = mouth_y
+    w = eye_gap * 0.55
+    mouths = {
+        "happy": (f'<path d="M{-w:.1f} {m} Q 0 {m + w * 1.1:.1f} {w:.1f} {m}" stroke="{line}" stroke-width="{eye_r * 0.28:.1f}" fill="#c2335e" stroke-linejoin="round" stroke-linecap="round"/>'
+                  f'<path d="M{-w * 0.45:.1f} {m + w * 0.55:.1f} Q 0 {m + w * 0.85:.1f} {w * 0.45:.1f} {m + w * 0.55:.1f}" fill="#ff8fab"/>'),
+        "joy": (f'<path d="M{-w * 1.15:.1f} {m - 2} Q 0 {m + w * 1.6:.1f} {w * 1.15:.1f} {m - 2} Z" fill="#c2335e" stroke="{line}" stroke-width="{eye_r * 0.26:.1f}" stroke-linejoin="round"/>'
+                f'<path d="M{-w * 0.55:.1f} {m + w * 0.75:.1f} Q 0 {m + w * 1.15:.1f} {w * 0.55:.1f} {m + w * 0.75:.1f}" fill="#ff8fab"/>'),
+        "surprised": f'<ellipse cx="0" cy="{m + w * 0.35:.1f}" rx="{w * 0.42:.1f}" ry="{w * 0.55:.1f}" fill="#c2335e" stroke="{line}" stroke-width="{eye_r * 0.24:.1f}"/>',
+        "calm": f'<path d="M{-w * 0.7:.1f} {m + 4} Q 0 {m + w * 0.6:.1f} {w * 0.7:.1f} {m + 4}" stroke="{line}" stroke-width="{eye_r * 0.28:.1f}" fill="none" stroke-linecap="round"/>',
+        "curious": f'<path d="M{-w * 0.6:.1f} {m + 6} Q 0 {m + w * 0.5:.1f} {w * 0.75:.1f} {m}" stroke="{line}" stroke-width="{eye_r * 0.28:.1f}" fill="none" stroke-linecap="round"/>',
+    }
+    mouths["blink"] = mouths["wink"] = mouths["happy"]
+    out += mouths.get(mood, mouths["happy"])
+    out += (f'<ellipse cx="{-eye_gap * 1.55:.1f}" cy="{m * 0.55:.1f}" rx="{eye_r * 0.75:.1f}" ry="{eye_r * 0.42:.1f}" fill="{blush}" opacity="0.6"/>'
+            f'<ellipse cx="{eye_gap * 1.55:.1f}" cy="{m * 0.55:.1f}" rx="{eye_r * 0.75:.1f}" ry="{eye_r * 0.42:.1f}" fill="{blush}" opacity="0.6"/>')
+    return f'<g transform="translate({x} {y}) scale({s})">{out}</g>'
+
+
+ICE = {
+    "ice": dict(light="#ffffff", base="#dff5ff", mid="#a9e2ff", dark="#5fb2f2", line="#2b6cc4", ridge="#7cc4f5"),
+    "frost": dict(light="#ffffff", base="#eef4ff", mid="#c9d8ff", dark="#8aa4f0", line="#3f56b8", ridge="#a9bdf5"),
+    "aqua": dict(light="#ffffff", base="#dcfffb", mid="#9ff0e8", dark="#3fcfc4", line="#137a8a", ridge="#7fe0d8"),
+    "lilac": dict(light="#ffffff", base="#f4ecff", mid="#dcc8ff", dark="#a98af0", line="#5a3fb0", ridge="#c6b2f5"),
+    "gold": dict(light="#ffffff", base="#fff8df", mid="#ffe9a0", dark="#f2c14e", line="#a36a00", ridge="#f5d57c"),
+}
+
+
+def _hex_pts(r, rot=0.0, cx=0.0, cy=0.0):
+    return [(cx + r * math.cos(math.radians(rot + 30 + 60 * k)), cy + r * math.sin(math.radians(rot + 30 + 60 * k))) for k in range(6)]
+
+
+def _flake_strokes(kind, R, seed, stage=1.0, hub_frac=0.2):
+    """Strokes (x1, y1, x2, y2, width) for ONE arm pointing up, plus tip plates [(x, y, r)]."""
+    rng = random.Random(seed)
+    st, tips = [], []
+    w0 = R * (0.085 if kind != "fern" else 0.07)
+    hub = R * 0.2
+    if kind in ("hexagon", "plate", "needle"):
+        return st, tips
+    reach = R * stage
+    if kind == "simple":
+        st.append((0, -hub * 0.8, 0, -reach, w0 * 1.2))
+        tips.append((0, -reach, w0 * 1.05))
+        return st, tips
+    st.append((0, -hub * 0.8, 0, -reach, w0))
+    tips.append((0, -reach, w0 * 1.25))
+    if kind == "sectored":
+        return st, tips
+    if kind == "stellar":
+        spots = sorted({round(rng.uniform(0.34, 0.42), 3), round(rng.uniform(0.55, 0.62), 3), round(rng.uniform(0.74, 0.8), 3)})
+        lens = [rng.uniform(0.3, 0.38), rng.uniform(0.22, 0.28), rng.uniform(0.13, 0.17)]
+    else:  # fern: many little branches
+        spots = [0.32 + 0.085 * i for i in range(7)]
+        lens = [0.27 - 0.03 * i for i in range(7)]
+    if hub_frac > 0.3:  # a face needs room: push the branches out past the bigger centre plate
+        spots = [hub_frac + 0.1 + (t - 0.3) * (0.9 - hub_frac - 0.1) / 0.5 for t in spots]
+        lens = [ln * 0.78 for ln in lens]
+    for t, ln in zip(spots, lens):
+        if t > stage:
+            continue
+        y0 = -R * t
+        L = R * ln * min(1.0, (stage - t) / 0.25 + 0.2)
+        for sd in (-1, 1):
+            ex, ey = sd * L * 0.866, y0 - L * 0.5
+            st.append((0, y0, ex, ey, w0 * 0.72))
+            tips.append((ex, ey, w0 * 0.55))
+            if (kind == "fern" and ln > 0.18) or (kind == "stellar" and ln > 0.25):
+                for u in ((0.6,) if kind == "fern" else (0.45, 0.72)):
+                    bx, by = ex * u, y0 + (ey - y0) * u
+                    l2 = L * 0.28
+                    # twigs parallel to the spine (pointing outward)
+                    st.append((bx, by, bx, by - l2, w0 * 0.42))
+    return st, tips
+
+
+def snowflake_pro(x, y, R=200, kind="stellar", seed=1, palette="ice", rot=0, face=None, look=(0, 0),
+                  glow=True, sparkles=True, stage=1.0, opacity=1.0, hub=None):
+    """A six-armed snow crystal in storybook style. (x, y) centre, R = arm length in px.
+    kind: stellar (branchy star), fern (lots of tiny branches), sectored (wide flat arms), simple (6 plain arms),
+    plate (hexagon plate with ridges), hexagon (a plain six-sided crystal), needle (a long thin column).
+    face: None or a cute_face mood (happy, joy, blink, surprised, wink, calm, curious).
+    stage 0..1 grows the arms (for growth sequences)."""
+    P = ICE[palette] if isinstance(palette, str) else palette
+    line = P["line"]
+    gid, gdef = radial([(0, P["light"], 1), (0.35, P["base"], 1), (0.75, P["mid"], 1), (1, P["dark"], 1)],
+                       cx=0, cy=0, r=R * 1.05, units="userSpaceOnUse")
+    gid = gid  # gradient in local units
+    defs = gdef.replace('cx="0" cy="0"', 'cx="0" cy="0"')
+    out = ""
+    if kind == "needle":
+        L, w = R, R * 0.16
+        ng, ndef = linear([(0, P["light"], 1), (0.5, P["mid"], 1), (1, P["dark"], 1)], x1=0, y1=0, x2=1, y2=0)
+        body = f'M{-w} {-L + w} L0 {-L} L{w} {-L + w} L{w} {L - w} L0 {L} L{-w} {L - w} Z'
+        out = (ndef + f'<path d="{body}" fill="url(#{ng})" stroke="{line}" stroke-width="{max(3, R * 0.03):.1f}" stroke-linejoin="round"/>'
+               f'<path d="M0 {-L + w * 1.5} V{L - w * 1.5}" stroke="{P["light"]}" stroke-width="{w * 0.35:.1f}" opacity="0.8" stroke-linecap="round"/>'
+               f'<path d="M{w * 0.55:.1f} {-L + w * 2} V{L - w * 2}" stroke="{P["ridge"]}" stroke-width="{w * 0.15:.1f}" opacity="0.8"/>')
+        return f'<g transform="translate({x} {y}) rotate({rot})" opacity="{opacity}">{out}</g>'
+    hub_r = hub if hub is not None else (R * (0.42 if face else 0.22) if kind not in ("hexagon", "plate") else R)
+    if kind == "sectored":
+        hub_r = max(hub_r, R * 0.3)
+    strokes, tips = _flake_strokes(kind, R, seed, stage, hub_r / R)
+    ow = max(3.0, R * 0.022)
+    allst, alltips = [], []
+    for k in range(6):
+        a = math.radians(60 * k)
+        ca, sa = math.cos(a), math.sin(a)
+        rotp = lambda px, py: (px * ca - py * sa, px * sa + py * ca)
+        for (x1, y1, x2, y2, w) in strokes:
+            p1, p2 = rotp(x1, y1), rotp(x2, y2)
+            allst.append((p1[0], p1[1], p2[0], p2[1], w))
+        for (tx, ty, tr) in tips:
+            q = rotp(tx, ty)
+            alltips.append((q[0], q[1], tr, 60 * k))
+    glow_svg = ""
+    if glow:
+        bid, bdef = blur_filter(R * 0.06)
+        g = "".join(f'<path d="M{a:.1f} {b:.1f} L{c:.1f} {d:.1f}" stroke="#ffffff" stroke-width="{w * 2.6:.1f}" stroke-linecap="round"/>'
+                    for a, b, c, d, w in allst)
+        hx = " ".join(f"{px:.1f},{py:.1f}" for px, py in _hex_pts(hub_r * 1.15))
+        glow_svg = bdef + f'<g filter="url(#{bid})" opacity="0.55">{g}<polygon points="{hx}" fill="#ffffff"/></g>'
+    o_l = "".join(f'<path d="M{a:.1f} {b:.1f} L{c:.1f} {d:.1f}" stroke-width="{w + 2 * ow:.1f}"/>' for a, b, c, d, w in allst)
+    o_f = "".join(f'<path d="M{a:.1f} {b:.1f} L{c:.1f} {d:.1f}" stroke-width="{w:.1f}"/>' for a, b, c, d, w in allst)
+    tip_l, tip_f = "", ""
+    for tx, ty, tr, ang in alltips:
+        hp = " ".join(f"{px:.1f},{py:.1f}" for px, py in _hex_pts(tr, ang, tx, ty))
+        tip_l += f'<polygon points="{hp}" stroke-width="{2 * ow:.1f}" stroke-linejoin="round"/>'
+        tip_f += f'<polygon points="{hp}"/>'
+    sectors = ""
+    if kind == "sectored":
+        for k in range(6):
+            a = math.radians(60 * k - 90)
+            pts = []
+            for (rr, da) in [(hub_r * 0.9, -26), (R * 0.82, -9), (R * 0.95, 0), (R * 0.82, 9), (hub_r * 0.9, 26)]:
+                pts.append((math.cos(a + math.radians(da)) * rr, math.sin(a + math.radians(da)) * rr))
+            pp = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+            sectors += f'<polygon points="{pp}"/>'
+    hex_pts = " ".join(f"{px:.1f},{py:.1f}" for px, py in _hex_pts(hub_r))
+    body = (f'<g stroke="{line}" stroke-linecap="round" fill="{line}">{o_l}{tip_l}'
+            f'{sectors.replace("<polygon", "<polygon stroke-width=" + chr(34) + f"{2 * ow:.1f}" + chr(34) + " stroke-linejoin=" + chr(34) + "round" + chr(34))}'
+            f'<polygon points="{hex_pts}" stroke-width="{2 * ow:.1f}" stroke-linejoin="round"/></g>'
+            f'<g stroke="url(#{gid})" stroke-linecap="round" fill="url(#{gid})">{o_f}{tip_f}{sectors}'
+            f'<polygon points="{hex_pts}" stroke="none"/></g>')
+    # ridges down the middle of each arm and the inner hexagon of the plate
+    ridge = "".join(f'<path d="M{a:.1f} {b:.1f} L{c:.1f} {d:.1f}" stroke="{P["ridge"]}" stroke-width="{max(1.5, w * 0.16):.1f}" '
+                    f'stroke-linecap="round" opacity="0.75"/>' for a, b, c, d, w in allst if w >= R * 0.06)
+    inner = " ".join(f"{px:.1f},{py:.1f}" for px, py in _hex_pts(hub_r * (0.62 if not face else 0.86)))
+    ridge += f'<polygon points="{inner}" fill="none" stroke="{P["ridge"]}" stroke-width="{max(2, hub_r * 0.04):.1f}" opacity="0.8"/>'
+    if (kind in ("plate", "hexagon", "sectored") or hub_r > R * 0.3) and not face:
+        for k in range(6):
+            px, py = _hex_pts(hub_r * 0.62)[k]
+            qx, qy = _hex_pts(hub_r)[k]
+            ridge += f'<path d="M{px:.1f} {py:.1f} L{qx:.1f} {qy:.1f}" stroke="{P["ridge"]}" stroke-width="{max(2, hub_r * 0.03):.1f}" opacity="0.6"/>'
+        if kind == "plate":
+            inner2 = " ".join(f"{px:.1f},{py:.1f}" for px, py in _hex_pts(hub_r * 0.3))
+            ridge += f'<polygon points="{inner2}" fill="none" stroke="{P["ridge"]}" stroke-width="{max(2, hub_r * 0.035):.1f}" opacity="0.8"/>'
+    # gloss: a white sheen on the upper-left
+    gloss = ""
+    for a, b, c, d, w in allst:
+        if w >= R * 0.06 and (a + c) / 2 < 0 and (b + d) / 2 < R * 0.2:
+            gloss += (f'<path d="M{a + (c - a) * 0.15 - w * 0.18:.1f} {b + (d - b) * 0.15 - w * 0.18:.1f} L{a + (c - a) * 0.7 - w * 0.18:.1f} '
+                      f'{b + (d - b) * 0.7 - w * 0.18:.1f}" stroke="#ffffff" stroke-width="{w * 0.22:.1f}" stroke-linecap="round" opacity="0.8"/>')
+    gx, gy = (-0.38, -0.45) if not face else (-0.42, -0.66)
+    gloss += (f'<ellipse cx="{hub_r * gx:.1f}" cy="{hub_r * gy:.1f}" rx="{hub_r * 0.3:.1f}" ry="{hub_r * 0.12:.1f}" fill="#ffffff" '
+              f'opacity="0.75" transform="rotate(-30 {hub_r * gx:.1f} {hub_r * gy:.1f})"/>')
+    sp = ""
+    if sparkles and kind not in ("hexagon",):
+        r_ = random.Random(seed + 7)
+        for k in r_.sample(range(6), 3):
+            a = math.radians(60 * k - 90)
+            rs = hub_r * 0.9 if kind == "plate" else R * stage * 1.04
+            sp += sparkle(math.cos(a) * rs, math.sin(a) * rs, R * 0.07, "#ffffff")
+    fc = ""
+    if face:
+        fs = hub_r / 92
+        fc = cute_face(0, -hub_r * 0.12, fs, face, line=_shade(line, -0.3), iris=P["dark"], look=look, eye_gap=40, eye_r=22, mouth_y=36)
+    return (defs + f'<g transform="translate({x} {y}) rotate({rot})" opacity="{opacity}">{glow_svg}{body}{ridge}{gloss}{sp}{fc}</g>')
+
+
+def ice_hexagon(x, y, r=120, palette="ice", face=None, look=(0, 0), tilt=0.42, rot=0):
+    """The baby snow crystal: a chunky six-sided ice plate seen a little from above, with an optional face."""
+    P = ICE[palette] if isinstance(palette, str) else palette
+    line = P["line"]
+    top = [(px, py * (1 - tilt * 0.6)) for px, py in _hex_pts(r, 0)]
+    th = r * 0.22
+    gid, gdef = radial([(0, P["light"], 1), (0.5, P["base"], 1), (1, P["mid"], 1)], cx=0.38, cy=0.32, r=0.8)
+    sid, sdef = linear([(0, P["mid"], 1), (1, P["dark"], 1)])
+    tp = " ".join(f"{px:.1f},{py:.1f}" for px, py in top)
+    # side band: the lower three edges extruded down
+    side = ""
+    for i in (0, 1, 2):
+        (ax, ay), (bx, by) = top[i], top[(i + 1) % 6]
+        if ay < 0 and by < 0:
+            continue
+        side += f'<polygon points="{ax:.1f},{ay:.1f} {bx:.1f},{by:.1f} {bx:.1f},{by + th:.1f} {ax:.1f},{ay + th:.1f}" fill="url(#{sid})" stroke="{line}" stroke-width="{r * 0.05:.1f}" stroke-linejoin="round"/>'
+    for i in (5,):
+        (ax, ay), (bx, by) = top[i], top[(i + 1) % 6]
+        side += f'<polygon points="{ax:.1f},{ay:.1f} {bx:.1f},{by:.1f} {bx:.1f},{by + th:.1f} {ax:.1f},{ay + th:.1f}" fill="url(#{sid})" stroke="{line}" stroke-width="{r * 0.05:.1f}" stroke-linejoin="round"/>'
+    inner = " ".join(f"{px * 0.62:.1f},{py * 0.62:.1f}" for px, py in top)
+    gloss = (f'<path d="M{top[3][0] * 0.8:.1f} {top[3][1] * 0.8 + 6:.1f} L{top[4][0] * 0.8:.1f} {top[4][1] * 0.8 + 6:.1f}" stroke="#ffffff" '
+             f'stroke-width="{r * 0.08:.1f}" stroke-linecap="round" opacity="0.85"/>'
+             f'<circle cx="{top[4][0] * 0.45:.1f}" cy="{top[4][1] * 0.6:.1f}" r="{r * 0.05:.1f}" fill="#ffffff" opacity="0.9"/>')
+    fc = cute_face(0, -r * 0.05, r / 170, face, line=_shade(line, -0.3), iris=P["dark"], look=look, eye_gap=42, eye_r=24, mouth_y=38) if face else ""
+    return (gdef + sdef + f'<g transform="translate({x} {y}) rotate({rot})">{side}'
+            f'<polygon points="{tp}" fill="url(#{gid})" stroke="{line}" stroke-width="{r * 0.055:.1f}" stroke-linejoin="round"/>'
+            f'<polygon points="{inner}" fill="none" stroke="{P["ridge"]}" stroke-width="{r * 0.03:.1f}" opacity="0.8"/>{gloss}{fc}</g>')
+
+
+CLOUD_TONES = {"day": ("#ffffff", "#d6e6ff", "#8fb0e0"), "snow": ("#f6f8ff", "#b3c0de", "#6f80aa"),
+               "night": ("#d4dbf5", "#7a84b8", "#3f4878"), "pink": ("#fff3f8", "#e2b3d8", "#9a6aa0"),
+               "storm": ("#e3e8f5", "#8f9bbd", "#4f5a80")}
+
+
+def cloud_pro(x, y, w=600, seed=1, tone="snow", face=None, shadow=True, opacity=1.0):
+    """A soft, puffy storybook cloud, (x, y) = centre of its flat bottom, w = width."""
+    top, bottom, line = CLOUD_TONES.get(tone, CLOUD_TONES["snow"])
+    r = random.Random(seed)
+    h = w * 0.42
+    gid, gdef = linear([(0, top, 1), (0.55, _shade(top, -0.03), 1), (1, bottom, 1)], units="userSpaceOnUse",
+                       x1=0, y1=-h, x2=0, y2=0)
+    puffs = [(0, -h * 0.05, w * 0.5, h * 0.32)]  # base (as an ellipse)
+    circles = []
+    n = 5
+    for i in range(n):
+        t = (i + 0.5) / n
+        cx = -w * 0.42 + w * 0.84 * t + r.uniform(-w * 0.03, w * 0.03)
+        rr = w * (0.13 + 0.12 * math.sin(math.pi * t)) * r.uniform(0.9, 1.1)
+        cy = -h * 0.28 - rr * 0.55 * math.sin(math.pi * t)
+        circles.append((cx, cy, rr))
+    shp = f'<ellipse cx="0" cy="{-h * 0.18:.1f}" rx="{w * 0.5:.1f}" ry="{h * 0.3:.1f}"/>' + "".join(
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr:.1f}"/>' for cx, cy, rr in circles)
+    sh = ""
+    if shadow:
+        bid, bdef = blur_filter(w * 0.03)
+        sh = bdef + f'<g fill="{line}" opacity="0.28" filter="url(#{bid})" transform="translate(0 {h * 0.1:.1f})">{shp}</g>'
+    hl = "".join(f'<circle cx="{cx - rr * 0.3:.1f}" cy="{cy - rr * 0.35:.1f}" r="{rr * 0.45:.1f}" fill="#ffffff" opacity="0.55"/>'
+                 for cx, cy, rr in circles[:4])
+    cid = _id("cc")
+    clip = f'<clipPath id="{cid}">{shp}</clipPath>'
+    belly = f'<g clip-path="url(#{cid})"><ellipse cx="0" cy="{h * 0.05:.1f}" rx="{w * 0.55:.1f}" ry="{h * 0.16:.1f}" fill="{bottom}" opacity="0.8"/>{hl}</g>'
+    fc = cute_face(0, -h * 0.3, w / 620, face, line=_shade(line, -0.4), iris="#4b6fd8") if face else ""
+    return (gdef + clip + f'<g transform="translate({x} {y})" opacity="{opacity}">{sh}'
+            f'<g fill="{line}" stroke="{line}" stroke-width="{w * 0.022:.1f}">{shp}</g>'
+            f'<g fill="url(#{gid})">{shp}</g>{belly}{fc}</g>')
+
+
+def zoomy_pro(x, y, s=1.0, rot=-18, face="happy", trail=True, flame=True, look=(0, 0)):
+    """Zoomy, the channel's rocket mascot, in the storybook style. (x, y) = middle of the body, pointing right."""
+    body_g, body_d = radial([(0, "#ffffff", 1), (0.6, "#f2f5ff", 1), (1, "#c9d3f2", 1)], cx=0.4, cy=0.3, r=0.8)
+    nose_g, nose_d = radial([(0, "#ff9fb3", 1), (0.55, "#ff4d6d", 1), (1, "#c81e4a", 1)], cx=0.3, cy=0.3, r=0.85)
+    fin_g, fin_d = linear([(0, "#5ff2c8", 1), (1, "#03a67b", 1)])
+    fl_g, fl_d = radial([(0, "#fff7b0", 1), (0.5, "#ffc23d", 1), (1, "#ff7a1a", 1)], cx=0.8, cy=0.5, r=0.8)
+    ink = "#1b1d3a"
+    tr = ""
+    if trail:
+        bid, bdef = blur_filter(6)
+        for c, dy in (("#ffd23f", -40), ("#ff4d8d", 0), ("#38e8ff", 40)):
+            d = f"M-40 {dy} C -170 {dy - 10}, -260 {dy + 40}, -420 {dy + 25}"
+            tr += (f'<path d="{d}" stroke="{c}" stroke-width="44" fill="none" stroke-linecap="round" opacity="0.35" filter="url(#{bid})"/>'
+                   f'<path d="{d}" stroke="{c}" stroke-width="32" fill="none" stroke-linecap="round"/>'
+                   f'<path d="{d}" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.45" transform="translate(0 -7)"/>')
+        tr = bdef + tr
+    fl = ""
+    if flame:
+        fl = (f'<path d="M-118 -38 C -190 -30, -215 0, -190 0 C -215 0, -190 30, -118 38 Z" fill="url(#{fl_g})" stroke="#c0560a" stroke-width="7" stroke-linejoin="round"/>'
+              f'<path d="M-118 -20 C -160 -15, -170 0, -158 0 C -170 0, -160 15, -118 20 Z" fill="#fff3a6"/>')
+    fins = (f'<path d="M-70 -62 L-130 -125 L-150 -118 L-118 -40 Z" fill="url(#{fin_g})" stroke="{ink}" stroke-width="8" stroke-linejoin="round"/>'
+            f'<path d="M-70 62 L-130 125 L-150 118 L-118 40 Z" fill="url(#{fin_g})" stroke="{ink}" stroke-width="8" stroke-linejoin="round"/>'
+            f'<path d="M-86 -66 L-128 -110" stroke="#c9fff0" stroke-width="5" stroke-linecap="round" opacity="0.8"/>')
+    body = (f'<path d="M-130 -70 C -40 -95, 90 -95, 160 -30 C 185 -10, 185 10, 160 30 C 90 95, -40 95, -130 70 Z" fill="url(#{body_g})" stroke="{ink}" stroke-width="9" stroke-linejoin="round"/>'
+            f'<path d="M110 -66 C 140 -55, 160 -40, 172 -20 C 182 0, 182 0, 172 20 C 160 40, 140 55, 110 66 C 125 30, 125 -30, 110 -66 Z" fill="url(#{nose_g})" stroke="{ink}" stroke-width="8" stroke-linejoin="round"/>'
+            f'<path d="M128 -48 C 148 -36, 160 -22, 166 -8" stroke="#ffd0da" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.9"/>'
+            f'<path d="M-112 -52 C -60 -66, 0 -68, 40 -60" stroke="#ffffff" stroke-width="12" fill="none" stroke-linecap="round"/>'
+            f'<path d="M-118 56 C -60 72, 20 74, 80 62" stroke="#b7c3ea" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.7"/>')
+    fc = cute_face(43, -16, 0.95, face, line=ink, iris="#3a6bff", look=look, eye_gap=26, eye_r=22, mouth_y=36)
+    return (body_d + nose_d + fin_d + fl_d +
+            f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{tr}{fl}{fins}{body}{fc}</g>')
+
+
+def mitten_pro(x, y, s=1.0, color="#e63950", cuff="#ffffff", rot=0, flip=False, pattern=True):
+    """A knitted mitten, palm facing the viewer, thumb on the left. (x, y) = middle of the palm."""
+    line = _shade(color, -0.55)
+    mg, mdef = radial([(0, _shade(color, 0.35), 1), (0.6, color, 1), (1, _shade(color, -0.3), 1)], cx=0.4, cy=0.3, r=0.8)
+    cg, cdef = linear([(0, cuff, 1), (1, _shade(cuff, -0.15), 1)])
+    hand = "M-120 80 C -130 -40, -120 -170, -20 -200 C 70 -225, 135 -150, 130 -40 C 128 20, 125 60, 120 80 Z"
+    thumb = "M-112 10 C -175 0, -205 -60, -185 -100 C -165 -135, -120 -110, -100 -60 Z"
+    knit = ""
+    if pattern:
+        for row in range(-170, 80, 34):
+            for col in range(-100, 120, 34):
+                if (col / 130) ** 2 + ((row + 60) / 150) ** 2 < 1.05:
+                    knit += f'<path d="M{col - 9} {row - 6} L{col} {row + 6} L{col + 9} {row - 6}" stroke="{_shade(color, -0.2)}" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.55"/>'
+        knit += (f'<path d="M-140 -30 H140" stroke="{cuff}" stroke-width="30"/>'
+                 f'<path d="M-140 -30 H140" stroke="{color}" stroke-width="8" stroke-dasharray="12 22"/>'
+                 f'<path d="M-140 -52 H140 M-140 -8 H140" stroke="{_shade(cuff, -0.2)}" stroke-width="4" opacity="0.6"/>')
+    cid = _id("mt")
+    ribs = "".join(f'<path d="M{xx} 82 V178" stroke="{_shade(cuff, -0.25)}" stroke-width="5" opacity="0.7"/>' for xx in range(-110, 125, 22))
+    sx = -s if flip else s
+    return (mdef + cdef + f'<clipPath id="{cid}"><path d="{hand}"/></clipPath>'
+            f'<g transform="translate({x} {y}) rotate({rot}) scale({sx} {s})">'
+            f'<path d="{thumb}" fill="url(#{mg})" stroke="{line}" stroke-width="9" stroke-linejoin="round"/>'
+            f'<path d="{hand}" fill="url(#{mg})" stroke="{line}" stroke-width="9" stroke-linejoin="round"/>'
+            f'<g clip-path="url(#{cid})">{knit}</g>'
+            f'<path d="M-60 -170 C -20 -195, 40 -195, 70 -175" stroke="#ffffff" stroke-width="12" fill="none" opacity="0.4" stroke-linecap="round"/>'
+            f'<rect x="-132" y="72" width="264" height="112" rx="26" fill="url(#{cg})" stroke="{_shade(cuff, -0.55)}" stroke-width="8"/>{ribs}'
+            f'<rect x="-118" y="82" width="236" height="20" rx="10" fill="#ffffff" opacity="0.45"/></g>')
+
+
+def thermometer_pro(x, y, h=520, level=0.3, color="#2f7bff", ticks=True):
+    """A friendly glass thermometer; (x, y) = centre of the bulb, h = tube height, level 0..1."""
+    line = "#1b2a5e"
+    tg, tdef = linear([(0, "#ffffff", 1), (0.5, "#eef4ff", 1), (1, "#c7d6f5", 1)], x1=0, y1=0, x2=1, y2=0)
+    lg, ldef = linear([(0, _shade(color, 0.3), 1), (1, _shade(color, -0.2), 1)], x1=0, y1=0, x2=1, y2=0)
+    bg, bdef = radial([(0, _shade(color, 0.6), 1), (0.6, color, 1), (1, _shade(color, -0.35), 1)], cx=0.38, cy=0.35, r=0.75)
+    tw = 70
+    out = (tdef + ldef + bdef +
+           f'<rect x="{-tw / 2}" y="{-h}" width="{tw}" height="{h + 10}" rx="{tw / 2}" fill="url(#{tg})" stroke="{line}" stroke-width="9"/>'
+           f'<rect x="{-tw / 2 + 16}" y="{-h * level - 10:.0f}" width="{tw - 32}" height="{h * level + 20:.0f}" rx="{(tw - 32) / 2}" fill="url(#{lg})"/>'
+           f'<circle cx="0" cy="40" r="70" fill="url(#{bg})" stroke="{line}" stroke-width="9"/>'
+           f'<rect x="{-tw / 2 + 16}" y="-20" width="{tw - 32}" height="40" fill="{color}"/>'
+           f'<ellipse cx="-22" cy="16" rx="16" ry="10" fill="#ffffff" opacity="0.75" transform="rotate(-35 -22 16)"/>'
+           f'<path d="M{-tw / 2 + 12} {-h + 40} V-40" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.8"/>')
+    if ticks:
+        for k in range(1, 9):
+            yy = -h * k / 9
+            out += f'<path d="M{tw / 2 + 6} {yy:.0f} h {26 if k % 2 == 0 else 16}" stroke="{line}" stroke-width="6" stroke-linecap="round"/>'
+    return f'<g transform="translate({x} {y})">{out}</g>'
+
+
+def magnifier_pro(x, y, r=300, inside="", handle_angle=45, rim="#2b2f4a", rim_light="#c9d2ff", wood="#8a5a35"):
+    """A big magnifying glass; `inside` is SVG drawn in the lens's own coordinates (centre 0,0), clipped to the lens."""
+    cid = _id("lens")
+    a = math.radians(handle_angle)
+    hx1, hy1 = math.cos(a) * r * 1.02, math.sin(a) * r * 1.02
+    hx2, hy2 = math.cos(a) * r * 1.75, math.sin(a) * r * 1.75
+    return (f'<g transform="translate({x} {y})">'
+            f'<path d="M{hx1:.0f} {hy1:.0f} L{hx2:.0f} {hy2:.0f}" stroke="{_shade(wood, -0.4)}" stroke-width="{r * 0.2:.0f}" stroke-linecap="round"/>'
+            f'<path d="M{hx1:.0f} {hy1:.0f} L{hx2:.0f} {hy2:.0f}" stroke="{wood}" stroke-width="{r * 0.13:.0f}" stroke-linecap="round"/>'
+            f'<path d="M{hx1 * 1.12:.0f} {hy1 * 1.12 - r * 0.02:.0f} L{hx2 * 0.95:.0f} {hy2 * 0.95 - r * 0.02:.0f}" stroke="#ffffff" stroke-width="{r * 0.03:.0f}" stroke-linecap="round" opacity="0.35"/>'
+            f'<clipPath id="{cid}"><circle cx="0" cy="0" r="{r}"/></clipPath>'
+            f'<g clip-path="url(#{cid})">{inside}</g>'
+            f'<circle cx="0" cy="0" r="{r * 1.03:.0f}" fill="none" stroke="{rim}" stroke-width="{r * 0.1:.0f}"/>'
+            f'<circle cx="0" cy="0" r="{r * 1.03:.0f}" fill="none" stroke="{rim_light}" stroke-width="{r * 0.045:.0f}"/>'
+            f'<path d="M{-r * 0.72:.0f} {-r * 0.3:.0f} A {r * 0.8:.0f} {r * 0.8:.0f} 0 0 1 {-r * 0.25:.0f} {-r * 0.74:.0f}" stroke="#ffffff" '
+            f'stroke-width="{r * 0.06:.0f}" fill="none" opacity="0.6" stroke-linecap="round"/></g>')
+
+
+def dust_speck(x, y, r=60, seed=3, color="#a07850", face=None):
+    """A fuzzy speck of dust (a lumpy little grain), optional face."""
+    rr = random.Random(seed)
+    pts = []
+    for k in range(14):
+        a = 2 * math.pi * k / 14
+        m = rr.uniform(0.78, 1.12)
+        pts.append((math.cos(a) * r * m, math.sin(a) * r * m * 0.9))
+    d = "M" + " ".join(f"{(px + qx) / 2:.1f} {(py + qy) / 2:.1f} Q {qx:.1f} {qy:.1f}" for (px, py), (qx, qy) in zip(pts, pts[1:] + pts[:1]))
+    d = "M" + f"{(pts[-1][0] + pts[0][0]) / 2:.1f} {(pts[-1][1] + pts[0][1]) / 2:.1f}" + "".join(
+        f" Q {pts[i][0]:.1f} {pts[i][1]:.1f} {(pts[i][0] + pts[(i + 1) % 14][0]) / 2:.1f} {(pts[i][1] + pts[(i + 1) % 14][1]) / 2:.1f}" for i in range(14)) + " Z"
+    g, gdef = radial([(0, _shade(color, 0.45), 1), (0.6, color, 1), (1, _shade(color, -0.35), 1)], cx=0.38, cy=0.32, r=0.8)
+    fuzz = "".join(f'<path d="M{math.cos(a) * r * 0.95:.1f} {math.sin(a) * r * 0.85:.1f} l {math.cos(a) * r * 0.18:.1f} {math.sin(a) * r * 0.18:.1f}" '
+                   f'stroke="{_shade(color, -0.3)}" stroke-width="{r * 0.05:.1f}" stroke-linecap="round"/>' for a in [k * 0.45 for k in range(14)])
+    dots = "".join(f'<circle cx="{rr.uniform(-r * 0.5, r * 0.5):.1f}" cy="{rr.uniform(-r * 0.4, r * 0.5):.1f}" r="{rr.uniform(r * 0.05, r * 0.1):.1f}" fill="{_shade(color, -0.25)}" opacity="0.6"/>' for _ in range(6))
+    fc = cute_face(0, -r * 0.05, r / 150, face, line="#3b2414", iris="#6a3f1f", eye_gap=40, eye_r=22, mouth_y=36) if face else ""
+    return (gdef + f'<g transform="translate({x} {y})">{fuzz}<path d="{d}" fill="url(#{g})" stroke="{_shade(color, -0.55)}" stroke-width="{r * 0.07:.1f}" stroke-linejoin="round"/>'
+            f'{dots}<ellipse cx="{-r * 0.35:.1f}" cy="{-r * 0.4:.1f}" rx="{r * 0.22:.1f}" ry="{r * 0.12:.1f}" fill="#ffffff" opacity="0.5" transform="rotate(-30 {-r * 0.35:.1f} {-r * 0.4:.1f})"/>{fc}</g>')
+
+
+def pollen_grain(x, y, r=40, color="#ffcf3f"):
+    """A round pollen grain with little spikes."""
+    g, gdef = radial([(0, _shade(color, 0.55), 1), (0.6, color, 1), (1, _shade(color, -0.3), 1)], cx=0.38, cy=0.32, r=0.8)
+    line = _shade(color, -0.55)
+    spikes = "".join(f'<path d="M{math.cos(a) * r:.1f} {math.sin(a) * r:.1f} L{math.cos(a) * r * 1.28:.1f} {math.sin(a) * r * 1.28:.1f}" stroke="{line}" stroke-width="{r * 0.12:.1f}" stroke-linecap="round"/>'
+                     for a in [k * math.pi / 8 for k in range(16)])
+    pits = "".join(f'<circle cx="{math.cos(a) * r * 0.5:.1f}" cy="{math.sin(a) * r * 0.5:.1f}" r="{r * 0.1:.1f}" fill="{_shade(color, -0.2)}"/>' for a in [k * 1.26 for k in range(5)])
+    return (gdef + f'<g transform="translate({x} {y})">{spikes}<circle r="{r}" fill="url(#{g})" stroke="{line}" stroke-width="{r * 0.09:.1f}"/>{pits}'
+            f'<ellipse cx="{-r * 0.35:.1f}" cy="{-r * 0.4:.1f}" rx="{r * 0.25:.1f}" ry="{r * 0.13:.1f}" fill="#ffffff" opacity="0.65" transform="rotate(-30 {-r * 0.35:.1f} {-r * 0.4:.1f})"/></g>')
+
+
+def cozy_house(x, y, s=1.0, wall="#e8774a", roof="#5a3a8c", night=True):
+    """A small snowy cottage with glowing windows. (x, y) = bottom centre."""
+    line = "#2c1f3f"
+    wg, wdef = linear([(0, _shade(wall, 0.15), 1), (1, _shade(wall, -0.2), 1)])
+    rg, rdef = linear([(0, _shade(roof, 0.2), 1), (1, _shade(roof, -0.25), 1)])
+    glow = ""
+    if night:
+        gid, gdef = radial([(0, "#ffe9a8", 0.7), (1, "#ffe9a8", 0)])
+        glow = gdef + "".join(f'<circle cx="{cx}" cy="-150" r="110" fill="url(#{gid})"/>' for cx in (-95, 95))
+    win = ""
+    for cx in (-95, 95):
+        win += (f'<rect x="{cx - 45}" y="-195" width="90" height="90" rx="10" fill="#ffd66b" stroke="{line}" stroke-width="8"/>'
+                f'<path d="M{cx} -195 V-105 M{cx - 45} -150 H{cx + 45}" stroke="{line}" stroke-width="7"/>'
+                f'<path d="M{cx - 50} -108 q 50 -14 100 0 v 10 h -100 Z" fill="#ffffff" stroke="{line}" stroke-width="5"/>')
+    return (wdef + rdef + f'<g transform="translate({x} {y}) scale({s})">{glow}'
+            f'<rect x="170" y="-430" width="60" height="140" fill="#8a4b3a" stroke="{line}" stroke-width="8"/>'
+            f'<path d="M160 -440 q 40 -26 80 0 v 18 h -80 Z" fill="#ffffff" stroke="{line}" stroke-width="6"/>'
+            f'<rect x="-230" y="-280" width="460" height="285" fill="url(#{wg})" stroke="{line}" stroke-width="9"/>'
+            f'<path d="M-280 -270 L0 -470 L280 -270 Z" fill="url(#{rg})" stroke="{line}" stroke-width="9" stroke-linejoin="round"/>'
+            f'<path d="M-300 -262 C -200 -300, -120 -380, 0 -490 C 120 -380, 200 -300, 300 -262 C 280 -240, 240 -250, 200 -258 '
+            f'C 120 -300, 60 -380, 0 -430 C -60 -380, -120 -300, -200 -258 C -240 -250, -280 -240, -300 -262 Z" fill="#ffffff" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<rect x="-40" y="-150" width="80" height="155" rx="36" fill="#6b3f2a" stroke="{line}" stroke-width="8"/>'
+            f'<circle cx="22" cy="-70" r="7" fill="#ffd23f"/>{win}</g>')
+
+
+def water_molecule(x, y, s=1.0, rot=0, o_color="#ff5a6e", h_color="#ffffff", face=None):
+    """A water molecule: one big oxygen ball and two small hydrogen balls at a wide angle (about 104 degrees)."""
+    og, odef = radial([(0, _shade(o_color, 0.55), 1), (0.6, o_color, 1), (1, _shade(o_color, -0.35), 1)], cx=0.38, cy=0.32, r=0.8)
+    hg, hdef = radial([(0, "#ffffff", 1), (0.7, h_color, 1), (1, "#c9d6ee", 1)], cx=0.38, cy=0.32, r=0.8)
+    line = _shade(o_color, -0.6)
+    out = ""
+    for a in (-52, 52):
+        hx, hy = math.sin(math.radians(a)) * 72, math.cos(math.radians(a)) * 72
+        out += (f'<path d="M0 0 L{hx:.1f} {hy:.1f}" stroke="{line}" stroke-width="16" stroke-linecap="round"/>'
+                f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="30" fill="url(#{hg})" stroke="{line}" stroke-width="6"/>'
+                f'<ellipse cx="{hx - 9:.1f}" cy="{hy - 10:.1f}" rx="9" ry="5" fill="#ffffff" opacity="0.9"/>')
+    out += (f'<circle r="50" fill="url(#{og})" stroke="{line}" stroke-width="7"/>'
+            f'<ellipse cx="-17" cy="-20" rx="15" ry="8" fill="#ffffff" opacity="0.75" transform="rotate(-30 -17 -20)"/>')
+    if face:
+        out += cute_face(0, -4, 0.42, face, line=line, iris="#2f7bff", eye_gap=36, eye_r=22, mouth_y=34)
+    return odef + hdef + f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{out}</g>'
+
+
+def ice_cube(x, y, s=1.0, tint="#bfeaff", line="#4f8fd6"):
+    """A clear, glassy ice cube seen from a little above. (x, y) = centre of the bottom edge."""
+    fg, fdef = linear([(0, "#ffffff", 0.55), (1, tint, 0.35)])
+    tg, tdef = linear([(0, "#ffffff", 0.7), (1, tint, 0.45)])
+    sg, sdef = linear([(0, tint, 0.5), (1, _shade(tint, -0.25), 0.45)], x1=0, y1=0, x2=1, y2=0)
+    front = "M-150 0 L-150 -230 L80 -230 L80 0 Z"
+    top = "M-150 -230 L-70 -300 L160 -300 L80 -230 Z"
+    side = "M80 0 L80 -230 L160 -300 L160 -70 Z"
+    return (fdef + tdef + sdef + f'<g transform="translate({x} {y}) scale({s})" stroke-linejoin="round">'
+            f'<path d="{side}" fill="url(#{sg})" stroke="{line}" stroke-width="8"/>'
+            f'<path d="{front}" fill="url(#{fg})" stroke="{line}" stroke-width="8"/>'
+            f'<path d="{top}" fill="url(#{tg})" stroke="{line}" stroke-width="8"/>'
+            f'<path d="M-125 -40 L-125 -200 L-90 -215" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.9"/>'
+            f'<path d="M-60 -265 L90 -265" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8"/>'
+            f'<path d="M100 -60 L100 -200" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>'
+            f'<circle cx="-20" cy="-120" r="10" fill="#ffffff" opacity="0.6"/><circle cx="20" cy="-80" r="6" fill="#ffffff" opacity="0.5"/></g>')
