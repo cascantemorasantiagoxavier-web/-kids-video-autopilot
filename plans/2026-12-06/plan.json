@@ -1,0 +1,1401 @@
+{
+ "date": "2026-12-06",
+ "format": "guess_the_animal",
+ "topic": "Guess the winter animal from 3 clues: Arctic fox, snowy owl, emperor penguin, polar bear and wood frog, each with its real winter superpower",
+ "topic_key": "guess-the-winter-animal",
+ "research": {
+  "summary": "Arctic fox: coat white (sometimes blue-gray) in winter as camouflage, brown or gray in summer; furry soles; thick tail used as warm cover; survives temperatures as low as -58 F (National Geographic) - said as 'way colder than the inside of a freezer' because the FDA says a freezer should be at 0 F. Feet have thick fur 'like built-in snow boots'; the long fluffy tail acts like a blanket when the fox wraps it around its body to sleep; lives within the Arctic Circle (National Geographic Kids). Listens for lemmings moving or burrowing under the snow, then jumps several feet in the air and nose-dives into the snow; white winter coat (WWF-UK). Snowy owl: feet covered with feathers 'like fluffy slippers'; males almost completely white, females with dark bars; the Arctic summer makes them hunt by daylight, unlike most owls (US Fish and Wildlife Service). North America's heaviest owl; diurnal; males get whiter as they get older and the whitest birds are always males while females keep dark markings; summers far north of the Arctic Circle; some winter in southern Canada and the northern half of the contiguous US in open fields and shorelines (Cornell Lab, All About Birds). Emperor penguin: flightless; up to 1.2 m (4 ft), about the height of a six-year-old child; huddles of hundreds or thousands, each bird takes a turn on the icy edge before nudging into the warm middle; males cradle the egg on their feet and eat nothing for two months; the only vertebrates that breed in the Antarctic winter (Woods Hole Oceanographic Institution). The male puts the egg on his feet and covers it with a skin fold; 65-75 days to hatch; males eat nothing except a little snow; huddle during winter storms (Australian Antarctic Division). Emperor and Adelie penguins are the permanent residents of Antarctica; 'there are no penguins in the Arctic'; polar bears live in the Arctic (National Geographic). Polar bear: black skin under the fur (Polar Bears International; WWF). Paws up to 30 cm (about 12 in) across - said as 'as wide as a dinner plate'; papillae on the pads grip the ice; forepaws paddle and hind paws steer; each hair is transparent with a hollow core that scatters light, so the fur looks white; relies on Arctic sea ice (Polar Bears International). Transparent fur lets sunlight reach the black skin where heat is absorbed - said as 'scientists think' because PBI calls it a hypothesis (Britannica; PBI). Swims with its front limbs only (Britannica). Wood frog: 1.5 to 3.25 inches long ('could sit in the palm of your hand'); black marking across the eyes 'said to resemble a mask'; the only frogs that live north of the Arctic Circle (said as 'no other frog lives as far north'); breathing and heartbeat stop when frozen; antifreeze keeps ice out of the cells (National Wildlife Federation). Lives in forests and wetlands; liver turns stored sugar into glucose; frogs freeze solid, don't breathe and their hearts don't beat all winter; thaw in spring and go off to find ponds (NPS, Denali). Freeze solid for up to eight months each year; thaw from the inside out, heart first (NPS, Gates of the Arctic). Overwinter under leaves on the forest floor; glucose keeps water inside cells; heart restarts first (Lake Champlain Basin Program). Said as 'almost solid' because ice forms between the cells, not inside them (NWF).",
+  "sources": [
+   {
+    "title": "National Geographic Kids: Arctic fox",
+    "url": "https://kids.nationalgeographic.com/animals/mammals/facts/arctic-fox"
+   },
+   {
+    "title": "National Geographic: Arctic fox",
+    "url": "https://www.nationalgeographic.com/animals/mammals/facts/arctic-fox"
+   },
+   {
+    "title": "WWF-UK: Top 10 facts about Arctic foxes",
+    "url": "https://www.wwf.org.uk/node/44871"
+   },
+   {
+    "title": "US Fish and Wildlife Service: 8 fascinating facts about snowy owls",
+    "url": "https://fws.gov/story/8-fascinating-facts-about-snowy-owls"
+   },
+   {
+    "title": "Cornell Lab of Ornithology, All About Birds: Snowy Owl",
+    "url": "https://allaboutbirds.org/guide/snoowl1"
+   },
+   {
+    "title": "Woods Hole Oceanographic Institution: Fascinating facts about emperor penguins",
+    "url": "https://www.whoi.edu/oceanus/feature/fascinating-facts-about-emperor-penguins/"
+   },
+   {
+    "title": "Australian Antarctic Division: Emperor penguin breeding cycle",
+    "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/breeding-cycle/"
+   },
+   {
+    "title": "National Geographic: Arctic and Antarctic wildlife myths explained",
+    "url": "https://www.nationalgeographic.com/animals/article/arctic-antarctica-wildlife-myths-explained"
+   },
+   {
+    "title": "Polar Bears International: 10 surprising facts about polar bears",
+    "url": "https://polarbearsinternational.org/news-media/articles/surprising-facts-about-polar-bears"
+   },
+   {
+    "title": "Polar Bears International: Why do polar bears have black skin?",
+    "url": "https://polarbearsinternational.org/news-media/articles/why-polar-bears-have-black-skin"
+   },
+   {
+    "title": "WWF: Why do polar bears have white fur? And nine other polar bear facts",
+    "url": "https://www.worldwildlife.org/stories/why-do-polar-bears-have-white-fur-and-nine-other-polar-bear-facts"
+   },
+   {
+    "title": "Britannica: What are some examples of polar bear adaptations?",
+    "url": "https://britannica.com/question/What-are-some-examples-of-polar-bear-adaptations"
+   },
+   {
+    "title": "National Wildlife Federation: Wood frog",
+    "url": "https://nwf.org/Educational-Resources/Wildlife-Guide/Amphibians/Wood-Frog"
+   },
+   {
+    "title": "National Park Service, Denali: Amphibians",
+    "url": "https://www.nps.gov/dena/learn/nature/amphibians.htm"
+   },
+   {
+    "title": "National Park Service, Gates of the Arctic: Wood frog, a biological miracle",
+    "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm"
+   },
+   {
+    "title": "Lake Champlain Basin Program: Can some frogs survive being frozen?",
+    "url": "https://www.lcbp.org/2024/01/q-is-it-true-that-some-frogs-can-survive-being-frozen/"
+   },
+   {
+    "title": "US FDA: Refrigerator thermometers, cold facts about food safety (freezer at 0 F)",
+    "url": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety"
+   }
+  ]
+ },
+ "hooks": [
+  "Can you guess which winter animal freezes almost solid, but still hops away in spring? You get 3 clues, before the timer runs out!",
+  "You have 3 clues and 5 seconds to guess each winter animal. One of them freezes like an ice pop. Which one?",
+  "Which winter animal has black skin under its white fur? You get 3 clues to guess it, before 5 seconds run out!",
+  "You will never see a polar bear meet a penguin in the wild. But can you guess them, and 3 more animals, from 3 clues?",
+  "How fast can you guess 5 winter animals from just 3 clues each? Number 5 freezes almost solid, but still hops away!"
+ ],
+ "hook": "Can you guess which winter animal freezes almost solid, but still hops away in spring? You get 3 clues, before the timer runs out!",
+ "titles": [
+  "Guess the Winter Animal! 5 Animals, 3 Clues Each",
+  "Can You Guess These 5 Winter Animals? Quiz for Kids",
+  "Guess the Animal: 5 Winter Animals From 3 Clues",
+  "Guess the Animal! 5 Winter Animals From 3 Clues",
+  "Guess 5 Arctic Animals From 3 Clues | Kids Quiz",
+  "5 Winter Animals With Secret Superpowers: Guess Who!",
+  "Guess the Animal Game for Kids: 5 Winter Animals",
+  "Can You Guess the Animal in 3 Clues? Winter Animals",
+  "Guess Who Lives in the Snow! 5 Animal Riddles for Kids",
+  "5 Mystery Winter Animals: Can You Guess Them All?"
+ ],
+ "title": "Guess the Animal! 5 Winter Animals From 3 Clues",
+ "thumbnail_text": "WHO AM I?",
+ "thumbnail": {
+  "svg": "thumb.svg",
+  "text_side": "left",
+  "zoom": 1.0
+ },
+ "description": "Guess the animal! Can you name 5 winter animals from just 3 clues each? A fun guess-the-animal quiz for kids with Arctic animals and Antarctic animals, and a timer for every guess.\nMeet the Arctic fox, the snowy owl, the emperor penguin, the polar bear and the wood frog, and learn each one's real winter superpower, plus a would-you-rather question.",
+ "tags": [
+  "guess the animal",
+  "winter animals for kids",
+  "arctic animals for kids",
+  "animal quiz for kids",
+  "animal riddles for kids",
+  "arctic fox for kids",
+  "snowy owl for kids",
+  "emperor penguin for kids",
+  "polar bear facts for kids",
+  "wood frog",
+  "how animals survive winter",
+  "animal adaptations for kids",
+  "polar animals for kids"
+ ],
+ "search_queries": [
+  "guess the animal for kids",
+  "winter animals for kids",
+  "arctic animals for kids"
+ ],
+ "palette": {
+  "bg1": "#2A5BD7",
+  "bg2": "#7B5CFF",
+  "accent": "#FFD23F"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "type": "illustration",
+   "svg": "s01.svg",
+   "motion": "zoom_in",
+   "narration": "Can you guess which winter animal freezes almost solid, but still hops away in spring? You get 3 clues, before the timer runs out! Five mystery animals are hiding in these snow globes, and every one of them has a winter superpower. Let's find out who they are!",
+   "chapter": "Five mystery animals",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s01_q1.svg",
+     "pop": 0.2,
+     "bob": 8,
+     "period": 2.8,
+     "phase": 0.0,
+     "anchor": [
+      0.13020833333333334,
+      0.34
+     ]
+    },
+    {
+     "svg": "s01_q2.svg",
+     "pop": 0.38,
+     "bob": 8,
+     "period": 2.8,
+     "phase": 0.4,
+     "anchor": [
+      0.3151041666666667,
+      0.34
+     ]
+    },
+    {
+     "svg": "s01_q3.svg",
+     "pop": 0.56,
+     "bob": 8,
+     "period": 2.8,
+     "phase": 0.8,
+     "anchor": [
+      0.5,
+      0.34
+     ]
+    },
+    {
+     "svg": "s01_q4.svg",
+     "pop": 0.74,
+     "bob": 8,
+     "period": 2.8,
+     "phase": 1.2000000000000002,
+     "anchor": [
+      0.6848958333333334,
+      0.34
+     ]
+    },
+    {
+     "svg": "s01_q5.svg",
+     "pop": 0.9199999999999999,
+     "bob": 8,
+     "period": 2.8,
+     "phase": 1.6,
+     "anchor": [
+      0.8697916666666666,
+      0.34
+     ]
+    },
+    {
+     "svg": "s01_freeze.svg",
+     "on_word": "freezes",
+     "bob": 5
+    },
+    {
+     "svg": "s01_clues.svg",
+     "on_word": "clues",
+     "bob": 5,
+     "phase": 1
+    },
+    {
+     "svg": "s01_timer.svg",
+     "on_word": "timer",
+     "bob": 5,
+     "phase": 2
+    }
+   ],
+   "ambient": [
+    "snow",
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "illustration",
+   "svg": "s02.svg",
+   "motion": "still",
+   "narration": "Here's how to play. For every mystery animal, you get three clues. Clue one is the hardest, and clue three is the easiest. When the timer starts, shout out your guess! Then we'll find out each animal's superpower. Ready? Let's go!",
+   "layers": [
+    {
+     "svg": "s02_zoomy.svg",
+     "anchor": [
+      0.171875,
+      0.4351851851851852
+     ],
+     "bob": 14,
+     "period": 3.0,
+     "sway": 2,
+     "blink": "s02_zoomy_blink.svg"
+    },
+    {
+     "svg": "s02_card1.svg",
+     "on_word": "three",
+     "delay": 0.0,
+     "bob": 5,
+     "phase": 0.0,
+     "period": 3.2
+    },
+    {
+     "svg": "s02_card2.svg",
+     "on_word": "three",
+     "delay": 0.3,
+     "bob": 5,
+     "phase": 0.6,
+     "period": 3.2
+    },
+    {
+     "svg": "s02_card3.svg",
+     "on_word": "three",
+     "delay": 0.6,
+     "bob": 5,
+     "phase": 1.2,
+     "period": 3.2
+    },
+    {
+     "svg": "s02_hard.svg",
+     "on_word": "hardest",
+     "bob": 4
+    },
+    {
+     "svg": "s02_easy.svg",
+     "on_word": "easiest",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s02_timer.svg",
+     "on_word": "timer",
+     "pulse": 0.05,
+     "pulse_period": 1.0,
+     "anchor": [
+      0.5885416666666666,
+      0.7407407407407407
+     ]
+    },
+    {
+     "svg": "s02_shout.svg",
+     "on_word": "shout",
+     "bob": 5,
+     "phase": 1.5
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "c1",
+   "type": "card",
+   "heading": "Animal #1",
+   "subheading": "Who am I?",
+   "narration": "Mystery animal number one!",
+   "icon_svg": "c1.svg",
+   "chapter": "Mystery animal 1"
+  },
+  {
+   "id": "s04",
+   "type": "illustration",
+   "svg": "s04.svg",
+   "motion": "zoom_in",
+   "narration": "Clue one. My coat changes color. It's white in winter, and brown or gray in summer. Clue two. My feet are covered in thick fur, like built-in snow boots. Clue three. When I curl up to sleep, I wrap my big, fluffy tail around me like a blanket. Who am I?",
+   "focus": [
+    0.6,
+    0.55
+   ],
+   "layers": [
+    {
+     "svg": "s04_sil.svg",
+     "bob": 6,
+     "period": 3.4,
+     "anchor": [
+      0.71875,
+      0.6
+     ]
+    },
+    {
+     "svg": "s04_q.svg",
+     "pulse": 0.06,
+     "pulse_period": 1.6,
+     "anchor": [
+      0.75,
+      0.14814814814814814
+     ]
+    },
+    {
+     "svg": "s04_c1.svg",
+     "on_word": "coat",
+     "bob": 4,
+     "phase": 0.0
+    },
+    {
+     "svg": "s04_c2.svg",
+     "on_word": "feet",
+     "bob": 4,
+     "phase": 0.7
+    },
+    {
+     "svg": "s04_c3.svg",
+     "on_word": "tail",
+     "bob": 4,
+     "phase": 1.4
+    }
+   ],
+   "ambient": [
+    "snow"
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "quiz",
+   "question": "Who am I?",
+   "options": [
+    "A squirrel",
+    "An Arctic fox",
+    "A rabbit"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "Who am I? A squirrel, an Arctic fox, or a rabbit? Think fast!",
+   "reveal": "It's the Arctic fox! Great job if you got it!",
+   "svg": "q1.svg"
+  },
+  {
+   "id": "s06",
+   "type": "illustration",
+   "svg": "s06.svg",
+   "motion": "zoom_out",
+   "narration": "Arctic foxes live in the far north, in the Arctic. Their white winter coat blends in with the snow, so they're hard to spot. And that thick coat helps them survive cold as low as fifty-eight degrees below zero Fahrenheit. That's way colder than the inside of a freezer! Brrr!",
+   "layers": [
+    {
+     "svg": "s06_fox.svg",
+     "anchor": [
+      0.3645833333333333,
+      0.6
+     ],
+     "bob": 6,
+     "period": 3.4,
+     "blink": "s06_fox_blink.svg"
+    },
+    {
+     "svg": "s06_peek.svg",
+     "on_word": "spot",
+     "bob": 4,
+     "period": 3.0
+    },
+    {
+     "svg": "s06_spot.svg",
+     "on_word": "spot",
+     "delay": 0.4,
+     "bob": 5
+    },
+    {
+     "svg": "s06_north.svg",
+     "on_word": "north",
+     "bob": 4
+    },
+    {
+     "svg": "s06_cold.svg",
+     "on_word": "fifty",
+     "bob": 4,
+     "phase": 1,
+     "anchor": [
+      0.6041666666666666,
+      0.45
+     ]
+    }
+   ],
+   "ambient": [
+    "snow",
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s07",
+   "type": "illustration",
+   "svg": "s07.svg",
+   "motion": "pan_right",
+   "narration": "Now here's its superpower: super hearing! An Arctic fox can hear little animals called lemmings moving under the snow. It listens very carefully. Then it jumps high in the air, and dives nose-first into the snow. Snow dive!",
+   "layers": [
+    {
+     "svg": "s07_waves.svg",
+     "on_word": "hear",
+     "twinkle": 0.4,
+     "twinkle_period": 1.2
+    },
+    {
+     "svg": "s07_fox.svg",
+     "move": [
+      380,
+      190
+     ],
+     "sway": 3,
+     "period": 2.4,
+     "anchor": [
+      0.4270833333333333,
+      0.3888888888888889
+     ]
+    },
+    {
+     "svg": "s07_hear.svg",
+     "on_word": "hearing",
+     "bob": 4
+    },
+    {
+     "svg": "s07_dive.svg",
+     "on_word": "dives",
+     "bob": 5
+    },
+    {
+     "svg": "s07_under.svg",
+     "on_word": "under",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "card",
+   "heading": "Animal #2",
+   "subheading": "Who am I?",
+   "narration": "Mystery animal number two!",
+   "icon_svg": "c2.svg",
+   "chapter": "Mystery animal 2"
+  },
+  {
+   "id": "s09",
+   "type": "illustration",
+   "svg": "s09.svg",
+   "motion": "zoom_out",
+   "narration": "Clue one. I have feathers on my feet, like fluffy slippers. Clue two. I can fly, and I spend my summers far up north, in the Arctic. Clue three. Most owls hunt at night, but I often hunt in the daytime. Hoo am I?",
+   "layers": [
+    {
+     "svg": "s09_sil.svg",
+     "bob": 6,
+     "period": 3.4,
+     "anchor": [
+      0.6927083333333334,
+      0.42
+     ],
+     "move": [
+      -60,
+      -20
+     ]
+    },
+    {
+     "svg": "s09_q.svg",
+     "pulse": 0.06,
+     "pulse_period": 1.6,
+     "anchor": [
+      0.6927083333333334,
+      0.14814814814814814
+     ]
+    },
+    {
+     "svg": "s09_c1.svg",
+     "on_word": "feathers",
+     "bob": 4,
+     "phase": 0.0
+    },
+    {
+     "svg": "s09_c2.svg",
+     "on_word": "summers",
+     "bob": 4,
+     "phase": 0.7
+    },
+    {
+     "svg": "s09_c3.svg",
+     "on_word": "daytime",
+     "bob": 4,
+     "phase": 1.4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "quiz",
+   "question": "Who am I?",
+   "options": [
+    "A barn owl",
+    "A snowy owl",
+    "A seagull"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "Who am I? A barn owl, a snowy owl, or a seagull? Think fast!",
+   "reveal": "It's the snowy owl! Hoot hoot, nice work!",
+   "svg": "q2.svg"
+  },
+  {
+   "id": "s11",
+   "type": "illustration",
+   "svg": "s11.svg",
+   "motion": "zoom_out",
+   "narration": "The snowy owl is the heaviest owl in North America. And here's a fun secret. Boy snowy owls get whiter as they get older. Girls keep their dark speckles. So the whitest snowy owls are always boys! In winter, some snowy owls fly south, to big open fields and beaches in Canada and the northern United States.",
+   "layers": [
+    {
+     "svg": "s11_boy.svg",
+     "anchor": [
+      0.3333333333333333,
+      0.55
+     ],
+     "bob": 5,
+     "period": 3.4,
+     "blink": "s11_boy_blink.svg"
+    },
+    {
+     "svg": "s11_girl.svg",
+     "anchor": [
+      0.6666666666666666,
+      0.55
+     ],
+     "bob": 5,
+     "period": 3.4,
+     "phase": 1.3,
+     "blink": "s11_girl_blink.svg"
+    },
+    {
+     "svg": "s11_heavy.svg",
+     "on_word": "heaviest",
+     "bob": 4
+    },
+    {
+     "svg": "s11_boyl.svg",
+     "on_word": "boy",
+     "bob": 4
+    },
+    {
+     "svg": "s11_girll.svg",
+     "on_word": "girls",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s11_whiter.svg",
+     "on_word": "whiter",
+     "bob": 4
+    },
+    {
+     "svg": "s11_speck.svg",
+     "on_word": "speckles",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s11_fly.svg",
+     "on_word": "south",
+     "move": [
+      -160,
+      -60
+     ],
+     "bob": 8,
+     "period": 2.2
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "card",
+   "heading": "Animal #3",
+   "subheading": "Who am I?",
+   "narration": "Mystery animal number three!",
+   "icon_svg": "c3.svg",
+   "chapter": "Mystery animal 3"
+  },
+  {
+   "id": "s14",
+   "type": "illustration",
+   "svg": "s14.svg",
+   "motion": "zoom_in",
+   "narration": "Clue one. I'm a bird, but I can't fly. Clue two. I can grow about as tall as a six-year-old kid. Clue three. Before I hatch, my dad keeps my egg warm on top of his feet, in the middle of winter. Who am I?",
+   "focus": [
+    0.62,
+    0.55
+   ],
+   "layers": [
+    {
+     "svg": "s14_sil.svg",
+     "bob": 6,
+     "period": 3.4,
+     "anchor": [
+      0.71875,
+      0.62
+     ]
+    },
+    {
+     "svg": "s14_q.svg",
+     "pulse": 0.06,
+     "pulse_period": 1.6,
+     "anchor": [
+      0.7083333333333334,
+      0.1388888888888889
+     ]
+    },
+    {
+     "svg": "s14_c1.svg",
+     "on_word": "fly",
+     "bob": 4,
+     "phase": 0.0
+    },
+    {
+     "svg": "s14_c2.svg",
+     "on_word": "tall",
+     "bob": 4,
+     "phase": 0.7
+    },
+    {
+     "svg": "s14_c3.svg",
+     "on_word": "egg",
+     "bob": 4,
+     "phase": 1.4
+    }
+   ],
+   "ambient": [
+    "snow"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "quiz",
+   "question": "Who am I?",
+   "options": [
+    "A puffin",
+    "An ostrich",
+    "An emperor penguin"
+   ],
+   "answer": 2,
+   "countdown": 5,
+   "narration": "Who am I? A puffin, an ostrich, or an emperor penguin? Think fast!",
+   "reveal": "It's the emperor penguin! Waddle-tastic!",
+   "svg": "q3.svg"
+  },
+  {
+   "id": "s16",
+   "type": "illustration",
+   "svg": "s16.svg",
+   "motion": "zoom_in",
+   "narration": "Emperor penguins live in Antarctica, at the bottom of the world. The dad holds the egg on his feet, and covers it with a warm fold of skin, like a cozy blanket. He keeps it there for about two months, and the whole time, he eats nothing but a little snow!",
+   "focus": [
+    0.48,
+    0.55
+   ],
+   "layers": [
+    {
+     "svg": "s16_dad.svg",
+     "anchor": [
+      0.46875,
+      0.6
+     ],
+     "bob": 4,
+     "period": 3.6,
+     "sway": 1,
+     "blink": "s16_dad_blink.svg"
+    },
+    {
+     "svg": "s16_ant.svg",
+     "on_word": "antarctica",
+     "bob": 4
+    },
+    {
+     "svg": "s16_feet.svg",
+     "on_word": "feet",
+     "bob": 4
+    },
+    {
+     "svg": "s16_fold.svg",
+     "on_word": "fold",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s16_months.svg",
+     "on_word": "months",
+     "bob": 4,
+     "phase": 2
+    },
+    {
+     "svg": "s16_snow.svg",
+     "on_word": "nothing",
+     "bob": 4,
+     "phase": 0.5
+    }
+   ],
+   "ambient": [
+    "snow"
+   ]
+  },
+  {
+   "id": "s17",
+   "type": "illustration",
+   "svg": "s17.svg",
+   "motion": "zoom_out",
+   "narration": "So how do the dads stay warm? Teamwork! They squeeze together in a huge huddle, with hundreds or even thousands of penguins. Each one takes a turn on the cold outside edge, then shuffles into the warm middle. Everybody shares!",
+   "layers": [
+    {
+     "svg": "s17_warm.svg",
+     "on_word": "warm",
+     "pulse": 0.06,
+     "pulse_period": 1.4,
+     "anchor": [
+      0.5,
+      0.5925925925925926
+     ]
+    },
+    {
+     "svg": "s17_huddle.svg",
+     "on_word": "huddle",
+     "bob": 3,
+     "period": 2.6
+    },
+    {
+     "svg": "s17_ring.svg",
+     "on_word": "turn",
+     "sway": 3,
+     "period": 3.0,
+     "anchor": [
+      0.5,
+      0.5925925925925926
+     ]
+    },
+    {
+     "svg": "s17_count.svg",
+     "on_word": "hundreds",
+     "bob": 4
+    },
+    {
+     "svg": "s17_turns.svg",
+     "on_word": "turn",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s17_edge.svg",
+     "on_word": "edge",
+     "bob": 4,
+     "phase": 2
+    }
+   ],
+   "ambient": [
+    "snow"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "card",
+   "heading": "Animal #4",
+   "subheading": "Who am I?",
+   "narration": "Mystery animal number four! And right after this one comes the animal that freezes like an ice pop!",
+   "icon_svg": "c4.svg",
+   "chapter": "Mystery animal 4"
+  },
+  {
+   "id": "s19",
+   "type": "illustration",
+   "svg": "s19.svg",
+   "motion": "zoom_in",
+   "narration": "Clue one. Under my fur, my skin is black! Clue two. My paws can be as wide as a dinner plate, and tiny bumps on them help me grip the ice. Clue three. I'm a great swimmer. I paddle with my front paws, and I live on the sea ice of the Arctic. Who am I?",
+   "focus": [
+    0.66,
+    0.6
+   ],
+   "layers": [
+    {
+     "svg": "s19_sil.svg",
+     "bob": 6,
+     "period": 3.4,
+     "anchor": [
+      0.6770833333333334,
+      0.62
+     ]
+    },
+    {
+     "svg": "s19_q.svg",
+     "pulse": 0.06,
+     "pulse_period": 1.6,
+     "anchor": [
+      0.7291666666666666,
+      0.14814814814814814
+     ]
+    },
+    {
+     "svg": "s19_c1.svg",
+     "on_word": "black",
+     "bob": 4,
+     "phase": 0.0
+    },
+    {
+     "svg": "s19_c2.svg",
+     "on_word": "dinner",
+     "bob": 4,
+     "phase": 0.7
+    },
+    {
+     "svg": "s19_c3.svg",
+     "on_word": "swimmer",
+     "bob": 4,
+     "phase": 1.4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "quiz",
+   "question": "Who am I?",
+   "options": [
+    "A black bear",
+    "A walrus",
+    "A polar bear"
+   ],
+   "answer": 2,
+   "countdown": 5,
+   "narration": "Who am I? A black bear, a walrus, or a polar bear? Think fast!",
+   "reveal": "It's the polar bear! Did the black skin trick you?",
+   "svg": "q4.svg"
+  },
+  {
+   "id": "s21",
+   "type": "illustration",
+   "svg": "s21.svg",
+   "motion": "zoom_out",
+   "narration": "Here's the surprise. A polar bear's fur isn't really white! Each hair is see-through, with a hollow middle. The hairs bounce the light all around, so the fur looks white, a bit like snow does. And scientists think the black skin underneath helps soak up warmth from the sun.",
+   "layers": [
+    {
+     "svg": "s21_bear.svg",
+     "anchor": [
+      0.3645833333333333,
+      0.65
+     ],
+     "bob": 4,
+     "period": 3.8,
+     "blink": "s21_bear_blink.svg"
+    },
+    {
+     "svg": "s21_lens.svg",
+     "on_word": "hair",
+     "bob": 4,
+     "period": 3.6,
+     "anchor": [
+      0.75,
+      0.4351851851851852
+     ]
+    },
+    {
+     "svg": "s21_clear.svg",
+     "on_word": "through",
+     "bob": 4
+    },
+    {
+     "svg": "s21_hollow.svg",
+     "on_word": "hollow",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s21_skin.svg",
+     "on_word": "skin",
+     "bob": 4,
+     "phase": 2
+    },
+    {
+     "svg": "s21_sun.svg",
+     "on_word": "warmth",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s22",
+   "type": "illustration",
+   "svg": "s22.svg",
+   "motion": "zoom_in",
+   "narration": "Now think about where our animals live. Polar bears live in the Arctic, at the top of the world. Emperor penguins live in Antarctica, at the bottom. There are no penguins in the Arctic at all. So in the wild, a polar bear never meets a penguin!",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s22_bear.svg",
+     "on_word": "polar",
+     "bob": 6,
+     "period": 3.0,
+     "anchor": [
+      0.5,
+      0.2
+     ]
+    },
+    {
+     "svg": "s22_peng.svg",
+     "on_word": "emperor",
+     "bob": 6,
+     "period": 3.0,
+     "phase": 1,
+     "anchor": [
+      0.5,
+      0.76
+     ]
+    },
+    {
+     "svg": "s22_arctic.svg",
+     "on_word": "arctic",
+     "bob": 4
+    },
+    {
+     "svg": "s22_ant.svg",
+     "on_word": "antarctica",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s22_none.svg",
+     "on_word": "all",
+     "bob": 4
+    },
+    {
+     "svg": "s22_never.svg",
+     "on_word": "never",
+     "bob": 4,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "c5",
+   "type": "card",
+   "heading": "Animal #5",
+   "subheading": "Who am I?",
+   "narration": "Mystery animal number five! This one is tricky.",
+   "icon_svg": "c5.svg",
+   "chapter": "Mystery animal 5"
+  },
+  {
+   "id": "s24",
+   "type": "illustration",
+   "svg": "s24.svg",
+   "motion": "zoom_in",
+   "narration": "Clue one. I'm small. I could sit in the palm of your hand. Clue two. I have a dark mask across my eyes, like a superhero. Clue three. In winter, I freeze almost solid. And in spring, I thaw out and hop away! Who am I?",
+   "focus": [
+    0.66,
+    0.62
+   ],
+   "layers": [
+    {
+     "svg": "s24_sil.svg",
+     "bob": 6,
+     "period": 3.4,
+     "anchor": [
+      0.6927083333333334,
+      0.7
+     ]
+    },
+    {
+     "svg": "s24_q.svg",
+     "pulse": 0.06,
+     "pulse_period": 1.6,
+     "anchor": [
+      0.7083333333333334,
+      0.24074074074074073
+     ]
+    },
+    {
+     "svg": "s24_c1.svg",
+     "on_word": "small",
+     "bob": 4,
+     "phase": 0.0
+    },
+    {
+     "svg": "s24_c2.svg",
+     "on_word": "mask",
+     "bob": 4,
+     "phase": 0.7
+    },
+    {
+     "svg": "s24_c3.svg",
+     "on_word": "freeze",
+     "bob": 4,
+     "phase": 1.4
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "quiz",
+   "question": "Who am I?",
+   "options": [
+    "A raccoon",
+    "A wood frog",
+    "A chipmunk"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "Who am I? A raccoon, a wood frog, or a chipmunk? Think fast!",
+   "reveal": "It's the wood frog! Ribbit!",
+   "svg": "q5.svg"
+  },
+  {
+   "id": "s26",
+   "type": "illustration",
+   "svg": "s26.svg",
+   "motion": "zoom_out",
+   "narration": "Wood frogs live in forests and wetlands, and no other frog lives as far north. They even live past the Arctic Circle, way up near the top of the world! So how does a little frog get through a long, freezing winter? With the coolest superpower of all.",
+   "layers": [
+    {
+     "svg": "s26_frog.svg",
+     "anchor": [
+      0.375,
+      0.7
+     ],
+     "bob": 6,
+     "period": 3.0,
+     "blink": "s26_frog_blink.svg"
+    },
+    {
+     "svg": "s26_map.svg",
+     "on_word": "circle",
+     "bob": 5,
+     "period": 3.2
+    },
+    {
+     "svg": "s26_only.svg",
+     "on_word": "north",
+     "bob": 4
+    },
+    {
+     "svg": "s26_q.svg",
+     "on_word": "superpower",
+     "bob": 5
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s27",
+   "type": "illustration",
+   "svg": "s27.svg",
+   "motion": "zoom_in",
+   "narration": "In fall, the wood frog snuggles under the leaves on the forest floor. When winter comes, it freezes almost solid, like a frog ice pop! It stops breathing, and even its heart takes a long rest. Its body makes lots of sugar, and the sugar keeps ice out of the tiniest parts of its body. The frog can stay frozen for up to eight months!",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "layers": [
+    {
+     "svg": "s27_frog.svg",
+     "breathe": 0.0,
+     "bob": 2,
+     "period": 4.0
+    },
+    {
+     "svg": "s27_ice.svg",
+     "twinkle": 0.5,
+     "twinkle_period": 1.4
+    },
+    {
+     "svg": "s27_leaves.svg",
+     "on_word": "leaves",
+     "bob": 4
+    },
+    {
+     "svg": "s27_pop.svg",
+     "on_word": "pop",
+     "bob": 4
+    },
+    {
+     "svg": "s27_sugar.svg",
+     "on_word": "sugar",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s27_months.svg",
+     "on_word": "eight",
+     "bob": 4,
+     "phase": 2
+    },
+    {
+     "svg": "s27_zzz.svg",
+     "on_word": "rest",
+     "bob": 6,
+     "period": 2.6
+    }
+   ],
+   "ambient": [
+    "snow"
+   ]
+  },
+  {
+   "id": "s28",
+   "type": "illustration",
+   "svg": "s28.svg",
+   "motion": "pan_right",
+   "narration": "Then spring comes. The frog thaws from the inside out. Its heart starts beating first, then the rest of its body wakes up. And off it hops, to find a pond!",
+   "layers": [
+    {
+     "svg": "s28_frog.svg",
+     "move": [
+      480,
+      60
+     ],
+     "bob": 40,
+     "period": 1.4,
+     "anchor": [
+      0.3229166666666667,
+      0.6
+     ],
+     "blink": "s28_frog_blink.svg"
+    },
+    {
+     "svg": "s28_heart.svg",
+     "on_word": "heart",
+     "pulse": 0.06,
+     "pulse_period": 0.9,
+     "anchor": [
+      0.22395833333333334,
+      0.2777777777777778
+     ]
+    },
+    {
+     "svg": "s28_inside.svg",
+     "on_word": "inside",
+     "bob": 4
+    },
+    {
+     "svg": "s28_hop.svg",
+     "on_word": "hops",
+     "bob": 6,
+     "period": 1.4
+    }
+   ],
+   "ambient": [
+    "motes",
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "quiz",
+   "question": "Would you rather have...",
+   "options": [
+    "Fluffy slipper feet",
+    "A blanket tail"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "narration": "Last one, and there's no wrong answer. Would you rather have fluffy slipper feet, like a snowy owl, or a big blanket tail, like an Arctic fox?",
+   "reveal": "Ooh, tough one! I think I'd pick the blanket tail, so I could take a cozy nap anywhere.",
+   "svg": "q6.svg",
+   "chapter": "Would you rather"
+  },
+  {
+   "id": "s30",
+   "type": "illustration",
+   "svg": "s30.svg",
+   "motion": "zoom_out",
+   "narration": "Let's see how many you got! Number one, the Arctic fox, with its snow dive. Number two, the snowy owl, with fluffy slipper feet. Number three, the emperor penguin, and its big warm huddle. Number four, the polar bear, with black skin and see-through hair. And number five, the wood frog, that freezes almost solid and still hops away in spring! If you guessed all five, you're a winter animal expert!",
+   "chapter": "How many did you get?",
+   "layers": [
+    {
+     "svg": "s30_a1.svg",
+     "on_word": "one",
+     "bob": 6,
+     "period": 3.0,
+     "phase": 0.0
+    },
+    {
+     "svg": "s30_a2.svg",
+     "on_word": "two",
+     "bob": 6,
+     "period": 3.0,
+     "phase": 0.5
+    },
+    {
+     "svg": "s30_a3.svg",
+     "on_word": "three",
+     "bob": 6,
+     "period": 3.0,
+     "phase": 1.0
+    },
+    {
+     "svg": "s30_a4.svg",
+     "on_word": "four",
+     "bob": 6,
+     "period": 3.0,
+     "phase": 1.5
+    },
+    {
+     "svg": "s30_a5.svg",
+     "on_word": "five",
+     "bob": 6,
+     "period": 3.0,
+     "phase": 2.0
+    },
+    {
+     "svg": "s30_expert.svg",
+     "on_word": "expert",
+     "bob": 5
+    },
+    {
+     "svg": "s30_zoomy.svg",
+     "bob": 10,
+     "period": 3.0,
+     "sway": 2,
+     "anchor": [
+      0.8333333333333334,
+      0.21296296296296297
+     ],
+     "blink": "s30_zoomy_blink.svg"
+    }
+   ],
+   "ambient": [
+    "sparkles",
+    "snow"
+   ]
+  }
+ ],
+ "outro": {
+  "heading": "See you tomorrow!",
+  "subheading": "Stay curious!",
+  "narration": "That's all for today. Stay curious, and see you tomorrow on Zoomy Facts!"
+ },
+ "short": {
+  "title": "This frog freezes like an ice pop?! #shorts",
+  "description": "Every winter, the wood frog freezes almost solid for up to eight months, then thaws out and hops away in spring. A true animal fact for kids.",
+  "hook_text": "This frog turns into an ice pop?!",
+  "scenes": [
+   {
+    "from": "s24",
+    "fit": "tall",
+    "motion": "zoom_in",
+    "layers": [
+     {
+      "svg": "s24_sil.svg",
+      "bob": 6,
+      "period": 3.4,
+      "anchor": [
+       0.6927083333333334,
+       0.7
+      ]
+     },
+     {
+      "svg": "s24_q.svg",
+      "pulse": 0.06,
+      "pulse_period": 1.6,
+      "anchor": [
+       0.7083333333333334,
+       0.24074074074074073
+      ]
+     }
+    ],
+    "narration": "Did you know this frog freezes almost solid for up to eight months? But how does it still hop away in spring?",
+    "ambient": [
+     "motes"
+    ]
+   },
+   {
+    "from": "s27",
+    "fit": "tall",
+    "layers": [
+     {
+      "svg": "s27_frog.svg",
+      "breathe": 0.0,
+      "bob": 2,
+      "period": 4.0
+     },
+     {
+      "svg": "s27_ice.svg",
+      "twinkle": 0.5,
+      "twinkle_period": 1.4
+     },
+     {
+      "svg": "s27_zzz.svg",
+      "on_word": "rest",
+      "bob": 6,
+      "period": 2.6
+     }
+    ],
+    "narration": "In fall, it hides under the leaves. Its body makes lots of sugar, and the sugar keeps ice out of the tiniest parts of its body. Then it freezes, and it even stops breathing.",
+    "ambient": [
+     "snow"
+    ]
+   },
+   {
+    "from": "s26",
+    "fit": "tall",
+    "layers": [
+     {
+      "svg": "s26_frog.svg",
+      "anchor": [
+       0.375,
+       0.7
+      ],
+      "bob": 6,
+      "period": 3.0,
+      "blink": "s26_frog_blink.svg"
+     }
+    ],
+    "narration": "It's the wood frog, and no other frog lives as far north!",
+    "ambient": [
+     "motes"
+    ]
+   },
+   {
+    "from": "s28",
+    "fit": "tall",
+    "layers": [
+     {
+      "svg": "s28_frog.svg",
+      "move": [
+       480,
+       60
+      ],
+      "bob": 40,
+      "period": 1.4,
+      "anchor": [
+       0.3229166666666667,
+       0.6
+      ],
+      "blink": "s28_frog_blink.svg"
+     }
+    ],
+    "narration": "In spring, it thaws from the inside out, heart first, and off it hops! And next winter, it freezes all over again.",
+    "ambient": [
+     "motes",
+     "sparkles"
+    ]
+   }
+  ]
+ }
+}

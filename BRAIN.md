@@ -126,8 +126,11 @@ brain, camouflage), `deer()` (coats, eye colours, glow, walk/swim, antlers on/of
 `pro_label`, `badge`, and (snow and sky, plans/2026-12-05) `snowflake_pro` (stellar, fern, sectored,
 plate, needle, simple, hexagon; optional face), `ice_hexagon`, `cute_face` (a face for any object),
 `cloud_pro`, `zoomy_pro` (the mascot in pro style), `mitten_pro`, `thermometer_pro`, `magnifier_pro`,
-`dust_speck`, `pollen_grain`, `cozy_house`, `water_molecule`, `ice_cube`. Add at least one new reusable PRO
-piece every day (a new animal, object or place), built the same way.
+`dust_speck`, `pollen_grain`, `cozy_house`, `water_molecule`, `ice_cube`, and (winter animals, plans/2026-12-06)
+`arctic_fox_pro` (winter/summer coat, sit or snow-dive), `snowy_owl_pro` (male/female, folded or open wings),
+`emperor_penguin_pro` (egg on the feet), `polar_bear_pro`, `wood_frog_pro` (also frozen), each with a `"silhouette"`
+palette for guessing games, plus `snow_globe_pro`, `leaf_pro`, `earth_poles`, `sea_ice` and the fur helpers `ribbon`,
+`fluffy`, `smooth_d`. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
 
 **Living pictures (engine/anim.py):** draw the background as the scene `svg` and every character,
 bubble and label as a transparent layer (`layer_doc`) listed in the scene's `layers`. Each layer

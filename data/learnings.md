@@ -4,8 +4,26 @@ Claude updates this file every morning from data/stats.json before choosing the 
 
 ## Current one fix
 
-Too early: no published videos yet. Explore formats (fun facts, quiz, would-you-rather, how it
-works) and let the numbers decide after the first 5 videos.
+**Connect YouTube (Sunday yt-audit, 2026-12-06).** Four videos are produced (reindeer, octopus,
+snowflakes, and today's) and none is published: the secrets YT_CLIENT_ID, YT_CLIENT_SECRET and
+YT_REFRESH_TOKEN are still missing, so there is no data/stats.json and nothing to learn from. Every
+other fix waits until real viewers see the videos. Until then: keep exploring formats and let the
+numbers decide after the first 5 published videos.
+
+### Sunday audit 2026-12-06 (yt-audit checklist, no stats yet)
+
+- Titles as a set (title.py): 100, 94, 94. Each carries a number (5, 5, 6) and promises a different
+  thing. The two "x mobile" notes are tails cut on phones; the subject survives in both.
+- Thumbnails at feed size (246x138): all three stay readable - big yellow 2-3 word text on the left,
+  one glossy character with a face on the right. Keep that layout.
+- First 15 seconds (hookscore.py): 73, 70, 70. All three hooks use the same shape ("You could never
+  X, but Y does. How?"). Not a problem yet, but vary the hook formula so the channel does not sound
+  like a template.
+- Upload rhythm: production is daily and steady (every day planned and produced); publishing is 0.
+- Retention: no data until YouTube is connected.
+- Working, do not break: number-led titles that score 94+; one format per day, never repeated
+  (fun_facts, quiz, how_it_works); quiz and would-you-rather beats in every video.
+- Not yet: do not pivot formats, lengths or the songs idea on guesses - wait for 5 published videos.
 
 ## Log
 
@@ -30,3 +48,16 @@ works) and let the numbers decide after the first 5 videos.
   dust_speck, pollen_grain, cozy_house, water_molecule, ice_cube. Formats tried so far: fun_facts, quiz,
   how_it_works; once videos are live, compare these three first. Topic idea for later this month: the Geminid
   meteor shower (peaks mid-December; check the dates and the moon before using it).
+- 2026-12-06 (Sunday, yt-audit above): still no data/stats.json (YouTube not connected), so no numbers yet. Planned
+  "Guess the Animal! 5 Winter Animals From 3 Clues" - a fourth format, guess_the_animal: five mystery animals in snow
+  globes (Arctic fox, snowy owl, emperor penguin, polar bear, wood frog), 3 clues each (hardest first), a 5-second
+  quiz per animal, then each one's real winter superpower, plus a would-you-rather and a recap. Hook 74 with a new
+  shape (a question, not "You could never..."), title 98, thumbnail "WHO AM I?". 17 sources (National Geographic and
+  NG Kids, WWF-UK, WWF, US FWS, Cornell All About Birds, WHOI, Australian Antarctic Division, Polar Bears
+  International, Britannica, National Wildlife Federation, NPS Denali and Gates of the Arctic, Lake Champlain Basin
+  Program, FDA). An independent evaluator pass (ECC agent-evaluator) caught that colour quiz pictures gave the answer
+  away during the countdown; quiz pictures are now magnifier close-ups of one clue detail. New svgkit pieces:
+  arctic_fox_pro, snowy_owl_pro, emperor_penguin_pro, polar_bear_pro, wood_frog_pro (all with a "silhouette" palette
+  for guessing games), snow_globe_pro, leaf_pro, earth_poles, sea_ice, and fur helpers bez_pts/ribbon/fluffy/smooth_d.
+  Formats tried so far: fun_facts, quiz, how_it_works, guess_the_animal. Geminid idea: peak is the night of Dec 13-14,
+  2026 with a 16%-lit crescent moon that sets early (space.com), so a Geminids video fits Dec 11-13.
