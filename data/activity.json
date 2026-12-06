@@ -288,5 +288,15 @@
   "at": "2026-12-06T11:13:14Z",
   "level": "info",
   "message": "2026-12-06: video produced (452s, -14.0 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-06T11:13:15Z",
+  "level": "warning",
+  "message": "2026-12-06: video is ready but YouTube is not connected yet (add the YT_* secrets)"
+ },
+ {
+  "at": "2026-12-06T11:13:15Z",
+  "level": "notify",
+  "message": "Video ready - YouTube not connected - Guess the Animal! 5 Winter Animals From 3 Clues is rendered and waiting."
  }
 ]
