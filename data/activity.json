@@ -273,5 +273,10 @@
   "at": "2026-12-06T10:51:37Z",
   "level": "info",
   "message": "2026-12-06: plan approved by QA - \"Guess the Animal! 5 Winter Animals From 3 Clues\" (~435s)"
+ },
+ {
+  "at": "2026-12-06T10:51:40Z",
+  "level": "info",
+  "message": "2026-12-06: building the timeline (voice for 29 scenes)"
  }
 ]
