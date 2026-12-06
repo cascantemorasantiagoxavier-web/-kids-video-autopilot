@@ -298,5 +298,10 @@
   "at": "2026-12-06T11:13:15Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - Guess the Animal! 5 Winter Animals From 3 Clues is rendered and waiting."
+ },
+ {
+  "at": "2026-12-06T20:56:28Z",
+  "level": "info",
+  "message": "stats: YouTube not connected yet"
  }
 ]
