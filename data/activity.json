@@ -268,5 +268,10 @@
   "at": "2026-12-06T08:12:44Z",
   "level": "info",
   "message": "stats: YouTube not connected yet"
+ },
+ {
+  "at": "2026-12-06T10:51:37Z",
+  "level": "info",
+  "message": "2026-12-06: plan approved by QA - \"Guess the Animal! 5 Winter Animals From 3 Clues\" (~435s)"
  }
 ]
