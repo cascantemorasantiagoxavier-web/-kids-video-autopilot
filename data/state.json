@@ -227,13 +227,19 @@
   },
   "2026-12-06": {
    "date": "2026-12-06",
-   "status": "planned",
-   "attempts": {},
+   "status": "producing",
+   "attempts": {
+    "produce": 1
+   },
    "errors": [],
    "events": [
     {
      "at": "2026-12-06T10:51:37Z",
      "status": "planned"
+    },
+    {
+     "at": "2026-12-06T10:51:38Z",
+     "status": "producing"
     }
    ],
    "plan_hash": "c54cdbae520d",
@@ -253,5 +259,5 @@
   "last_tick": "2026-12-06T10:51:35Z",
   "youtube_connected": false
  },
- "updated": "2026-12-06T10:51:37Z"
+ "updated": "2026-12-06T10:51:38Z"
 }
