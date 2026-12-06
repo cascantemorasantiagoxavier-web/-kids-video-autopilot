@@ -227,7 +227,7 @@
   },
   "2026-12-06": {
    "date": "2026-12-06",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 1
    },
@@ -240,6 +240,10 @@
     {
      "at": "2026-12-06T10:51:38Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-06T11:13:14Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "c54cdbae520d",
@@ -252,12 +256,29 @@
    },
    "topic": "Guess the winter animal from 3 clues: Arctic fox, snowy owl, emperor penguin, polar bear and wood frog, each with its real winter superpower",
    "title": "Guess the Animal! 5 Winter Animals From 3 Clues",
-   "format": "guess_the_animal"
+   "format": "guess_the_animal",
+   "release": "day-2026-12-06",
+   "duration": 451.9,
+   "chapters": [
+    "0:00 Five mystery animals",
+    "0:36 Mystery animal 1",
+    "1:48 Mystery animal 2",
+    "2:43 Mystery animal 3",
+    "3:50 Mystery animal 4",
+    "5:07 Mystery animal 5",
+    "6:35 Would you rather",
+    "6:57 How many did you get?"
+   ],
+   "loudness": -14.0,
+   "render_seconds": 914,
+   "has_short": true,
+   "short_duration": 32.5,
+   "produced_at": "2026-12-06T11:13:14Z"
   }
  },
  "system": {
   "last_tick": "2026-12-06T10:51:35Z",
   "youtube_connected": false
  },
- "updated": "2026-12-06T10:51:38Z"
+ "updated": "2026-12-06T11:13:14Z"
 }
