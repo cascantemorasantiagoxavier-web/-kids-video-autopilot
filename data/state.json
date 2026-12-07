@@ -275,11 +275,34 @@
    "short_duration": 32.5,
    "produced_at": "2026-12-06T11:13:14Z",
    "waiting_youtube": true
+  },
+  "2026-12-07": {
+   "date": "2026-12-07",
+   "status": "planned",
+   "attempts": {},
+   "errors": [],
+   "events": [
+    {
+     "at": "2026-12-07T10:48:24Z",
+     "status": "planned"
+    }
+   ],
+   "plan_hash": "9c9c9ecf3582",
+   "plan_qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "estimated_seconds": 358,
+    "words": 896
+   },
+   "topic": "What if you went to the Moon? A pretend trip with five real Moon surprises: a black sky with Earth in it, weighing six times less, no sound, two-week days with huge heat and cold, and footprints that stay",
+   "title": "What If You Went to the Moon? 5 Surprises for Kids",
+   "format": "what_if"
   }
  },
  "system": {
   "last_tick": "2026-12-07T10:48:23Z",
   "youtube_connected": false
  },
- "updated": "2026-12-07T10:48:23Z"
+ "updated": "2026-12-07T10:48:24Z"
 }
