@@ -328,5 +328,15 @@
   "at": "2026-12-07T11:02:42Z",
   "level": "info",
   "message": "2026-12-07: video produced (364s, -14.2 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-07T11:02:43Z",
+  "level": "warning",
+  "message": "2026-12-07: video is ready but YouTube is not connected yet (add the YT_* secrets)"
+ },
+ {
+  "at": "2026-12-07T11:02:43Z",
+  "level": "notify",
+  "message": "Video ready - YouTube not connected - What If You Went to the Moon? 5 Surprises for Kids is rendered and waiting."
  }
 ]
