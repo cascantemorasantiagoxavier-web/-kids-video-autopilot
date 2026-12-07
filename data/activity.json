@@ -313,5 +313,10 @@
   "at": "2026-12-07T10:48:24Z",
   "level": "info",
   "message": "2026-12-07: plan approved by QA - \"What If You Went to the Moon? 5 Surprises for Kids\" (~358s)"
+ },
+ {
+  "at": "2026-12-07T10:48:27Z",
+  "level": "info",
+  "message": "2026-12-07: building the timeline (voice for 27 scenes)"
  }
 ]
