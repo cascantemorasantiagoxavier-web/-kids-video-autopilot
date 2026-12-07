@@ -1,7 +1,7 @@
 {
  "date": "2026-12-07",
- "stage": "short",
- "pct": 12.5,
- "detail": "rendering Short: 1/8 parts",
- "at": "2026-12-07T11:02:02Z"
+ "stage": "qa",
+ "pct": null,
+ "detail": "final quality check",
+ "at": "2026-12-07T11:02:22Z"
 }
