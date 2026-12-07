@@ -278,7 +278,7 @@
   },
   "2026-12-07": {
    "date": "2026-12-07",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 1
    },
@@ -291,6 +291,10 @@
     {
      "at": "2026-12-07T10:48:26Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-07T11:02:42Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "9c9c9ecf3582",
@@ -303,12 +307,29 @@
    },
    "topic": "What if you went to the Moon? A pretend trip with five real Moon surprises: a black sky with Earth in it, weighing six times less, no sound, two-week days with huge heat and cold, and footprints that stay",
    "title": "What If You Went to the Moon? 5 Surprises for Kids",
-   "format": "what_if"
+   "format": "what_if",
+   "release": "day-2026-12-07",
+   "duration": 363.7,
+   "chapters": [
+    "0:00 Let's go to the Moon",
+    "0:30 Blast off",
+    "1:27 Surprise 1: The sky",
+    "2:38 Surprise 2: Bouncy",
+    "3:20 Surprise 3: Silence",
+    "3:49 Surprise 4: Long days",
+    "4:44 Surprise 5: Footprints",
+    "5:15 Flying home"
+   ],
+   "loudness": -14.2,
+   "render_seconds": 505,
+   "has_short": true,
+   "short_duration": 28.2,
+   "produced_at": "2026-12-07T11:02:42Z"
   }
  },
  "system": {
   "last_tick": "2026-12-07T10:48:23Z",
   "youtube_connected": false
  },
- "updated": "2026-12-07T10:48:26Z"
+ "updated": "2026-12-07T11:02:42Z"
 }
