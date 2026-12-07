@@ -1,0 +1,1292 @@
+{
+ "date": "2026-12-07",
+ "format": "what_if",
+ "topic": "What if you went to the Moon? A pretend trip with five real Moon surprises: a black sky with Earth in it, weighing six times less, no sound, two-week days with huge heat and cold, and footprints that stay",
+ "topic_key": "what-if-you-went-to-the-moon",
+ "research": {
+  "summary": "Distance: the Moon is an average of 238,855 miles (384,400 km) away, 'about 239,000 miles' (NASA Moon facts; Royal Museums Greenwich). Trip: 'Apollo missions took about three days to reach the Moon' (ESA); 'on average it would take three days' (RMG). Car: RMG gives the drive at 40 mph (its figure reads 5,791 hours; 238,855 miles / 40 mph = 5,971 hours, about 249 days); either way it is 'about eight months'. Artemis II: launched April 1, 2026, four astronauts, lunar flyby on April 6, splashdown April 10; 'farthest distance from Earth' of 252,756 miles, beating the Apollo 13 record (NASA release); NASA Moon page: 'carried its crew farther from Earth ... than any human'. Air and spacesuit: the Moon's exosphere 'is not breathable' (NASA Moon facts); spacesuits 'give astronauts oxygen to breathe' and 'protect astronauts from getting too hot or cold' (NASA for kids, What is a spacesuit). Surface: 'powdery dust' called regolith (NASA Moon facts). Black sky: NASA weather on the Moon: 'the pitch-black sky'; Astronomy magazine: the Moon owes its black sky to not having an atmosphere that can scatter light, even from the Sun; on Earth, sunlight 'is scattered in all directions by all the gases and particles in the air' and blue is scattered most (NASA Space Place). Earth from the Moon: Earth will 'always remain in about the same spot in the sky' and goes through phases, full Earth to new Earth (NASA StarChild). Gravity: 'the gravity on the surface of the Moon is one-sixth of Earth's' (NASA Moon facts); 'a person would weigh six times less' and low gravity 'made it easier for the astronauts to move around and even jump' (Caltech IPAC Cool Cosmos); 60 lb / 6 = 10 lb; 'you'd be able to jump six times as high there' (Keele University, Curious Kids). Sound: 'sound actually can't travel through empty space ... on the moon, where there is no air, astronauts have to use radios to talk with each other' (Washington State University, Ask Dr. Universe). Day length: 'about two weeks of day and two weeks of night' (ESA). Temperature: near the equator 'over 250 F (121 C) in daylight' and '-208 F (-133 C)' after nightfall (NASA, Weather on the Moon), said as 'hotter than 250' and 'colder than 200 below zero'; water boils at 212 F at sea level (Britannica); a freezer should be at 0 F (US FDA), so -208 F is much colder than a home freezer. Footprints: still there because there is no wind to disturb them or rain to erode them (BBC Science Focus); 'probably be there a long, long time' (Space.com). Twelve men walked on the Moon between July 1969 and December 1972 (RMG). Supermoon: full Moon peaks 8:28 p.m. EST Dec 23 = 01:28 GMT Dec 24, 2026, 'the closest supermoon of 2026', about 221,667 miles away, up to 14% larger and 30% brighter than a micromoon (Space.com); closest since 2018 (National Geographic).",
+  "sources": [
+   {
+    "title": "NASA Science: Moon facts",
+    "url": "https://science.nasa.gov/moon/facts/"
+   },
+   {
+    "title": "NASA Science: Weather on the Moon",
+    "url": "https://science.nasa.gov/moon/sun-and-weather-overview/weather-on-the-moon/"
+   },
+   {
+    "title": "NASA Science: Earth's Moon",
+    "url": "https://science.nasa.gov/moon/"
+   },
+   {
+    "title": "NASA: NASA welcomes record-setting Artemis II moonfarers back to Earth",
+    "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
+   },
+   {
+    "title": "NASA for kids: What is a spacesuit? (grades K-4)",
+    "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-grades-k-4/"
+   },
+   {
+    "title": "NASA Space Place: Why is the sky blue?",
+    "url": "https://spaceplace.nasa.gov/blue-sky/"
+   },
+   {
+    "title": "NASA StarChild: Earth seen from the Moon",
+    "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question58.html"
+   },
+   {
+    "title": "ESA: Ten things you didn't know about the Moon - travel time",
+    "url": "https://esa.int/ESA_Multimedia/Images/2021/09/Ten_things_you_didn_t_know_about_the_Moon_-_Travel_time"
+   },
+   {
+    "title": "ESA: Moon facts - a day on the Moon",
+    "url": "https://www.esa.int/ESA_Multimedia/Images/2021/09/Moon_facts_A_day_on_the_Moon"
+   },
+   {
+    "title": "Royal Museums Greenwich: How far away is the Moon?",
+    "url": "https://www.rmg.co.uk/stories/space-astronomy/how-far-away-moon"
+   },
+   {
+    "title": "Royal Museums Greenwich: How many people have walked on the Moon?",
+    "url": "https://www.rmg.co.uk/stories/space-astronomy/how-many-people-have-walked-on-moon"
+   },
+   {
+    "title": "Caltech IPAC Cool Cosmos: How much would I weigh on the Moon?",
+    "url": "https://coolcosmos.ipac.caltech.edu/ask/171-How-much-would-I-weigh-on-the-Moon-"
+   },
+   {
+    "title": "Keele University, Curious Kids: How high could I jump on the Moon?",
+    "url": "https://www.keele.ac.uk/about/news/2019/august/curious-kids/jump-moon.php"
+   },
+   {
+    "title": "Washington State University, Ask Dr. Universe: Can you hear in space?",
+    "url": "https://askdruniverse.wsu.edu/2016/01/18/can-you-hear-in-space/"
+   },
+   {
+    "title": "Astronomy magazine, Ask Astro: the black sky on the Moon",
+    "url": "https://astronomy.com/magazine/ask-astro/2015/02/black-sky"
+   },
+   {
+    "title": "BBC Science Focus: Are there really still human footprints on the Moon?",
+    "url": "https://www.sciencefocus.com/space/are-there-really-still-human-footprints-on-the-moon"
+   },
+   {
+    "title": "Space.com: Footprints on the Moon",
+    "url": "https://space.com/14740-footprints-moon.html"
+   },
+   {
+    "title": "Britannica: When does water boil?",
+    "url": "https://britannica.com/question/When-does-water-boil"
+   },
+   {
+    "title": "US FDA: Refrigerator thermometers, cold facts about food safety (freezer at 0 F)",
+    "url": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety"
+   },
+   {
+    "title": "Space.com: December full moon 2026, the Cold Moon",
+    "url": "https://space.com/stargazing/december-full-moon-2026-when-where-and-how-to-see-the-cold-moon"
+   },
+   {
+    "title": "National Geographic: December 2026 night sky events",
+    "url": "https://nationalgeographic.com/science/article/december-2026-night-sky-events"
+   }
+  ]
+ },
+ "hooks": [
+  "What if you went to the Moon? You could jump 6 times higher, but a shout from your friend would never reach you. Why not?",
+  "If you took a trip to the Moon, you would weigh 6 times less, but you could never hear a friend shout. Why not?",
+  "What if you took a 3-day rocket trip to the Moon? You could jump 6 times higher, but you could never hear your friend shout!",
+  "If you went to the Moon, you could jump 6 times higher than you can here. But what else would change?",
+  "On the Moon, one day lasts about 2 weeks, the sky is black, and you weigh 6 times less. What would your trip be like?"
+ ],
+ "hook": "What if you went to the Moon? You could jump 6 times higher, but a shout from your friend would never reach you. Why not?",
+ "titles": [
+  "What If You Went to the Moon? 5 Surprises for Kids",
+  "What Would Happen If You Went to the Moon? For Kids",
+  "What If You Visited the Moon? 5 Moon Facts for Kids",
+  "A Trip to the Moon! 5 Moon Surprises for Kids",
+  "What If You Went to the Moon? Moon Facts for Kids",
+  "5 Moon Surprises Waiting for You (Moon Facts for Kids)",
+  "What If You Lived on the Moon for a Day? Kids Space Trip",
+  "Could You Jump 6 Times Higher on the Moon? Moon Facts",
+  "What If You Took a 3-Day Trip to the Moon?",
+  "Let's Go to the Moon! 5 Surprises Every Kid Should Know"
+ ],
+ "title": "What If You Went to the Moon? 5 Surprises for Kids",
+ "thumbnail_text": "6X HIGHER!",
+ "thumbnail": {
+  "svg": "thumb.svg",
+  "text_side": "left",
+  "zoom": 1.0
+ },
+ "description": "What if you went to the Moon? Moon facts for kids, told as a trip to the Moon: blast off, land, and find 5 real Moon surprises.\nWhy is the sky black on the Moon? Why can't you hear a shout? How high could you jump? Plus a quiz, a would-you-rather, and the closest full Moon of 2026 to look for on December 23 and 24.",
+ "tags": [
+  "what if you went to the moon",
+  "moon facts for kids",
+  "trip to the moon for kids",
+  "space for kids",
+  "moon for kids",
+  "astronaut for kids",
+  "gravity on the moon for kids",
+  "why is the sky black on the moon",
+  "sound in space for kids",
+  "footprints on the moon",
+  "Artemis II for kids",
+  "supermoon December 2026",
+  "space quiz for kids",
+  "science for kids"
+ ],
+ "search_queries": [
+  "what if you went to the moon",
+  "moon facts for kids",
+  "trip to the moon for kids"
+ ],
+ "palette": {
+  "bg1": "#4b3fc4",
+  "bg2": "#120f45",
+  "accent": "#FFD23F"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "type": "illustration",
+   "svg": "s01.svg",
+   "motion": "zoom_in",
+   "narration": "What if you went to the Moon? You could jump 6 times higher, but a shout from your friend would never reach you. Why not? Grab your helmet, because today, you and Zoomy are flying to the Moon to find out!",
+   "chapter": "Let's go to the Moon",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "layers": [
+    {
+     "svg": "s01_jump.svg",
+     "bob": 50,
+     "period": 2.6,
+     "anchor": [
+      0.34375,
+      0.42
+     ]
+    },
+    {
+     "svg": "s01_friend.svg",
+     "bob": 5,
+     "period": 3.4,
+     "phase": 1,
+     "blink": "s01_friend_blink.svg"
+    },
+    {
+     "svg": "s01_waves.svg",
+     "on_word": "shout",
+     "fade": [
+      1,
+      0.0,
+      0.15,
+      0.95
+     ]
+    },
+    {
+     "svg": "s01_hello.svg",
+     "on_word": "shout",
+     "bob": 6,
+     "phase": 0.5
+    },
+    {
+     "svg": "s01_higher.svg",
+     "on_word": "higher",
+     "bob": 5,
+     "phase": 1
+    },
+    {
+     "svg": "s01_q.svg",
+     "on_word": "why",
+     "pulse": 0.06,
+     "pulse_period": 1.4,
+     "anchor": [
+      0.5130208333333334,
+      0.42
+     ]
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "illustration",
+   "svg": "s02.svg",
+   "motion": "still",
+   "narration": "Here's our plan. First, we fly all the way there. Then we land, step outside, and discover five Moon surprises. And at the very end, you'll find out something you can see from your own window, this month!",
+   "layers": [
+    {
+     "svg": "s02_zoomy.svg",
+     "move": [
+      560,
+      -90
+     ],
+     "bob": 8,
+     "period": 2.4
+    },
+    {
+     "svg": "s02_title.svg",
+     "pop": 0.3,
+     "bob": 4
+    },
+    {
+     "svg": "s02_n1.svg",
+     "on_word": "five",
+     "delay": 0.0,
+     "bob": 5,
+     "phase": 0.0
+    },
+    {
+     "svg": "s02_n2.svg",
+     "on_word": "five",
+     "delay": 0.15,
+     "bob": 5,
+     "phase": 0.4
+    },
+    {
+     "svg": "s02_n3.svg",
+     "on_word": "five",
+     "delay": 0.3,
+     "bob": 5,
+     "phase": 0.8
+    },
+    {
+     "svg": "s02_n4.svg",
+     "on_word": "five",
+     "delay": 0.44999999999999996,
+     "bob": 5,
+     "phase": 1.2000000000000002
+    },
+    {
+     "svg": "s02_n5.svg",
+     "on_word": "five",
+     "delay": 0.6,
+     "bob": 5,
+     "phase": 1.6
+    },
+    {
+     "svg": "s02_month.svg",
+     "on_word": "month",
+     "bob": 5
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s03",
+   "type": "illustration",
+   "svg": "s03.svg",
+   "motion": "pan_up",
+   "narration": "Three, two, one, blast off! Zoomy zooms up, up, up, into space. The Moon is about two hundred thirty-nine thousand miles away. That's really far! So, how long does the trip take?",
+   "chapter": "Blast off",
+   "layers": [
+    {
+     "svg": "s03_zoomy.svg",
+     "move": [
+      0,
+      -260
+     ],
+     "bob": 6,
+     "period": 1.6
+    },
+    {
+     "svg": "s03_smoke.svg",
+     "breathe": 0.05,
+     "period": 2.0,
+     "anchor": [
+      0.5,
+      0.86
+     ]
+    },
+    {
+     "svg": "s03_c1.svg",
+     "on_word": "three",
+     "bob": 4,
+     "phase": 0
+    },
+    {
+     "svg": "s03_c2.svg",
+     "on_word": "two",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s03_c3.svg",
+     "on_word": "one",
+     "bob": 4,
+     "phase": 2
+    },
+    {
+     "svg": "s03_blast.svg",
+     "on_word": "blast",
+     "bob": 6
+    },
+    {
+     "svg": "s03_miles.svg",
+     "on_word": "miles",
+     "bob": 5,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "quiz",
+   "question": "How long does a rocket take to get to the Moon?",
+   "options": [
+    "About 3 hours",
+    "About 3 days",
+    "About 3 years"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "Quiz time! How long does a rocket take to get to the Moon? About three hours, about three days, or about three years? Think fast!",
+   "reveal": "About three days! That's how long astronauts in rockets took to get there.",
+   "svg": "q1.svg"
+  },
+  {
+   "id": "s05",
+   "type": "illustration",
+   "svg": "s05.svg",
+   "motion": "pan_right",
+   "narration": "And what if you could drive a car to the Moon, at forty miles an hour, without ever stopping? It would take about eight months! You'd need a lot of snacks.",
+   "layers": [
+    {
+     "svg": "s05_car.svg",
+     "move": [
+      90,
+      -40
+     ],
+     "bob": 4,
+     "period": 1.4
+    },
+    {
+     "svg": "s05_sign.svg",
+     "on_word": "forty",
+     "bob": 4
+    },
+    {
+     "svg": "s05_cal.svg",
+     "on_word": "eight",
+     "bob": 5,
+     "phase": 1
+    },
+    {
+     "svg": "s05_snacks.svg",
+     "on_word": "snacks",
+     "bob": 6,
+     "phase": 0.5
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "illustration",
+   "svg": "s06.svg",
+   "motion": "zoom_out",
+   "narration": "And here's some real news. In April of 2026, four astronauts flew all the way around the Moon, and came back home safe. They went farther from Earth than any people ever before!",
+   "layers": [
+    {
+     "svg": "s06_ship.svg",
+     "move": [
+      260,
+      -40
+     ],
+     "bob": 6,
+     "period": 3.0
+    },
+    {
+     "svg": "s06_april.svg",
+     "on_word": "april",
+     "bob": 5
+    },
+    {
+     "svg": "s06_four.svg",
+     "on_word": "four",
+     "bob": 5,
+     "phase": 1
+    },
+    {
+     "svg": "s06_far.svg",
+     "on_word": "farther",
+     "bob": 6,
+     "phase": 0.5
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "c1",
+   "type": "card",
+   "heading": "Surprise #1",
+   "subheading": "Look up!",
+   "narration": "We've landed! Moon surprise number one!",
+   "icon_svg": "c1.svg",
+   "chapter": "Surprise 1: The sky"
+  },
+  {
+   "id": "s08",
+   "type": "illustration",
+   "svg": "s08.svg",
+   "motion": "zoom_in",
+   "narration": "Before you step outside, put on your spacesuit. There's no air to breathe on the Moon, so your suit gives you air, like your own little bubble. Now, step out onto the powdery gray ground. And look up!",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "layers": [
+    {
+     "svg": "s08_kid.svg",
+     "bob": 8,
+     "period": 2.8,
+     "anchor": [
+      0.4895833333333333,
+      0.6
+     ],
+     "blink": "s08_kid_blink.svg"
+    },
+    {
+     "svg": "s08_air.svg",
+     "on_word": "air",
+     "bob": 5
+    },
+    {
+     "svg": "s08_dust.svg",
+     "on_word": "powdery",
+     "bob": 4,
+     "phase": 0.5
+    },
+    {
+     "svg": "s08_look.svg",
+     "on_word": "look",
+     "bob": 5
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "quiz",
+   "question": "What color is the sky on the Moon in the daytime?",
+   "options": [
+    "Blue",
+    "Pink",
+    "Black"
+   ],
+   "answer": 2,
+   "countdown": 5,
+   "narration": "What color is the sky on the Moon in the daytime? Blue, pink, or black? Think fast!",
+   "reveal": "Black! Even when the Sun is shining, the sky on the Moon is black.",
+   "svg": "q2.svg"
+  },
+  {
+   "id": "s10",
+   "type": "illustration",
+   "svg": "s10.svg",
+   "motion": "zoom_out",
+   "narration": "Why? Here on Earth, the air spreads sunlight all across the sky, and that makes our sky look blue. But the Moon has almost no air. So the sunlight can't spread out, and the sky stays black, even in the daytime.",
+   "layers": [
+    {
+     "svg": "s10_earth.svg",
+     "on_word": "earth",
+     "bob": 4
+    },
+    {
+     "svg": "s10_moon.svg",
+     "on_word": "almost",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s10_beam.svg",
+     "on_word": "sunlight",
+     "fade": [
+      0,
+      1,
+      0.3,
+      0.5
+     ]
+    },
+    {
+     "svg": "s10_kid.svg",
+     "bob": 6,
+     "period": 3.2,
+     "blink": "s10_kid_blink.svg"
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s11",
+   "type": "illustration",
+   "svg": "s11.svg",
+   "motion": "zoom_in",
+   "narration": "And look who's hanging in the black sky. It's Earth, our home! From the Moon, Earth stays in about the same spot in the sky. It hardly moves at all! And just like the Moon, Earth has phases, so the lit-up part changes shape. Sometimes you'd see a round, full Earth, and sometimes just a skinny crescent!",
+   "focus": [
+    0.62,
+    0.4
+   ],
+   "layers": [
+    {
+     "svg": "s11_kid.svg",
+     "bob": 4,
+     "period": 3.6,
+     "blink": "s11_kid_blink.svg"
+    },
+    {
+     "svg": "s11_phases.svg",
+     "on_word": "phases",
+     "bob": 4
+    },
+    {
+     "svg": "s11_full.svg",
+     "on_word": "full",
+     "bob": 3
+    },
+    {
+     "svg": "s11_cres.svg",
+     "on_word": "crescent",
+     "bob": 3,
+     "phase": 1
+    },
+    {
+     "svg": "s11_spot.svg",
+     "on_word": "same",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "card",
+   "heading": "Surprise #2",
+   "subheading": "Heavy or light?",
+   "narration": "Moon surprise number two! Time to step on a scale.",
+   "icon_svg": "c2.svg",
+   "chapter": "Surprise 2: Bouncy"
+  },
+  {
+   "id": "q3",
+   "type": "quiz",
+   "question": "On the Moon, would you weigh more, less, or the same?",
+   "options": [
+    "More",
+    "Less",
+    "The same"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "Quiz time! On the Moon, would you weigh more, less, or the same as on Earth? Think fast!",
+   "reveal": "Less! A lot less!",
+   "svg": "q3.svg"
+  },
+  {
+   "id": "s13",
+   "type": "illustration",
+   "svg": "s13.svg",
+   "motion": "still",
+   "narration": "The Moon's gravity is much weaker than Earth's. It pulls on you about six times less. So if you weigh sixty pounds at home, you'd weigh only ten pounds on the Moon!",
+   "layers": [
+    {
+     "svg": "s13_kid_e.svg",
+     "bob": 3,
+     "period": 3.2,
+     "blink": "s13_kid_e_blink.svg"
+    },
+    {
+     "svg": "s13_kid_m.svg",
+     "bob": 14,
+     "period": 2.4,
+     "phase": 0.6,
+     "blink": "s13_kid_m_blink.svg"
+    },
+    {
+     "svg": "s13_earth.svg",
+     "pop": 0.3,
+     "bob": 3
+    },
+    {
+     "svg": "s13_moon.svg",
+     "pop": 0.5,
+     "bob": 3,
+     "phase": 1
+    },
+    {
+     "svg": "s13_60.svg",
+     "on_word": "sixty",
+     "bob": 4
+    },
+    {
+     "svg": "s13_10.svg",
+     "on_word": "ten",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s13_six.svg",
+     "on_word": "six",
+     "bob": 5
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s14",
+   "type": "illustration",
+   "svg": "s14.svg",
+   "motion": "pan_up",
+   "narration": "And that means you could jump about six times higher! Astronauts found it easier to move around on the Moon, and they could even jump. Boing! Boing! Boing!",
+   "layers": [
+    {
+     "svg": "s14_small.svg",
+     "on_word": "jump",
+     "bob": 4
+    },
+    {
+     "svg": "s14_big.svg",
+     "on_word": "six",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s14_kid.svg",
+     "bob": 55,
+     "period": 2.8,
+     "anchor": [
+      0.5260416666666666,
+      0.43
+     ]
+    },
+    {
+     "svg": "s14_boing1.svg",
+     "on_word": "boing",
+     "delay": 0.0,
+     "bob": 6,
+     "phase": 0.0
+    },
+    {
+     "svg": "s14_boing2.svg",
+     "on_word": "boing",
+     "delay": 0.7,
+     "bob": 6,
+     "phase": 0.5
+    },
+    {
+     "svg": "s14_boing3.svg",
+     "on_word": "boing",
+     "delay": 1.4,
+     "bob": 6,
+     "phase": 1.0
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "card",
+   "heading": "Surprise #3",
+   "subheading": "Shhh!",
+   "narration": "Moon surprise number three! Shhh. Listen.",
+   "icon_svg": "c3.svg",
+   "chapter": "Surprise 3: Silence"
+  },
+  {
+   "id": "s16",
+   "type": "illustration",
+   "svg": "s16.svg",
+   "motion": "zoom_in",
+   "narration": "Now, remember our question from the start? Your friend shouts, hello! But you hear nothing at all. Sound needs air to travel, and the Moon has almost no air. That's why a shout from your friend would never reach you!",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s16_friend.svg",
+     "bob": 5,
+     "period": 3.4,
+     "blink": "s16_friend_blink.svg"
+    },
+    {
+     "svg": "s16_you.svg",
+     "bob": 5,
+     "period": 3.2,
+     "phase": 1,
+     "blink": "s16_you_blink.svg"
+    },
+    {
+     "svg": "s16_waves.svg",
+     "on_word": "shouts",
+     "fade": [
+      1,
+      0.0,
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "svg": "s16_hello.svg",
+     "on_word": "hello",
+     "bob": 6
+    },
+    {
+     "svg": "s16_q.svg",
+     "on_word": "nothing",
+     "pulse": 0.06,
+     "pulse_period": 1.4,
+     "anchor": [
+      0.7239583333333334,
+      0.2
+     ]
+    },
+    {
+     "svg": "s16_rule.svg",
+     "on_word": "sound",
+     "bob": 4,
+     "phase": 0.5
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s17",
+   "type": "illustration",
+   "svg": "s17.svg",
+   "motion": "zoom_out",
+   "narration": "So how do astronauts talk to each other on the Moon? They use radios! Your friend's voice zips through the radio, and you hear, hello, right away.",
+   "layers": [
+    {
+     "svg": "s17_friend.svg",
+     "bob": 6,
+     "period": 3.4,
+     "blink": "s17_friend_blink.svg"
+    },
+    {
+     "svg": "s17_you.svg",
+     "bob": 6,
+     "period": 3.2,
+     "phase": 1
+    },
+    {
+     "svg": "s17_radio.svg",
+     "on_word": "radios",
+     "twinkle": 0.35,
+     "twinkle_period": 0.9
+    },
+    {
+     "svg": "s17_label.svg",
+     "on_word": "radios",
+     "delay": 0.3,
+     "bob": 4
+    },
+    {
+     "svg": "s17_hello.svg",
+     "on_word": "hello",
+     "bob": 6
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "card",
+   "heading": "Surprise #4",
+   "subheading": "Day and night",
+   "narration": "Moon surprise number four!",
+   "icon_svg": "c4.svg",
+   "chapter": "Surprise 4: Long days"
+  },
+  {
+   "id": "s19",
+   "type": "illustration",
+   "svg": "s19.svg",
+   "motion": "pan_right",
+   "narration": "A day on the Moon is super long. If you lived there, the Sun would shine for about two weeks. Then it would be night for about two weeks!",
+   "layers": [
+    {
+     "svg": "s19_day.svg",
+     "on_word": "two",
+     "bob": 5
+    },
+    {
+     "svg": "s19_night.svg",
+     "on_word": "night",
+     "bob": 5,
+     "phase": 1
+    },
+    {
+     "svg": "s19_kid.svg",
+     "bob": 6,
+     "period": 3.0,
+     "blink": "s19_kid_blink.svg"
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s20",
+   "type": "illustration",
+   "svg": "s20.svg",
+   "motion": "zoom_out",
+   "narration": "And it gets super hot and super cold. In the sunshine, the Moon can get hotter than two hundred fifty degrees Fahrenheit. That's even hotter than boiling water! And at night, it gets colder than two hundred degrees below zero. That's much colder than your freezer at home! Good thing your spacesuit keeps you from getting too hot or too cold.",
+   "layers": [
+    {
+     "svg": "s20_hot.svg",
+     "on_word": "hotter",
+     "bob": 4
+    },
+    {
+     "svg": "s20_kettle.svg",
+     "on_word": "boiling",
+     "bob": 4,
+     "phase": 0.5
+    },
+    {
+     "svg": "s20_cold.svg",
+     "on_word": "colder",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s20_kid.svg",
+     "bob": 6,
+     "period": 3.0,
+     "blink": "s20_kid_blink.svg"
+    },
+    {
+     "svg": "s20_suit.svg",
+     "on_word": "spacesuit",
+     "bob": 6
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "quiz",
+   "question": "Would you rather have...",
+   "options": [
+    "A 2-week day",
+    "A 2-week night"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "narration": "Would you rather have a daytime that lasts two whole weeks, or a nighttime that lasts two whole weeks? There's no wrong answer!",
+   "reveal": "Ooh, tough one! I'd pick the long daytime, so I could bounce around in the sunshine, in my spacesuit, of course!",
+   "svg": "q5.svg"
+  },
+  {
+   "id": "c5",
+   "type": "card",
+   "heading": "Surprise #5",
+   "subheading": "Leave your mark",
+   "narration": "Moon surprise number five! This is the last one.",
+   "icon_svg": "c5.svg",
+   "chapter": "Surprise 5: Footprints"
+  },
+  {
+   "id": "s23",
+   "type": "illustration",
+   "svg": "s23.svg",
+   "motion": "zoom_in",
+   "narration": "Before we fly home, take one big step in the powdery dust. Look, a footprint! On Earth, wind and rain would wipe it away. But the Moon has no wind and no rain. So your footprint could stay there for a very, very long time!",
+   "focus": [
+    0.55,
+    0.7
+   ],
+   "layers": [
+    {
+     "svg": "s23_kid.svg",
+     "bob": 6,
+     "period": 3.0,
+     "blink": "s23_kid_blink.svg"
+    },
+    {
+     "svg": "s23_print.svg",
+     "on_word": "footprint",
+     "bob": 0,
+     "pulse": 0.04,
+     "pulse_period": 1.6,
+     "anchor": [
+      0.5625,
+      0.7592592592592593
+     ]
+    },
+    {
+     "svg": "s23_wind.svg",
+     "on_word": "wind",
+     "bob": 4
+    },
+    {
+     "svg": "s23_rain.svg",
+     "on_word": "rain",
+     "bob": 4,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s24",
+   "type": "illustration",
+   "svg": "s24.svg",
+   "motion": "pan_left",
+   "narration": "Twelve astronauts walked on the Moon long ago, between 1969 and 1972. And guess what? Their bootprints are still up there today!",
+   "layers": [
+    {
+     "svg": "s24_12.svg",
+     "on_word": "twelve",
+     "bob": 4
+    },
+    {
+     "svg": "s24_years.svg",
+     "on_word": "1969",
+     "bob": 5,
+     "phase": 1
+    },
+    {
+     "svg": "s24_still.svg",
+     "on_word": "still",
+     "bob": 6
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s25",
+   "type": "illustration",
+   "svg": "s25.svg",
+   "motion": "zoom_out",
+   "narration": "Time to fly home! Let's remember our five Moon surprises. One, a black sky, with Earth hanging in it. Two, you weigh six times less, so you can bounce super high. Three, it's silent, so astronauts talk by radio. Four, two-week days, super hot sunshine, and super cold nights. And five, footprints that stay for a very long time!",
+   "chapter": "Flying home",
+   "layers": [
+    {
+     "svg": "s25_zoomy.svg",
+     "move": [
+      740,
+      0
+     ],
+     "bob": 8,
+     "period": 2.4
+    },
+    {
+     "svg": "s25_i1.svg",
+     "on_word": "one",
+     "bob": 5,
+     "period": 3.0,
+     "phase": 0.0
+    },
+    {
+     "svg": "s25_i2.svg",
+     "on_word": "two",
+     "bob": 5,
+     "period": 3.0,
+     "phase": 0.4
+    },
+    {
+     "svg": "s25_i3.svg",
+     "on_word": "three",
+     "bob": 5,
+     "period": 3.0,
+     "phase": 0.8
+    },
+    {
+     "svg": "s25_i4.svg",
+     "on_word": "four",
+     "bob": 5,
+     "period": 3.0,
+     "phase": 1.2000000000000002
+    },
+    {
+     "svg": "s25_i5.svg",
+     "on_word": "footprints",
+     "bob": 5,
+     "period": 3.0,
+     "phase": 1.6
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s26",
+   "type": "illustration",
+   "svg": "s26.svg",
+   "motion": "zoom_in",
+   "narration": "And here's the thing you can see from your window. Just before Christmas, on December twenty-third and twenty-fourth, look up at the full Moon. It will be the closest full Moon of the whole year, so it will look a little bigger and brighter than usual. Wave hello to all those footprints up there!",
+   "focus": [
+    0.62,
+    0.4
+   ],
+   "layers": [
+    {
+     "svg": "s26_moon.svg",
+     "breathe": 0.03,
+     "period": 4.0,
+     "anchor": [
+      0.6770833333333334,
+      0.35185185185185186
+     ]
+    },
+    {
+     "svg": "s26_cal.svg",
+     "on_word": "december",
+     "bob": 5
+    },
+    {
+     "svg": "s26_close.svg",
+     "on_word": "closest",
+     "bob": 4
+    },
+    {
+     "svg": "s26_kid.svg",
+     "bob": 6,
+     "period": 3.0
+    },
+    {
+     "svg": "s26_wave.svg",
+     "on_word": "wave",
+     "bob": 6
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  }
+ ],
+ "outro": {
+  "heading": "See you tomorrow!",
+  "subheading": "Stay curious!",
+  "narration": "That's all for today. Stay curious, and see you tomorrow on Zoomy Facts!"
+ },
+ "short": {
+  "title": "Why can't you hear a shout on the Moon? #shorts",
+  "description": "On the Moon, a shout from your friend can't reach you: sound needs air to travel, and the Moon has almost no air. That's why astronauts talk by radio. A true space fact for kids.",
+  "hook_text": "Shout on the Moon? Nobody hears!",
+  "scenes": [
+   {
+    "from": "s16",
+    "fit": "tall",
+    "motion": "zoom_in",
+    "layers": [
+     {
+      "svg": "s16_friend.svg",
+      "bob": 5,
+      "period": 3.4,
+      "blink": "s16_friend_blink.svg"
+     },
+     {
+      "svg": "s16_you.svg",
+      "bob": 5,
+      "period": 3.2,
+      "phase": 1,
+      "blink": "s16_you_blink.svg"
+     },
+     {
+      "svg": "s16_waves.svg",
+      "on_word": "shouts",
+      "fade": [
+       1,
+       0.0,
+       0.1,
+       0.9
+      ]
+     },
+     {
+      "svg": "s16_hello.svg",
+      "on_word": "hello",
+      "bob": 6
+     },
+     {
+      "svg": "s16_q.svg",
+      "on_word": "nothing",
+      "pulse": 0.06,
+      "pulse_period": 1.4,
+      "anchor": [
+       0.7239583333333334,
+       0.2
+      ]
+     },
+     {
+      "svg": "s16_rule.svg",
+      "on_word": "sound",
+      "bob": 4,
+      "phase": 0.5
+     }
+    ],
+    "narration": "If your friend shouted hello on the Moon, you wouldn't hear a thing! Why not?",
+    "ambient": [
+     "sparkles"
+    ]
+   },
+   {
+    "from": "s01",
+    "fit": "tall",
+    "layers": [
+     {
+      "svg": "s01_jump.svg",
+      "bob": 50,
+      "period": 2.6,
+      "anchor": [
+       0.34375,
+       0.42
+      ]
+     },
+     {
+      "svg": "s01_friend.svg",
+      "bob": 5,
+      "period": 3.4,
+      "phase": 1,
+      "blink": "s01_friend_blink.svg"
+     },
+     {
+      "svg": "s01_waves.svg",
+      "on_word": "shout",
+      "fade": [
+       1,
+       0.0,
+       0.15,
+       0.95
+      ]
+     },
+     {
+      "svg": "s01_hello.svg",
+      "on_word": "shout",
+      "bob": 6,
+      "phase": 0.5
+     },
+     {
+      "svg": "s01_q.svg",
+      "on_word": "why",
+      "pulse": 0.06,
+      "pulse_period": 1.4,
+      "anchor": [
+       0.5130208333333334,
+       0.42
+      ]
+     }
+    ],
+    "narration": "Sound needs air to travel. And the Moon has almost no air. So the shout can't reach you.",
+    "ambient": [
+     "sparkles"
+    ]
+   },
+   {
+    "from": "s17",
+    "fit": "tall",
+    "layers": [
+     {
+      "svg": "s17_friend.svg",
+      "bob": 6,
+      "period": 3.4,
+      "blink": "s17_friend_blink.svg"
+     },
+     {
+      "svg": "s17_you.svg",
+      "bob": 6,
+      "period": 3.2,
+      "phase": 1
+     },
+     {
+      "svg": "s17_radio.svg",
+      "on_word": "radios",
+      "twinkle": 0.35,
+      "twinkle_period": 0.9
+     },
+     {
+      "svg": "s17_label.svg",
+      "on_word": "radios",
+      "delay": 0.3,
+      "bob": 4
+     },
+     {
+      "svg": "s17_hello.svg",
+      "on_word": "hello",
+      "bob": 6
+     }
+    ],
+    "narration": "That's why astronauts talk with radios. Their voices zip through the radio instead!",
+    "ambient": [
+     "sparkles"
+    ]
+   },
+   {
+    "from": "s14",
+    "fit": "tall",
+    "layers": [
+     {
+      "svg": "s14_big.svg",
+      "on_word": "six",
+      "bob": 4,
+      "phase": 1
+     },
+     {
+      "svg": "s14_kid.svg",
+      "bob": 55,
+      "period": 2.8,
+      "anchor": [
+       0.5260416666666666,
+       0.43
+      ]
+     },
+     {
+      "svg": "s14_boing1.svg",
+      "on_word": "boing",
+      "delay": 0.0,
+      "bob": 6,
+      "phase": 0.0
+     },
+     {
+      "svg": "s14_boing2.svg",
+      "on_word": "boing",
+      "delay": 0.7,
+      "bob": 6,
+      "phase": 0.5
+     }
+    ],
+    "narration": "And with the Moon's weak gravity, you could jump about six times higher. Super bouncy, but silent. So, what happens when your friend shouts hello?",
+    "ambient": [
+     "sparkles"
+    ]
+   }
+  ]
+ }
+}

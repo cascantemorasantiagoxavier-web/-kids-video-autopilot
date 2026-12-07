@@ -61,3 +61,21 @@ numbers decide after the first 5 published videos.
   for guessing games), snow_globe_pro, leaf_pro, earth_poles, sea_ice, and fur helpers bez_pts/ribbon/fluffy/smooth_d.
   Formats tried so far: fun_facts, quiz, how_it_works, guess_the_animal. Geminid idea: peak is the night of Dec 13-14,
   2026 with a 16%-lit crescent moon that sets early (space.com), so a Geminids video fits Dec 11-13.
+- 2026-12-07 (Monday): still no data/stats.json (Stats run at 08:58 UTC: "YouTube not connected yet"; YT_CLIENT_ID,
+  YT_CLIENT_SECRET and YT_REFRESH_TOKEN still missing), so no numbers and still too early for learnings. The one fix stays
+  "connect YouTube". Planned "What If You Went to the Moon? 5 Surprises for Kids" - a fifth format, what_if, told as a
+  pretend trip with Zoomy (blast off, land, five numbered Moon surprises: black sky with Earth in it, weighing six times
+  less, no sound so astronauts use radios, two-week days with huge heat and cold, footprints that stay), 3 quizzes and a
+  would-you-rather, recap, and a real thing to see: the closest full Moon of 2026 on Dec 23-24. Timely hooks: Artemis II
+  flew four astronauts around the Moon in April 2026. Hook 75 (a new "What if ... Why not?" question shape), title 98,
+  thumbnail "6X HIGHER!". 21 sources (NASA x7, ESA x2, Royal Museums Greenwich x2, Caltech IPAC, Keele University,
+  Washington State University, Astronomy magazine, BBC Science Focus, Space.com x2, Britannica, US FDA, National
+  Geographic). ECC agent-evaluator (independent agent) graded hook/clarity/facts/art/packaging 5/4/4/4/4, then 5/5/4/4/5 after fixes (its last polish items were fixed too); it caught a quiz picture
+  (q2) with a lavender sky and a cloud that pointed kids to the wrong answer, "extra big and bright" for a supermoon that
+  only looks a little bigger, and a Short scene whose picture was about light while the line was about sound. Art bug fixed:
+  astronaut ground shadows were drawn in the top-left corner. New svgkit pieces: astronaut_pro, space_sky, moon_ground,
+  crater_pro, moon_globe, earth_pro (phases), boot_print, capsule_pro, car_pro, scale_pro, sound_waves, radio_waves,
+  calendar_pro, kettle_pro, launch_tower, lander_base, zoomy_pro(level_face). Formats tried so far: fun_facts, quiz,
+  how_it_works, guess_the_animal, what_if. Week plan (yt-plan): Geminids video on Dec 11-13 (peak night Dec 13-14); a
+  winter-solstice "why are days short" how_it_works near Dec 21. Rule for quiz pictures: never show the answer's colour or
+  shape during the countdown, including card icons right before a quiz.

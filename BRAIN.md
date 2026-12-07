@@ -130,7 +130,11 @@ plate, needle, simple, hexagon; optional face), `ice_hexagon`, `cute_face` (a fa
 `arctic_fox_pro` (winter/summer coat, sit or snow-dive), `snowy_owl_pro` (male/female, folded or open wings),
 `emperor_penguin_pro` (egg on the feet), `polar_bear_pro`, `wood_frog_pro` (also frozen), each with a `"silhouette"`
 palette for guessing games, plus `snow_globe_pro`, `leaf_pro`, `earth_poles`, `sea_ice` and the fur helpers `ribbon`,
-`fluffy`, `smooth_d`. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
+`fluffy`, `smooth_d`, and (Moon and space, plans/2026-12-07) `astronaut_pro` (a kid in a spacesuit: stand, wave, point, walk,
+jump, sit; 5 skin tones, 3 hair styles, gold visor, `helmet=False` for space pyjamas at home), `space_sky`, `moon_ground`,
+`crater_pro`, `moon_globe`, `earth_pro` (with phases via `lit`), `boot_print`, `capsule_pro`, `car_pro`, `scale_pro`,
+`sound_waves`, `radio_waves`, `calendar_pro`, `kettle_pro`, `launch_tower`, `lander_base`, and `zoomy_pro(level_face=True)` for
+Zoomy standing on its fins. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
 
 **Living pictures (engine/anim.py):** draw the background as the scene `svg` and every character,
 bubble and label as a transparent layer (`layer_doc`) listed in the scene's `layers`. Each layer
