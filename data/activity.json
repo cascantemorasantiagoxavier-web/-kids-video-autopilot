@@ -373,5 +373,10 @@
   "at": "2026-12-08T11:09:11Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - This Tiny Animal Went to Space! 5 Water Bear Tricks is rendered and waiting."
+ },
+ {
+  "at": "2026-12-08T19:05:40Z",
+  "level": "info",
+  "message": "stats: YouTube not connected yet"
  }
 ]
