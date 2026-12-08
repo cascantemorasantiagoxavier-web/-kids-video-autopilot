@@ -348,5 +348,10 @@
   "at": "2026-12-08T10:55:34Z",
   "level": "info",
   "message": "2026-12-08: plan approved by QA - \"This Tiny Animal Went to Space! 5 Water Bear Tricks\" (~412s)"
+ },
+ {
+  "at": "2026-12-08T10:55:37Z",
+  "level": "info",
+  "message": "2026-12-08: building the timeline (voice for 28 scenes)"
  }
 ]
