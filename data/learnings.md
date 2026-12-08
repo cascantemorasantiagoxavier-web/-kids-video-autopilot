@@ -79,3 +79,21 @@ numbers decide after the first 5 published videos.
   how_it_works, guess_the_animal, what_if. Week plan (yt-plan): Geminids video on Dec 11-13 (peak night Dec 13-14); a
   winter-solstice "why are days short" how_it_works near Dec 21. Rule for quiz pictures: never show the answer's colour or
   shape during the countdown, including card icons right before a quiz.
+- 2026-12-08 (Tuesday): still no data/stats.json (Stats run at 02:36 UTC: "YouTube not connected yet"; Doctor: YT_CLIENT_ID,
+  YT_CLIENT_SECRET and YT_REFRESH_TOKEN still not set), so no numbers and still too early for learnings; five videos are produced
+  and waiting. The one fix stays "connect YouTube". Planned "This Tiny Animal Went to Space! 5 Water Bear Tricks" - a sixth format,
+  countdown (#5 to #1): the dry-out tun, 30+ years frozen (Antarctic moss, 1983-2014), about 6 times the deepest-ocean pressure,
+  10 days in open space (2007), and the brand-new Mars test (Penn State, Astrobiology, 17 Nov 2026: shielded dried water bears
+  could last 1,000+ years), then the honest beat (heat is their weak spot) and how to look for them in moss with a grown-up. Timely:
+  the Mars study made the news on Dec 2-4. 3 quizzes and a would-you-rather. Hook 73 (a new mystery shape: "You've probably never
+  seen this animal, but..."), title 98, thumbnail "NO SPACESUIT!". 17 sources (National Geographic x2, NG Kids, Britannica, Ranger
+  Rick/NWF, Frontiers for Young Minds, Minnesota DNR, ScienceDaily x2, Nature 1998, BBC Science Focus, ESA, ASU Ask A Biologist,
+  Penn State/EurekAlert, Space.com, IFLScience, NASA). yt-viral could not collect channel listings from here (network allowlist),
+  so format research was by web search only. ECC agent-evaluator (independent agent) graded hook/clarity/facts/art/packaging
+  4/4/4/4/4, then 5/5/5/5/5 after fixes; it caught a thumbnail that read as "frozen in space for 30 years", "smaller than a dot"
+  without "most", a label in the caption band, "rays from the stars" (unsourced), and yellow bears that looked like a different
+  animal. New svgkit pieces (MICRO WORLD): tardigrade_pro (walk/stand/wave/float/curl/tun, 7 palettes incl. silhouette),
+  tardigrade_egg (also hatching), moss_pro, moss_stem, moss_jungle, microscope_pro, petri_dish_pro, freezer_pro, test_box_pro,
+  mars_globe, and a "mars" tone for moon_ground/crater_pro/space_sky. Formats tried so far: fun_facts, quiz, how_it_works,
+  guess_the_animal, what_if, countdown. Rule kept: a quiz picture never shows the answer; the thumbnail text and picture must tell
+  one true story together. Week plan (yt-plan): Geminids on Dec 11-13 (peak night Dec 13-14); winter solstice near Dec 21.

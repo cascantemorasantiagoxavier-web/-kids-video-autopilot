@@ -2118,10 +2118,12 @@ def sea_ice(y=760, seed=5, water_top="#2f7fd6", water_bottom="#0d3a7a"):
 # sound_waves, radio_waves, calendar_pro, kettle_pro, launch_tower, lander_base.
 
 def space_sky(kind="black", seed=1, n_stars=70, y_max=1080):
-    """Space or the Moon's sky. kind: black (the Moon's pitch-black sky), deep (dark navy space), dusk (Earth at launch)."""
+    """Space or the Moon's sky. kind: black (the Moon's pitch-black sky), deep (dark navy space), dusk (Earth at launch),
+    mars (a dusty butterscotch daytime sky; use n_stars=0)."""
     stops = {"black": [(0, "#04050d", 1), (0.7, "#0b0d1f", 1), (1, "#161a33", 1)],
              "deep": [(0, "#070a24", 1), (0.6, "#141a4a", 1), (1, "#2a2470", 1)],
-             "dusk": [(0, "#0d1440", 1), (0.45, "#3a2f8a", 1), (0.8, "#d06fa0", 1), (1, "#ffb08a", 1)]}[kind]
+             "dusk": [(0, "#0d1440", 1), (0.45, "#3a2f8a", 1), (0.8, "#d06fa0", 1), (1, "#ffb08a", 1)],
+             "mars": [(0, "#d98a5e", 1), (0.55, "#efb98a", 1), (1, "#f7d6b0", 1)]}[kind]
     gid, gdef = linear(stops)
     out = gdef + f'<rect width="{W}" height="{H}" fill="url(#{gid})"/>'
     if n_stars:
@@ -2131,7 +2133,7 @@ def space_sky(kind="black", seed=1, n_stars=70, y_max=1080):
 
 def crater_pro(x, y, w=200, tone="gray", depth=1.0):
     """A bowl-shaped crater seen from a low angle: lit rim at the back, shadow inside at the front."""
-    base = {"gray": "#b8bcc8", "warm": "#c9c0b0", "dark": "#7d8296"}[tone]
+    base = {"gray": "#b8bcc8", "warm": "#c9c0b0", "dark": "#7d8296", "mars": "#c9744a"}[tone]
     h = w * 0.3
     ig, idef = linear([(0, _shade(base, -0.45), 1), (0.6, _shade(base, -0.2), 1), (1, _shade(base, 0.05), 1)])
     return (idef + f'<g transform="translate({x} {y})">'
@@ -2148,7 +2150,8 @@ def moon_ground(y=760, seed=1, tone="gray", craters=6, far=True, curve=30, light
     pebbles and powdery dust speckles."""
     r = random.Random(seed)
     base = {"gray": ("#d9dce6", "#a6abbb", "#7d8296"), "warm": ("#e3ddd0", "#b3aa98", "#867e70"),
-            "night": ("#6f7690", "#4a5069", "#2f3449")}[tone]
+            "night": ("#6f7690", "#4a5069", "#2f3449"),
+            "mars": ("#f2a77a", "#d0703f", "#93401f")}[tone]
     out = ""
     if far:
         bid, bdef = blur_filter(4)
@@ -2173,7 +2176,7 @@ def moon_ground(y=760, seed=1, tone="gray", craters=6, far=True, curve=30, light
                 spots.append((cx_, cy_, w_))
                 break
     for cx_, cy_, w_ in sorted(spots, key=lambda t: t[1]):
-        out += crater_pro(cx_, cy_, w_, "dark" if tone == "night" else ("warm" if tone == "warm" else "gray"))
+        out += crater_pro(cx_, cy_, w_, {"night": "dark", "warm": "warm", "mars": "mars"}.get(tone, "gray"))
     for _ in range(26):
         px, py = r.uniform(0, W), r.uniform(y + 30, H)
         pw = r.uniform(8, 26) * (0.6 + (py - y) / (H - y))
@@ -2549,3 +2552,481 @@ def lander_base(x, y, s=1.0):
          f'<path d="M-140 -140 L120 -150 M-150 -100 L160 -95" stroke="#fff6d0" stroke-width="6" opacity="0.7"/>'
          f'<path d="M-60 -170 L-70 -50 M50 -170 L60 -50" stroke="{line}" stroke-width="5" opacity="0.5"/>')
     return fdef + f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+# ================================================================ MICRO WORLD (Dec 2026, water-bear countdown video)
+# tardigrade_pro (a cute water bear: walk / stand / wave / float / curl / tun; palettes moss, amber, rose, mint, frozen,
+# dry, silhouette), tardigrade_egg, moss_pro (a cushion of moss), moss_stem (one moss plant, tree-sized for micro
+# scenes), moss_jungle (a whole micro-world background), microscope_pro, petri_dish_pro, freezer_pro, test_box_pro,
+# mars_globe, and the "mars" tone for moon_ground / crater_pro / space_sky.
+
+TARDI = {
+    "moss": dict(light="#fff6ea", base="#f5cfa8", dark="#d99a6c", line="#8a4a2e", belly="#ffe9d2", claw="#5a2a1a",
+                 gut="#8fd66b", iris="#6a3a2a", blush="#ff8f9a"),
+    "amber": dict(light="#fff8d6", base="#ffd36b", dark="#e09a2a", line="#8a5208", belly="#fff0b8", claw="#5a3204",
+                  gut="#a8d86a", iris="#7a4a10", blush="#ff9a7a"),
+    "rose": dict(light="#fff0f4", base="#ffc2d4", dark="#e88aa8", line="#9a3a5e", belly="#ffe2ea", claw="#5e1a34",
+                 gut="#9fdc84", iris="#8a2a5a", blush="#ff7fa0"),
+    "mint": dict(light="#f0fff8", base="#bff0dc", dark="#7cccb0", line="#2e7a64", belly="#e2fff2", claw="#1a4a3c",
+                 gut="#d8f07a", iris="#1f6a5a", blush="#ff9fb0"),
+    "frozen": dict(light="#ffffff", base="#d6efff", dark="#94c6f0", line="#3a6fb0", belly="#eef8ff", claw="#2a4a7a",
+                   gut="#bfe0ff", iris="#2f6fd0", blush="#ffb0c8"),
+    "dry": dict(light="#f6e2c0", base="#d8b07a", dark="#a8794a", line="#6a4422", belly="#ecd2a6", claw="#4a2a12",
+                gut="#c8a66a", iris="#6a4422", blush="#e8a08a"),
+}
+# leg attach x (near side, rear to front) and default angles per pose (deg; + = foot forward)
+_TLEG_X = (-165, -68, 32, 128)
+_TLEG_ANG = {"stand": (-30, -4, 4, 10), "walk": (-38, 14, -10, 18), "wave": (-30, -4, 2, 58),
+             "float": (-55, -20, 22, 58), "curl": (-20, 0, 0, 10)}
+
+
+def _tardi_leg(ax, ay, L, w, ang, fill, line, claw, near=True, sil=False):
+    """One stubby leg hanging from (ax, ay), local axis down; ang > 0 swings the foot forward (to the right)."""
+    hw, fw = w / 2, w * 0.44
+    body = (f"M{-hw:.1f} -14 C {-hw:.1f} {L * 0.35:.1f}, {-fw - 4:.1f} {L * 0.7:.1f}, {-fw:.1f} {L - 10:.1f} "
+            f"Q {-fw:.1f} {L + 8:.1f} 0 {L + 8:.1f} Q {fw:.1f} {L + 8:.1f} {fw:.1f} {L - 10:.1f} "
+            f"C {fw + 4:.1f} {L * 0.7:.1f}, {hw:.1f} {L * 0.35:.1f}, {hw:.1f} -14")
+    g = f'<path d="{body} Z" fill="{fill}"/>'
+    if near:  # open outline: no seam where the leg joins the body
+        g += f'<path d="{body}" fill="none" stroke="{line}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+    else:
+        g += f'<path d="{body} Z" fill="none" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+    if not sil:
+        g += (f'<path d="M{-hw * 0.7:.1f} {L * 0.42:.1f} Q 0 {L * 0.52:.1f} {hw * 0.7:.1f} {L * 0.42:.1f}" stroke="{line}" stroke-width="4" '
+              f'fill="none" opacity="0.35" stroke-linecap="round"/>'
+              f'<path d="M{-hw * 0.55:.1f} 4 C {-hw * 0.6:.1f} {L * 0.35:.1f}, {-fw * 0.7:.1f} {L * 0.6:.1f}, {-fw * 0.6:.1f} {L * 0.8:.1f}" '
+              f'stroke="#ffffff" stroke-width="6" fill="none" opacity="0.35" stroke-linecap="round"/>')
+    # four little curved claws on the front of the foot
+    for k, cx in enumerate((-fw * 0.35, -fw * 0.05, fw * 0.3, fw * 0.62)):
+        cy = L + 6 - abs(cx) * 0.12
+        g += (f'<path d="M{cx:.1f} {cy:.1f} q {7 + k:.1f} 3 {12 + k * 1.5:.1f} -6" stroke="{claw}" stroke-width="5.5" fill="none" '
+              f'stroke-linecap="round"/>')
+    return f'<g transform="translate({ax} {ay}) rotate({-ang})">{g}</g>'
+
+
+def tardigrade_pro(x, y, s=1.0, palette="moss", face="happy", pose="walk", flip=False, look=(0, 0), shadow=True,
+                   legs=None, gut=True, zz=False):
+    """An original cute water bear (tardigrade): a chubby, glossy, segmented body on eight stubby clawed legs, a round
+    'o' snout and big eyes. Side view facing right. (x, y) = ground under its middle; ~500 px long, ~270 px tall at s=1.
+    pose: walk, stand, wave (front leg up), float (legs spread, for space), curl (pulling in), tun (dried into a little
+    wrinkled barrel, eyes shut). palette: moss, amber, rose, mint, frozen, dry, silhouette. legs: four near-side angles
+    to override the pose. zz=True adds sleepy Zs (tun)."""
+    sil = palette == "silhouette"
+    P = _sil(TARDI["moss"]) if sil else TARDI["dry" if (pose == "tun" and palette == "moss") else palette]
+    line = P["line"]
+    g = ""
+    bg_, bdef = radial([(0, P["light"], 1), (0.55, P["base"], 1), (1, P["dark"], 1)], cx=0.38, cy=0.28, r=0.85)
+    lg_, ldef = linear([(0, P["base"], 1), (1, P["dark"], 1)])
+    fill = P["base"] if sil else f"url(#{bg_})"
+    lfill = P["base"] if sil else f"url(#{lg_})"
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    if pose == "tun":
+        if shadow:
+            g += ground_shadow(0, 4, 330, 36, 0.3, "#4a3a2a")
+        body = [(-150, -70), (-160, -120), (-135, -165), (-70, -192), (10, -198), (90, -190), (145, -160), (160, -112),
+                (148, -66), (95, -26), (10, -16), (-80, -24), (-135, -42)]
+        g += f'<path d="{smooth_d(body)}" fill="{fill}" {st}/>'
+        if not sil:
+            for k, xx in enumerate((-105, -55, -5, 45, 95)):
+                top, bot = -192 + abs(xx) * 0.22, -20 - abs(xx) * 0.12
+                g += (f'<path d="M{xx} {top:.0f} C {xx + 16} {top + 50:.0f}, {xx + 16} {bot - 50:.0f}, {xx + 2} {bot:.0f}" '
+                      f'stroke="{P["dark"]}" stroke-width="7" fill="none" opacity="0.6" stroke-linecap="round"/>')
+            for xx, yy in ((-120, -40), (-40, -22), (40, -20), (115, -38)):   # tucked-in leg nubs
+                g += f'<ellipse cx="{xx}" cy="{yy}" rx="20" ry="11" fill="{P["dark"]}" stroke="{line}" stroke-width="5"/>'
+            g += (f'<path d="M-110 -160 C -50 -190, 40 -192, 110 -165" stroke="#ffffff" stroke-width="12" fill="none" opacity="0.45" '
+                  f'stroke-linecap="round"/>')
+            g += cute_face(70, -112, 0.8, "blink" if face not in ("joy", "calm") else face, line=line, iris=P["iris"],
+                           blush=P["blush"], eye_gap=34, eye_r=20, mouth_y=34, lashes=True)
+            if zz:
+                g += "".join(f'<text x="{150 + k * 46}" y="{-200 - k * 52}" font-family="Luckiest Guy" font-size="{54 + k * 14}" '
+                             f'fill="#ffffff" stroke="{line}" stroke-width="7" paint-order="stroke">Z</text>' for k in range(3))
+        sx = -s if flip else s
+        return bdef + ldef + f'<g transform="translate({x} {y}) scale({sx} {s})">{g}</g>'
+
+    angs = list(legs or _TLEG_ANG.get(pose, _TLEG_ANG["walk"]))
+    curl = pose == "curl"
+    L = 60 if curl else 96
+    lift = -40 if pose == "float" else 0
+    if shadow and pose != "float":
+        g += ground_shadow(0, 6, 460 if not curl else 360, 40, 0.3, "#4a3a2a")
+    inner = ""
+    # far legs (behind the body, darker): opposite phase to the near legs
+    for k, ax in enumerate(_TLEG_X):
+        fa = angs[k] * (-0.6 if pose == "walk" else 0.8) + (8 if pose == "float" else 0)
+        if pose == "wave" and k == 3:
+            fa = 12
+        inner += _tardi_leg(ax * (0.8 if curl else 1) + 30, -100 - 8, L * 0.94, 52, fa, P["dark"] if not sil else SIL, line,
+                            P["claw"], near=False, sil=sil)
+    body = [(-215, -120), (-200, -185), (-150, -232), (-70, -252), (20, -256), (110, -250), (180, -228), (228, -190),
+            (254, -145), (250, -104), (226, -80), (170, -68), (80, -64), (-20, -64), (-120, -68), (-188, -86)]
+    if curl:
+        body = [(int(px * 0.78), int(py * 0.92 - 10)) for px, py in body]
+    inner += f'<path d="{smooth_d(body)}" fill="{fill}" {st}/>'
+    k_ = 0.78 if curl else 1
+    if not sil:
+        if gut:
+            gb, gbdef = blur_filter(10)
+            inner += gbdef + (f'<ellipse cx="{-20 * k_:.0f}" cy="-150" rx="{125 * k_:.0f}" ry="40" fill="{P["gut"]}" opacity="0.28" '
+                              f'filter="url(#{gb})"/>')
+        for xx in (-125, -28, 72):     # soft segment creases
+            xx = xx * k_
+            inner += (f'<path d="M{xx - 6:.0f} -238 C {xx + 16:.0f} -196, {xx + 18:.0f} -118, {xx + 4:.0f} -74" stroke="{P["dark"]}" '
+                      f'stroke-width="6" fill="none" opacity="0.45" stroke-linecap="round"/>')
+        inner += (f'<path d="M{-170 * k_:.0f} -96 C {-60 * k_:.0f} -80, {100 * k_:.0f} -78, {205 * k_:.0f} -94 C {150 * k_:.0f} -72, '
+                  f'{-110 * k_:.0f} -70, {-170 * k_:.0f} -96 Z" fill="{P["belly"]}" opacity="0.75"/>')
+        inner += (f'<path d="M{-160 * k_:.0f} -206 C {-80 * k_:.0f} -244, {60 * k_:.0f} -250, {150 * k_:.0f} -230" stroke="#ffffff" '
+                  f'stroke-width="15" fill="none" opacity="0.5" stroke-linecap="round"/>'
+                  f'<ellipse cx="{-90 * k_:.0f}" cy="-218" rx="22" ry="9" fill="#ffffff" opacity="0.7" transform="rotate(-12 {-90 * k_:.0f} -218)"/>')
+        for bx, by in ((-150, -150), (-100, -196), (10, -214), (120, -200), (-60, -120), (40, -112)):   # little skin bumps
+            inner += f'<circle cx="{bx * k_:.0f}" cy="{by}" r="6" fill="{P["dark"]}" opacity="0.35"/>'
+    # near legs (in front of the body)
+    for k, ax in enumerate(_TLEG_X):
+        waving = pose == "wave" and k == 3
+        inner += _tardi_leg(150 if waving else ax * k_, -100, L, 60, angs[k],
+                            lfill, line, P["claw"], near=True, sil=sil)
+    if pose == "wave" and not sil:
+        inner += "".join(f'<path d="M{262 + 20 * j} {-40 - 30 * j} q 16 -2 24 14" stroke="{line}" stroke-width="6" fill="none" '
+                         f'stroke-linecap="round" opacity="0.55"/>' for j in range(2))
+    if not sil:
+        # the round 'o' snout and the face
+        sx_, sy_ = 252 * k_ + 4, -128
+        inner += (f'<circle cx="{sx_:.0f}" cy="{sy_}" r="17" fill="{P["belly"]}" stroke="{line}" stroke-width="6"/>'
+                  f'<circle cx="{sx_ + 2:.0f}" cy="{sy_}" r="7" fill="{line}" opacity="0.75"/>')
+        fx = 186 * k_
+        inner += cute_face(fx, -172, 1.0, face, line=line, iris=P["iris"], blush=P["blush"], look=look, eye_gap=34, eye_r=22,
+                           mouth_y=36, lashes=True)
+    g += f'<g transform="translate(0 {lift})">{inner}</g>' if lift else inner
+    if pose == "float":
+        g = f'<g transform="rotate(-8 0 -150)">{g}</g>'
+    sx = -s if flip else s
+    return bdef + ldef + f'<g transform="translate({x} {y}) scale({sx} {s})">{g}</g>'
+
+
+def tardigrade_egg(x, y, r=60, palette="moss", hatch=False, face=None):
+    """A water-bear egg: a round egg decorated with little knobs all around. hatch=True cracks the top and a baby
+    water bear peeks out. (x, y) = centre."""
+    P = TARDI[palette]
+    line = P["line"]
+    eg, edef = radial([(0, "#ffffff", 1), (0.5, P["belly"], 1), (1, P["dark"], 1)], cx=0.38, cy=0.3, r=0.8)
+    g = f'<ellipse cx="0" cy="{r * 1.02:.0f}" rx="{r * 0.8:.0f}" ry="{r * 0.16:.0f}" fill="#000000" opacity="0.18"/>'
+    knobs = ""
+    for k in range(14):
+        a = k / 14 * 2 * math.pi
+        knobs += (f'<circle cx="{math.cos(a) * r * 0.98:.1f}" cy="{math.sin(a) * r * 0.98:.1f}" r="{r * 0.16:.1f}" fill="{P["base"]}" '
+                  f'stroke="{line}" stroke-width="{max(2.5, r * 0.06):.1f}"/>')
+    g += knobs + f'<circle cx="0" cy="0" r="{r:.0f}" fill="url(#{eg})" stroke="{line}" stroke-width="{max(3, r * 0.08):.1f}"/>'
+    for k in range(9):
+        a = k / 9 * 2 * math.pi + 0.3
+        g += f'<circle cx="{math.cos(a) * r * 0.55:.1f}" cy="{math.sin(a) * r * 0.55:.1f}" r="{r * 0.08:.1f}" fill="{P["dark"]}" opacity="0.4"/>'
+    g += f'<ellipse cx="{-r * 0.35:.1f}" cy="{-r * 0.42:.1f}" rx="{r * 0.24:.1f}" ry="{r * 0.13:.1f}" fill="#ffffff" opacity="0.8" transform="rotate(-30 {-r * 0.35:.1f} {-r * 0.42:.1f})"/>'
+    if hatch:
+        zig = [(-r * 1.2, r * 0.1)] + [(-r + k * r / 4, (-r * 0.16 if k % 2 else r * 0.06)) for k in range(9)] + [(r * 1.2, r * 0.1)]
+        zd = "M" + " L".join(f"{a:.1f} {b:.1f}" for a, b in zig)
+        lo_, hi_ = _id("eggb"), _id("eggt")
+        whole = knobs + f'<circle cx="0" cy="0" r="{r:.0f}" fill="url(#{eg})" stroke="{line}" stroke-width="{max(3, r * 0.08):.1f}"/>'
+        baby = tardigrade_pro(-r * 0.4, r * 0.24, r / 320, palette, face or "joy", "curl", shadow=False, gut=False)
+        g = (f'<ellipse cx="0" cy="{r * 1.02:.0f}" rx="{r * 0.8:.0f}" ry="{r * 0.16:.0f}" fill="#000000" opacity="0.18"/>' + baby
+             + f'<clipPath id="{lo_}"><path d="{zd} L{r * 1.2:.1f} {r * 1.3:.1f} L{-r * 1.2:.1f} {r * 1.3:.1f} Z"/></clipPath>'
+             + f'<g clip-path="url(#{lo_})">{whole}</g>'
+             + f'<path d="{zd}" stroke="{line}" stroke-width="{max(3, r * 0.07):.1f}" fill="none" stroke-linejoin="round"/>'
+             + f'<clipPath id="{hi_}"><path d="{zd} L{r * 1.2:.1f} {-r * 1.3:.1f} L{-r * 1.2:.1f} {-r * 1.3:.1f} Z"/></clipPath>'
+             + f'<g transform="translate({r * 0.75:.1f} {-r * 0.95:.1f}) rotate(28)"><g clip-path="url(#{hi_})">{whole}</g></g>')
+    elif face:
+        g += cute_face(0, -r * 0.05, r / 110, face, line=line, iris=P["iris"], blush=P["blush"], eye_gap=30, eye_r=17, mouth_y=30)
+    return edef + f'<g transform="translate({x} {y})">{g}</g>'
+
+
+MOSS = {"green": ("#9fe06a", "#4fae4a", "#2a7a3a", "#1c5a2c"), "dry": ("#e8d89a", "#bfa556", "#8a7432", "#5e4e22"),
+        "frost": ("#ffffff", "#bfe8d0", "#7fb8a0", "#4a7a6a"), "deep": ("#7fd08a", "#3a9a5a", "#1f6a44", "#123f2a")}
+
+
+def moss_pro(x, y, w=500, seed=1, tone="green", stalks=3, drops=0):
+    """A soft cushion of moss on the ground: a dome of tiny star-shaped leaves, a few thin stalks with capsules on top,
+    and optional glossy water drops. (x, y) = bottom centre; tone: green, dry, frost, deep."""
+    r = random.Random(seed)
+    hi, mid, lo, ink = MOSS[tone]
+    h = w * 0.42
+    gid, gdef = radial([(0, hi, 1), (0.6, mid, 1), (1, lo, 1)], cx=0.4, cy=0.2, r=0.85)
+    out = gdef + ground_shadow(x, y + 4, w * 1.02, 34, 0.3, "#1c3a1c")
+    d = f"M{x - w / 2:.0f} {y}"
+    n = 9
+    for k in range(n):
+        x0 = x - w / 2 + w * k / n
+        x1 = x - w / 2 + w * (k + 1) / n
+        t = (k + 0.5) / n
+        top = y - h * math.sin(math.pi * t) ** 0.7 - h * 0.08
+        d += f" Q {(x0 + x1) / 2:.0f} {top - r.uniform(10, 30):.0f} {x1:.0f} {y - h * math.sin(math.pi * (k + 1) / n) ** 0.7:.0f}"
+    d += " Z"
+    for sk in range(stalks):   # spore stalks behind
+        sx_ = x + r.uniform(-w * 0.3, w * 0.3)
+        top = y - h - r.uniform(h * 0.4, h * 0.9)
+        bend = r.uniform(-30, 30)
+        out += (f'<path d="M{sx_:.0f} {y - h * 0.6:.0f} Q {sx_ + bend:.0f} {(y - h + top) / 2:.0f} {sx_ + bend * 0.6:.0f} {top:.0f}" '
+                f'stroke="#b8742a" stroke-width="{w * 0.012 + 2:.1f}" fill="none" stroke-linecap="round"/>'
+                f'<ellipse cx="{sx_ + bend * 0.6:.0f}" cy="{top - w * 0.02:.0f}" rx="{w * 0.018 + 4:.1f}" ry="{w * 0.032 + 6:.1f}" '
+                f'fill="#d88a3a" stroke="#7a4214" stroke-width="3" transform="rotate({bend * 0.4:.0f} {sx_ + bend * 0.6:.0f} {top - w * 0.02:.0f})"/>')
+    out += f'<path d="{d}" fill="url(#{gid})" stroke="{ink}" stroke-width="{max(3, w * 0.012):.1f}" stroke-linejoin="round"/>'
+    stars = ""
+    for _ in range(int(w * 0.16)):
+        t = r.random()
+        px = x - w / 2 + w * (0.04 + 0.92 * t)
+        ytop = y - h * math.sin(math.pi * t) ** 0.7 - h * 0.05
+        py = r.uniform(ytop + 6, y - 8)
+        rr_ = w * r.uniform(0.012, 0.022)
+        col = r.choice([hi, hi, mid, lo])
+        pts = []
+        for j in range(10):
+            a = j / 10 * 2 * math.pi + r.random()
+            q = rr_ if j % 2 == 0 else rr_ * 0.4
+            pts.append(f"{px + math.cos(a) * q:.1f},{py + math.sin(a) * q:.1f}")
+        stars += f'<polygon points="{" ".join(pts)}" fill="{col}" opacity="0.9"/>'
+    cid = _id("moss")
+    out += f'<clipPath id="{cid}"><path d="{d}"/></clipPath><g clip-path="url(#{cid})">{stars}'
+    out += (f'<path d="M{x - w * 0.32:.0f} {y - h * 0.62:.0f} Q {x - w * 0.1:.0f} {y - h * 1.02:.0f} {x + w * 0.18:.0f} {y - h * 0.86:.0f}" '
+            f'stroke="#ffffff" stroke-width="{w * 0.02:.1f}" fill="none" opacity="0.35" stroke-linecap="round"/></g>')
+    for _ in range(drops):
+        t = r.uniform(0.2, 0.8)
+        px = x - w / 2 + w * t
+        py = y - h * math.sin(math.pi * t) ** 0.7 - 6
+        out += glossy_drop(px, py, w * 0.0009, "#8fd8ff", "#2a6aa0")
+    return out
+
+
+def moss_stem(x, y, h=700, s=1.0, seed=1, tone="green", capsule=False, sway=0):
+    """One moss plant drawn tree-sized for micro scenes: a stem with small pointed leaves spiralling up, a leafy tuft
+    at the top, and an optional spore capsule on a thin stalk. (x, y) = foot of the stem."""
+    r = random.Random(seed)
+    hi, mid, lo, ink = MOSS[tone]
+    lg_, ldef = linear([(0, hi, 1), (1, lo, 1)], x1=0, y1=0, x2=1, y2=1)
+    out = ldef
+    top_x = x + sway
+    out += (f'<path d="M{x} {y} Q {x + sway * 0.3:.0f} {y - h * 0.5:.0f} {top_x:.0f} {y - h:.0f}" stroke="{lo}" stroke-width="{18 * s:.1f}" '
+            f'fill="none" stroke-linecap="round"/>')
+    leaves = []
+    n = int(h / (28 * s))
+    for k in range(n):
+        t = k / n
+        cx = x + sway * (t ** 2) + (0.3 * sway * t * (1 - t))
+        cy = y - h * t
+        side = 1 if k % 2 == 0 else -1
+        L = (110 - 55 * t) * s * r.uniform(0.85, 1.1)
+        a = side * (55 - 20 * t) + r.uniform(-8, 8)
+        leaves.append((cy, cx, L, a))
+    for cy, cx, L, a in leaves:
+        out += (f'<g transform="translate({cx:.0f} {cy:.0f}) rotate({a:.0f})">'
+                f'<path d="M0 0 C {L * 0.22:.1f} {-L * 0.35:.1f}, {L * 0.16:.1f} {-L * 0.8:.1f}, 0 {-L:.1f} C {-L * 0.16:.1f} {-L * 0.8:.1f}, '
+                f'{-L * 0.22:.1f} {-L * 0.35:.1f}, 0 0 Z" fill="url(#{lg_})" stroke="{ink}" stroke-width="{3.5 * s:.1f}" stroke-linejoin="round"/>'
+                f'<path d="M0 {-L * 0.1:.1f} L0 {-L * 0.85:.1f}" stroke="{ink}" stroke-width="{2 * s:.1f}" opacity="0.4"/>'
+                f'<path d="M{-L * 0.07:.1f} {-L * 0.3:.1f} Q {-L * 0.1:.1f} {-L * 0.6:.1f} {-L * 0.03:.1f} {-L * 0.8:.1f}" stroke="#ffffff" '
+                f'stroke-width="{3 * s:.1f}" fill="none" opacity="0.45" stroke-linecap="round"/></g>')
+    for k in range(7):  # tuft at the top
+        a = -90 + (k - 3) * 26
+        L = 90 * s
+        out += (f'<g transform="translate({top_x:.0f} {y - h:.0f}) rotate({a + 90:.0f})">'
+                f'<path d="M0 0 C {L * 0.25:.1f} {-L * 0.35:.1f}, {L * 0.18:.1f} {-L * 0.8:.1f}, 0 {-L:.1f} C {-L * 0.18:.1f} {-L * 0.8:.1f}, '
+                f'{-L * 0.25:.1f} {-L * 0.35:.1f}, 0 0 Z" fill="url(#{lg_})" stroke="{ink}" stroke-width="{3.5 * s:.1f}"/></g>')
+    if capsule:
+        cx_, cy_ = top_x + 40 * s, y - h - 260 * s
+        out += (f'<path d="M{top_x:.0f} {y - h + 10:.0f} Q {top_x + 50 * s:.0f} {y - h - 130 * s:.0f} {cx_:.0f} {cy_ + 40 * s:.0f}" '
+                f'stroke="#b8742a" stroke-width="{9 * s:.1f}" fill="none" stroke-linecap="round"/>'
+                f'<ellipse cx="{cx_:.0f}" cy="{cy_:.0f}" rx="{24 * s:.1f}" ry="{46 * s:.1f}" fill="#e09a4a" stroke="#7a4214" stroke-width="{4 * s:.1f}" '
+                f'transform="rotate(14 {cx_:.0f} {cy_:.0f})"/>'
+                f'<path d="M{cx_ - 10 * s:.0f} {cy_ - 40 * s:.0f} q {10 * s:.1f} {-18 * s:.1f} {22 * s:.1f} 0" fill="#c0702a" stroke="#7a4214" '
+                f'stroke-width="{3 * s:.1f}"/>'
+                f'<ellipse cx="{cx_ - 8 * s:.0f}" cy="{cy_ - 10 * s:.0f}" rx="{6 * s:.1f}" ry="{16 * s:.1f}" fill="#ffffff" opacity="0.5"/>')
+    return out
+
+
+def moss_jungle(seed=1, tone="green", ground=900, light=True, drops=True):
+    """A micro-world background: hazy sunlit air, blurred moss 'trees' far away, bigger moss plants on the sides,
+    a damp ground of tiny grains and, optionally, giant glossy water drops."""
+    r = random.Random(seed)
+    hi, mid, lo, ink = MOSS[tone]
+    sky = {"green": [(0, "#fffbe0", 1), (0.5, "#dff5c8", 1), (1, "#a8dca0", 1)],
+           "dry": [(0, "#fff4d0", 1), (0.6, "#f6e2a8", 1), (1, "#e2c57a", 1)],
+           "frost": [(0, "#ffffff", 1), (0.6, "#e2f4ff", 1), (1, "#bfe0f0", 1)],
+           "deep": [(0, "#e8ffe0", 1), (0.5, "#b8e8b0", 1), (1, "#6fb880", 1)]}[tone]
+    gid, gdef = linear(sky)
+    out = gdef + f'<rect width="{W}" height="{H}" fill="url(#{gid})"/>'
+    if light:
+        rg, rdef = radial([(0, "#ffffff", 0.75), (0.5, "#fff8c0", 0.25), (1, "#fff8c0", 0)], cx=0.75, cy=0.05, r=0.7)
+        out += rdef + f'<rect width="{W}" height="{H}" fill="url(#{rg})"/>'
+    b1, b1d = blur_filter(9)
+    far = ""
+    for k in range(9):
+        fx = -60 + k * 250 + r.uniform(-60, 60)
+        far += moss_stem(fx, ground + 20, r.uniform(420, 640), 0.8, seed * 31 + k, tone, sway=r.uniform(-40, 40))
+    out += b1d + f'<g opacity="0.45" filter="url(#{b1})">{far}</g>'
+    ggid, ggdef = linear([(0, mid, 1), (0.3, lo, 1), (1, ink, 1)], units="userSpaceOnUse", x1=0, y1=ground - 30, x2=0, y2=H)
+    out += ggdef + (f'<path d="M-40 {ground} C 400 {ground - 40}, 900 {ground + 20}, 1300 {ground - 20} S 1800 {ground - 30}, 1960 {ground} '
+                    f'V{H + 20} H-40 Z" fill="url(#{ggid})"/>')
+    for _ in range(120):
+        px, py = r.uniform(0, W), r.uniform(ground + 10, H)
+        pr = r.uniform(4, 12) * (0.6 + (py - ground) / (H - ground))
+        out += (f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="{pr * 1.3:.1f}" ry="{pr:.1f}" fill="{r.choice(["#8a6a3a", "#6a4e2a", lo, mid])}" '
+                f'opacity="0.55"/>')
+    out += (f'<path d="M-40 {ground} C 400 {ground - 40}, 900 {ground + 20}, 1300 {ground - 20} S 1800 {ground - 30}, 1960 {ground}" '
+            f'stroke="#ffffff" stroke-width="6" fill="none" opacity="0.4"/>')
+    if drops:
+        for k, (dx, dr) in enumerate([(r.uniform(120, 320), 70), (r.uniform(1560, 1800), 95)]):
+            out += _micro_drop(dx, ground + 10 - dr * 0.85, dr)
+    return out
+
+
+def _micro_drop(x, y, r):
+    """A giant water drop resting on the ground (seen at water-bear size): a clear glossy dome."""
+    g, d = radial([(0, "#ffffff", 0.9), (0.45, "#dff6ff", 0.55), (0.85, "#8fd0ff", 0.55), (1, "#4a9ad8", 0.8)], cx=0.38, cy=0.3, r=0.8)
+    return (d + f'<ellipse cx="{x:.0f}" cy="{y + r * 0.8:.0f}" rx="{r * 1.05:.0f}" ry="{r * 0.18:.0f}" fill="#2a6aa0" opacity="0.2"/>'
+            f'<path d="M{x - r:.0f} {y + r * 0.8:.0f} C {x - r:.0f} {y - r * 0.6:.0f}, {x + r:.0f} {y - r * 0.6:.0f}, {x + r:.0f} {y + r * 0.8:.0f} Z" '
+            f'fill="url(#{g})" stroke="#4a9ad8" stroke-width="4"/>'
+            f'<ellipse cx="{x - r * 0.4:.0f}" cy="{y - r * 0.05:.0f}" rx="{r * 0.16:.0f}" ry="{r * 0.3:.0f}" fill="#ffffff" opacity="0.85" '
+            f'transform="rotate(30 {x - r * 0.4:.0f} {y - r * 0.05:.0f})"/>'
+            f'<circle cx="{x + r * 0.35:.0f}" cy="{y + r * 0.45:.0f}" r="{r * 0.07:.0f}" fill="#ffffff" opacity="0.7"/>')
+
+
+def microscope_pro(x, y, s=1.0, color="#38c8ff", light=True):
+    """A friendly glossy school microscope standing on a table, seen from the side: base, curved arm, a stage with a
+    glass slide, lenses pointing down at it and the eyepiece tilted up and back. (x, y) = bottom centre of the base;
+    ~600 px tall at s=1. The stage and lenses face right."""
+    line = "#1f2a4a"
+    cg, cdef = linear([(0, _shade(color, 0.35), 1), (0.5, color, 1), (1, _shade(color, -0.3), 1)], x1=0, y1=0, x2=1, y2=0)
+    mg, mdef = linear([(0, "#f4f6ff", 1), (0.5, "#c9d2e8", 1), (1, "#8f98b8", 1)], x1=0, y1=0, x2=1, y2=0)
+    dg, ddef = linear([(0, "#4a5478", 1), (1, "#1f2a4a", 1)])
+    st = f'stroke="{line}" stroke-width="9" stroke-linejoin="round"'
+    g = (f'<ellipse cx="0" cy="6" rx="230" ry="26" fill="#000000" opacity="0.22"/>'
+         # eyepiece tube (behind the head), tilted up and back
+         f'<g transform="rotate(-32 -40 -470)"><rect x="-80" y="-640" width="80" height="190" rx="18" fill="url(#{mg})" {st}/>'
+         f'<rect x="-96" y="-676" width="112" height="50" rx="16" fill="url(#{dg})" {st}/>'
+         f'<rect x="-66" y="-620" width="14" height="150" rx="7" fill="#ffffff" opacity="0.5"/></g>'
+         # base
+         f'<rect x="-200" y="-70" width="400" height="70" rx="30" fill="url(#{dg})" {st}/>'
+         f'<rect x="-180" y="-60" width="200" height="14" rx="7" fill="#ffffff" opacity="0.25"/>'
+         # curved arm from the base up to the head
+         f'<path d="M-150 -70 C -190 -200, -170 -360, -60 -440 L 0 -380 C -90 -320, -100 -190, -70 -70 Z" fill="url(#{cg})" {st}/>'
+         f'<path d="M-150 -110 C -170 -210, -150 -320, -90 -390" stroke="#ffffff" stroke-width="10" fill="none" opacity="0.4" stroke-linecap="round"/>'
+         # head
+         f'<rect x="-90" y="-500" width="230" height="110" rx="40" fill="url(#{cg})" {st}/>'
+         f'<path d="M-60 -480 H100" stroke="#ffffff" stroke-width="10" opacity="0.4" stroke-linecap="round"/>'
+         # nosepiece and two lenses pointing down at the slide
+         f'<path d="M30 -392 H150 L 135 -360 H45 Z" fill="url(#{mg})" {st}/>'
+         f'<rect x="58" y="-362" width="34" height="66" rx="8" fill="url(#{mg})" {st}/>'
+         f'<rect x="104" y="-362" width="30" height="44" rx="8" fill="url(#{mg})" {st} transform="rotate(-14 119 -362)"/>'
+         # stage, slide, clip
+         f'<rect x="-60" y="-270" width="290" height="34" rx="12" fill="url(#{dg})" {st}/>'
+         f'<rect x="10" y="-287" width="180" height="20" rx="6" fill="#dff6ff" stroke="#4a9ad8" stroke-width="5"/>'
+         f'<circle cx="75" cy="-277" r="7" fill="#8fd66b"/>'
+         f'<path d="M150 -290 L200 -296" stroke="#c9d2e8" stroke-width="9" stroke-linecap="round"/>'
+         # focus knob
+         f'<circle cx="-118" cy="-250" r="46" fill="url(#{mg})" {st}/><circle cx="-118" cy="-250" r="17" fill="{line}" opacity="0.6"/>')
+    if light:
+        lgid, ldef = radial([(0, "#fffbe0", 1), (0.5, "#ffe066", 0.8), (1, "#ffe066", 0)])
+        g += (ldef + f'<path d="M75 -236 V-70" stroke="{line}" stroke-width="12"/><path d="M75 -236 V-70" stroke="#8f98b8" stroke-width="5"/>'
+              f'<circle cx="75" cy="-185" r="50" fill="url(#{lgid})"/><circle cx="75" cy="-185" r="18" fill="#fff6c2" stroke="{line}" stroke-width="6"/>')
+    return cdef + mdef + ddef + f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def petri_dish_pro(x, y, r=300, inside="", water=True, lid=False):
+    """A round glass lab dish seen from a little above. `inside` is SVG in the dish's own coordinates (centre 0,0,
+    an ellipse r wide and r*0.42 tall), clipped to the dish. (x, y) = centre of the dish floor."""
+    ry = r * 0.42
+    wall = r * 0.16
+    cid = _id("dish")
+    wg, wdef = radial([(0, "#dff6ff", 0.9), (0.7, "#a8dcff", 0.7), (1, "#6fb8f0", 0.8)], cx=0.45, cy=0.4, r=0.7)
+    g = (f'<ellipse cx="0" cy="{wall * 0.6:.0f}" rx="{r * 1.06:.0f}" ry="{ry * 1.1:.0f}" fill="#000000" opacity="0.18"/>'
+         f'<ellipse cx="0" cy="0" rx="{r:.0f}" ry="{ry:.0f}" fill="#eef8ff" stroke="#6a9ac8" stroke-width="6"/>')
+    if water:
+        g += f'<ellipse cx="0" cy="0" rx="{r * 0.96:.0f}" ry="{ry * 0.94:.0f}" fill="url(#{wg})"/>'
+    g += (f'<clipPath id="{cid}"><ellipse cx="0" cy="0" rx="{r * 0.95:.0f}" ry="{ry * 0.92:.0f}"/></clipPath>'
+          f'<g clip-path="url(#{cid})">{inside}</g>'
+          # front wall of the dish
+          f'<path d="M{-r:.0f} 0 A {r:.0f} {ry:.0f} 0 0 0 {r:.0f} 0 L {r:.0f} {wall:.0f} A {r:.0f} {ry:.0f} 0 0 1 {-r:.0f} {wall:.0f} Z" '
+          f'fill="#cfeaff" opacity="0.55" stroke="#6a9ac8" stroke-width="6" stroke-linejoin="round"/>'
+          f'<path d="M{-r * 0.75:.0f} {ry * 0.8:.0f} A {r:.0f} {ry:.0f} 0 0 0 {-r * 0.2:.0f} {ry * 1.08:.0f}" stroke="#ffffff" stroke-width="8" '
+          f'fill="none" opacity="0.8" stroke-linecap="round"/>'
+          f'<path d="M{r * 0.3:.0f} {-ry * 0.98:.0f} A {r:.0f} {ry:.0f} 0 0 1 {r * 0.8:.0f} {-ry * 0.6:.0f}" stroke="#ffffff" stroke-width="8" '
+          f'fill="none" opacity="0.7" stroke-linecap="round"/>')
+    if lid:
+        g += (f'<ellipse cx="0" cy="{-wall * 0.6:.0f}" rx="{r * 1.03:.0f}" ry="{ry * 1.03:.0f}" fill="#eef8ff" opacity="0.35" stroke="#6a9ac8" '
+              f'stroke-width="5"/>')
+    return wdef + f'<g transform="translate({x} {y})">{g}</g>'
+
+
+def freezer_pro(x, y, s=1.0, color="#eaf4ff", accent="#38c8ff", frost=True, face=None, open_=False):
+    """A friendly upright lab freezer with frosty corners. (x, y) = bottom centre; ~520 px tall at s=1.
+    open_=True swings the door open to show icy shelves."""
+    line = "#2a4a7a"
+    bg, bdef = linear([(0, "#ffffff", 1), (0.5, color, 1), (1, _shade(color, -0.18), 1)], x1=0, y1=0, x2=1, y2=0)
+    st = f'stroke="{line}" stroke-width="9" stroke-linejoin="round"'
+    g = (f'<ellipse cx="0" cy="6" rx="200" ry="22" fill="#000000" opacity="0.22"/>'
+         f'<rect x="-170" y="-520" width="340" height="520" rx="36" fill="url(#{bg})" {st}/>')
+    if open_:
+        g += (f'<rect x="-145" y="-495" width="290" height="470" rx="20" fill="#cfe8ff" stroke="{line}" stroke-width="6"/>'
+              + "".join(f'<path d="M-145 {yy} H145" stroke="#8fb8e0" stroke-width="10"/>' for yy in (-370, -250, -130))
+              + f'<path d="M170 -500 L 300 -540 L 300 20 L 170 -20 Z" fill="url(#{bg})" {st}/>')
+    else:
+        g += (f'<path d="M-170 -360 H170" stroke="{line}" stroke-width="7"/>'
+              f'<rect x="110" y="-470" width="26" height="80" rx="13" fill="{accent}" stroke="{line}" stroke-width="6"/>'
+              f'<rect x="110" y="-300" width="26" height="140" rx="13" fill="{accent}" stroke="{line}" stroke-width="6"/>'
+              f'<path d="M-140 -480 V-140" stroke="#ffffff" stroke-width="16" opacity="0.6" stroke-linecap="round"/>')
+        g += snowflake_pro(-20, -440, 46, "stellar", 3, "ice")
+    if frost:
+        for cx_, cy_, rot in ((-170, -520, 0), (170, -520, 90), (-170, 0, -90), (170, 0, 180)):
+            g += (f'<path d="M{cx_} {cy_} q {40 if cx_ < 0 else -40} {6 if cy_ < -10 else -6} {70 if cx_ < 0 else -70} {30 if cy_ < -10 else -30} '
+                  f'q {-30 if cx_ < 0 else 30} {4 if cy_ < -10 else -4} {-70 if cx_ < 0 else 70} {50 if cy_ < -10 else -50} Z" fill="#ffffff" opacity="0.9"/>')
+        g += "".join(sparkle(sx_, sy_, rr_, "#ffffff") for sx_, sy_, rr_ in ((-120, -490, 16), (130, -40, 14), (150, -330, 10)))
+    if face and not open_:
+        g += cute_face(-10, -250, 1.1, face, line=line, iris="#2f7bff", eye_gap=46, eye_r=26, mouth_y=44)
+    return bdef + f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def test_box_pro(x, y, w=360, h=260, inside="", lid="#8a93b3", glow=None):
+    """A glass lab test box (a little sealed chamber) in gentle perspective. `inside` is SVG in the box's own
+    coordinates (front window from -w/2..w/2, -h..0), clipped to the window. (x, y) = bottom centre of the front."""
+    line = "#2b2f4a"
+    d = w * 0.16   # depth of the top face
+    cid = _id("tb")
+    gg, gdef = linear([(0, "#ffffff", 0.55), (0.35, "#e8f6ff", 0.12), (0.7, "#ffffff", 0.05), (1, "#cfeaff", 0.35)], x1=0, y1=0, x2=1, y2=1)
+    g = f'<ellipse cx="{d * 0.5:.0f}" cy="8" rx="{w * 0.62:.0f}" ry="24" fill="#000000" opacity="0.2"/>'
+    if glow:
+        rg, rdef = radial([(0, glow, 0.7), (1, glow, 0)])
+        g += rdef + f'<ellipse cx="0" cy="{-h / 2:.0f}" rx="{w * 0.8:.0f}" ry="{h * 0.8:.0f}" fill="url(#{rg})"/>'
+    g += (f'<path d="M{w / 2:.0f} {-h:.0f} L{w / 2 + d:.0f} {-h - d:.0f} L{w / 2 + d:.0f} {-d:.0f} L{w / 2:.0f} 0 Z" fill="#cfe2f2" opacity="0.8" '
+          f'stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+          f'<clipPath id="{cid}"><rect x="{-w / 2:.0f}" y="{-h:.0f}" width="{w:.0f}" height="{h:.0f}"/></clipPath>'
+          f'<rect x="{-w / 2:.0f}" y="{-h:.0f}" width="{w:.0f}" height="{h:.0f}" fill="#eef8ff"/>'
+          f'<g clip-path="url(#{cid})">{inside}</g>'
+          f'<rect x="{-w / 2:.0f}" y="{-h:.0f}" width="{w:.0f}" height="{h:.0f}" fill="url(#{gg})" stroke="{line}" stroke-width="8"/>'
+          f'<path d="M{-w / 2:.0f} {-h:.0f} L{-w / 2 + d:.0f} {-h - d:.0f} L{w / 2 + d:.0f} {-h - d:.0f} L{w / 2:.0f} {-h:.0f} Z" fill="{lid}" '
+          f'stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+          f'<path d="M{-w * 0.38:.0f} {-h * 0.9:.0f} L{-w * 0.2:.0f} {-h * 0.55:.0f} M{-w * 0.3:.0f} {-h * 0.92:.0f} L{-w * 0.24:.0f} {-h * 0.8:.0f}" '
+          f'stroke="#ffffff" stroke-width="10" opacity="0.7" stroke-linecap="round"/>'
+          f'<rect x="{-w * 0.08:.0f}" y="{-h - d * 0.75:.0f}" width="{w * 0.16:.0f}" height="{d * 0.4:.0f}" rx="6" fill="{_shade(lid, -0.3)}"/>')
+    return gdef + f'<g transform="translate({x} {y})">{g}</g>'
+
+
+def mars_globe(x, y, r=200, seed=5, face=None, glow=True, look=(0, 0)):
+    """Mars as a glossy rusty-red ball with darker patches, craters and a white polar cap."""
+    rr = random.Random(seed)
+    mg, mdef = radial([(0, "#ffb07a", 1), (0.55, "#e0683a", 1), (1, "#8a2e18", 1)], cx=0.38, cy=0.32, r=0.8)
+    cid = _id("mg")
+    out = mdef
+    if glow:
+        gg, gdef = radial([(0, "#ff9a6a", 0), (0.66, "#ff9a6a", 0.0), (0.74, "#ff9a6a", 0.35), (1, "#ff9a6a", 0)])
+        out += gdef + f'<circle cx="{x}" cy="{y}" r="{r * 1.35:.0f}" fill="url(#{gg})"/>'
+    inner = f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#{mg})"/>'
+    for _ in range(6):
+        px, py = x + rr.uniform(-0.7, 0.7) * r, y + rr.uniform(-0.4, 0.6) * r
+        inner += (f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="{r * rr.uniform(0.18, 0.4):.0f}" ry="{r * rr.uniform(0.08, 0.16):.0f}" '
+                  f'fill="#7a2a14" opacity="0.35" transform="rotate({rr.uniform(-25, 25):.0f} {px:.0f} {py:.0f})"/>')
+    for _ in range(7):
+        px, py = x + rr.uniform(-0.7, 0.7) * r, y + rr.uniform(-0.6, 0.7) * r
+        cr = r * rr.uniform(0.04, 0.09)
+        inner += (f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{cr:.1f}" fill="#b8481f" opacity="0.6"/>'
+                  f'<path d="M{px - cr:.0f} {py:.0f} A {cr:.1f} {cr:.1f} 0 0 1 {px + cr:.0f} {py:.0f}" stroke="#ffc09a" stroke-width="{max(2, r * 0.015):.1f}" fill="none" opacity="0.6"/>')
+    inner += f'<ellipse cx="{x - r * 0.1:.0f}" cy="{y - r * 0.93:.0f}" rx="{r * 0.4:.0f}" ry="{r * 0.16:.0f}" fill="#ffffff" opacity="0.95"/>'
+    inner += f'<ellipse cx="{x - r * 0.42:.0f}" cy="{y - r * 0.45:.0f}" rx="{r * 0.2:.0f}" ry="{r * 0.1:.0f}" fill="#ffffff" opacity="0.45" transform="rotate(-35 {x - r * 0.42:.0f} {y - r * 0.45:.0f})"/>'
+    out += f'<clipPath id="{cid}"><circle cx="{x}" cy="{y}" r="{r}"/></clipPath><g clip-path="url(#{cid})">{inner}</g>'
+    out += f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#6a200e" stroke-width="{max(4, r * 0.035):.1f}"/>'
+    if face:
+        out += cute_face(x, y - r * 0.05, r / 200, face, line="#6a200e", iris="#c0501f", look=look, eye_gap=52, eye_r=28, mouth_y=48)
+    return out

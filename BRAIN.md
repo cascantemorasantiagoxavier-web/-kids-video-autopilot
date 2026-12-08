@@ -134,7 +134,10 @@ palette for guessing games, plus `snow_globe_pro`, `leaf_pro`, `earth_poles`, `s
 jump, sit; 5 skin tones, 3 hair styles, gold visor, `helmet=False` for space pyjamas at home), `space_sky`, `moon_ground`,
 `crater_pro`, `moon_globe`, `earth_pro` (with phases via `lit`), `boot_print`, `capsule_pro`, `car_pro`, `scale_pro`,
 `sound_waves`, `radio_waves`, `calendar_pro`, `kettle_pro`, `launch_tower`, `lander_base`, and `zoomy_pro(level_face=True)` for
-Zoomy standing on its fins. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
+Zoomy standing on its fins, and (micro world, plans/2026-12-08) `tardigrade_pro` (a cute water bear: walk, stand, wave, float,
+curl, tun; palettes moss, amber, rose, mint, frozen, dry, silhouette), `tardigrade_egg` (also hatching), `moss_pro`, `moss_stem`,
+`moss_jungle` (a micro-world background), `microscope_pro`, `petri_dish_pro`, `freezer_pro`, `test_box_pro`, `mars_globe` and a
+"mars" tone for `moon_ground`/`crater_pro`/`space_sky`. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
 
 **Living pictures (engine/anim.py):** draw the background as the scene `svg` and every character,
 bubble and label as a transparent layer (`layer_doc`) listed in the scene's `layers`. Each layer
