@@ -326,11 +326,34 @@
    "short_duration": 28.2,
    "produced_at": "2026-12-07T11:02:42Z",
    "waiting_youtube": true
+  },
+  "2026-12-08": {
+   "date": "2026-12-08",
+   "status": "planned",
+   "attempts": {},
+   "errors": [],
+   "events": [
+    {
+     "at": "2026-12-08T10:55:34Z",
+     "status": "planned"
+    }
+   ],
+   "plan_hash": "c2ca46091304",
+   "plan_qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "estimated_seconds": 412,
+    "words": 1029
+   },
+   "topic": "Water bears (tardigrades) for kids: a countdown of their five toughest survival tricks - drying into a tun, 30 years frozen, six times the deepest-ocean pressure, ten days in open space, and the new (Nov 2026) Mars test - plus their weak spot (heat)",
+   "title": "This Tiny Animal Went to Space! 5 Water Bear Tricks",
+   "format": "countdown"
   }
  },
  "system": {
   "last_tick": "2026-12-08T10:55:32Z",
   "youtube_connected": false
  },
- "updated": "2026-12-08T10:55:32Z"
+ "updated": "2026-12-08T10:55:34Z"
 }

@@ -343,5 +343,10 @@
   "at": "2026-12-08T02:36:37Z",
   "level": "info",
   "message": "stats: YouTube not connected yet"
+ },
+ {
+  "at": "2026-12-08T10:55:34Z",
+  "level": "info",
+  "message": "2026-12-08: plan approved by QA - \"This Tiny Animal Went to Space! 5 Water Bear Tricks\" (~412s)"
  }
 ]
