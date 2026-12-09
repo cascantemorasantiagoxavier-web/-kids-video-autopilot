@@ -1,1 +1,7 @@
-{"date": "2026-12-09", "stage": "research", "pct": null, "detail": "Claude is researching today's video", "at": "2026-12-09T10:12:25Z"}
+{
+ "date": "2026-12-09",
+ "stage": "voice",
+ "pct": null,
+ "detail": "narrating 24 scenes",
+ "at": "2026-12-09T10:54:47Z"
+}

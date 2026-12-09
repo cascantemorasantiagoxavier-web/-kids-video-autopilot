@@ -383,5 +383,10 @@
   "at": "2026-12-09T10:54:45Z",
   "level": "info",
   "message": "2026-12-09: plan approved by QA - \"This Squirrel Glows PINK! 5 Animals That Glow Under UV Light\" (~404s)"
+ },
+ {
+  "at": "2026-12-09T10:54:47Z",
+  "level": "info",
+  "message": "2026-12-09: building the timeline (voice for 24 scenes)"
  }
 ]
