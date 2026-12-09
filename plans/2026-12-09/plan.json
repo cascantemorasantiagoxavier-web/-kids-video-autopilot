@@ -1,0 +1,1313 @@
+{
+ "date": "2026-12-09",
+ "format": "story",
+ "topic": "Animals that glow under UV light, told as a true glow-detective story: the flying squirrel that glowed pink at a Wisconsin bird feeder, how a UV flashlight and fluorescence work (and how a firefly is different), the museum hunt and the blue-green platypus, a puffin's glowing bill ridges (and tiny sunglasses), the first glowing frog, and the brand-new (Nov 2026) Mexican hairy dwarf porcupine with yellow-glowing hands and feet; why they glow is still a mystery",
+ "topic_key": "animals-that-glow-under-uv-light",
+ "research": {
+  "summary": "Flying squirrel discovery: forestry professor Jon Martin, exploring a Wisconsin forest at night with a UV flashlight 'to scan the canopy for lichens, fungi, plants, and frogs that occasionally fluoresce', 'heard the chirp of a flying squirrel at a bird feeder, pointed the flashlight at it, and was amazed to see pink fluorescence', 'bubble-gum pink'; team checked skins at the Science Museum of Minnesota and the Field Museum in Chicago; Journal of Mammalogy, January 2019 (National Geographic). 'fur glows a fluorescent bright pink', Bayfield County, Wisconsin; 135 squirrel skins, flying and non-flying; 'The fluorescence was there in the Glaucomys from the 19th to 21st century'; all but one Glaucomys specimen glowed; eastern gray, fox and American red squirrels did not; flying squirrels are nocturnal while their non-flying relatives are more active during the day (Smithsonian Magazine). Flying squirrels 'glide rather than fly' using 'a furry membrane called the patagium that connects at their wrists down to their ankles'; 'Their eyes are large, helping these nocturnal mammals navigate the dark' (National Geographic). UV light: 'Although UV waves are invisible to the human eye, some insects, such as bumblebees, can see them'; the Sun is a source of UV (NASA Science). Black light: the ultraviolet lamp is 'sometimes referred to as black light because it is not visible to the unaided eye'; UV 'may cause [certain materials] to fluoresce', emitting lower-energy radiation 'such as visible light' (Britannica). Fluorescence 'ceases as soon as the exciting source is removed' (Britannica). 'Bioluminescence is light produced by a chemical reaction within a living organism'; 'Adult fireflies ... are bioluminescent'; 'In fluorescence, a stimulating light is absorbed and re-emitted' (National Geographic Education). Platypus: Anich et al., Mammalia 2020; the team shone UV on a platypus specimen at the Field Museum out of curiosity; 'their fur glows a bluish-green hue under ultraviolet (UV) light'; 'It's still unclear why platypuses glow'; camouflage possible; 'It's also possible the trait has no real function' (National Geographic). 'the platypus closes its eyes, nose, and ears when it dives' (AMNH). Eastern Australia and Tasmania, rivers and lakes, a duck-like bill, lays one to three eggs (Britannica Kids). Puffin: Jamie Dunning (University of Nottingham); 'two yellow ridges, called the lamella and the cere, lit up' under UV (Smithsonian); live Atlantic puffins tested on Petit Manan Island, Maine, eyes protected with custom 'sunglasses', UV never shone into their eyes; 'we expect that they can detect it' (Nottingham, Bird Study 2019); eye shields made by Goldsmiths designers; bird retinas let them see ultraviolet light (Audubon); puffins can see UV (Smithsonian). Frog: polka-dot tree frog, about 3 cm long, 'drab green, with reddish, white, or yellow spots', 'glows a bright fluorescent green', announced March 2017 by Argentine and Brazilian scientists, 'the first known amphibian to do so' (Britannica); mostly green body with small red polka dots, blue-green glow, Natural Sciences Museum in Buenos Aires, 'first naturally fluorescent amphibian ever discovered' (Smithsonian); later work found photoluminescent skin in '92 percent of 187 frog species' (National Geographic, 2025). Porcupine: Mexican hairy dwarf porcupine, 'solitary, nocturnal, and arboreal', rescued animals managed in Chetumal; head most photoluminescent, greenish-blue; quills green where they look yellow in daylight, brown tips blue; Neotropical Biology and Conservation, 16 Nov 2026 (EurekAlert/Pensoft, 25 Nov 2026). 'quiet, shy, solitary'; Jonathan Perez-Flores's idea was to use a UV torch on animals in his care; 'Every single animal glowed'; palms and soles 'a very bright yellow photoluminescence', believed not seen in another mammal; 20 sightings on night walks, 'glowing brightly in the trees' (IFLScience, 27 Nov 2026). Palms and soles yellow 'not been reported in any other mammal'; UV flashlight scanned the canopy, 20 detections in 12 night walks; 'The ecological and communicative significance of this trait is unknown' (Sci.News, 30 Nov 2026). Why: night-time communication or camouflage suggested for squirrels (National Geographic 2019); may help porcupines perceive one another at night (EurekAlert); the utility 'is very much still up in the air' (National Geographic 2025).",
+  "sources": [
+   {
+    "title": "National Geographic: Flying squirrels secretly glow pink (2019)",
+    "url": "https://www.nationalgeographic.com/animals/article/flying-squirrels-fluorescent-secretly-glow-pink"
+   },
+   {
+    "title": "Smithsonian Magazine: Flying squirrels glow fluorescent pink under ultraviolet light (2019)",
+    "url": "https://www.smithsonianmag.com/smart-news/flying-squirrels-glow-fluorescent-pink-under-ultraviolet-light-180971397/"
+   },
+   {
+    "title": "National Geographic: Flying squirrels",
+    "url": "https://www.nationalgeographic.com/animals/mammals/facts/flying-squirrels"
+   },
+   {
+    "title": "NASA Science: Ultraviolet waves",
+    "url": "https://science.nasa.gov/ems/10_ultravioletwaves"
+   },
+   {
+    "title": "Britannica: Ultraviolet lamp (black light)",
+    "url": "https://www.britannica.com/technology/ultraviolet-lamp"
+   },
+   {
+    "title": "Britannica: Fluorescence",
+    "url": "https://www.britannica.com/science/fluorescence"
+   },
+   {
+    "title": "National Geographic Education: Bioluminescence",
+    "url": "https://education.nationalgeographic.org/resource/bioluminescence/"
+   },
+   {
+    "title": "National Geographic: We knew platypuses were incredible. Now we know they glow, too (2020)",
+    "url": "https://www.nationalgeographic.com/animals/article/glowing-platypus"
+   },
+   {
+    "title": "American Museum of Natural History: To hunt, the platypus uses its electric sixth sense",
+    "url": "https://www.amnh.org/explore/news-blogs/platypus-electroreception-hunting"
+   },
+   {
+    "title": "Britannica Kids: Platypus",
+    "url": "https://kids.britannica.com/kids/article/platypus/353640"
+   },
+   {
+    "title": "University of Nottingham: Puffin bills 'glow' under UV light (2019)",
+    "url": "https://www.nottingham.ac.uk/news/pressreleases/2019/jan/puffin-bills-%27glow%27-under-uv-light-study-discovers.aspx"
+   },
+   {
+    "title": "Smithsonian Magazine: Puffin beaks are fluorescent",
+    "url": "https://www.smithsonianmag.com/smart-news/puffin-beaks-are-fluorescent-and-theyre-not-only-ones-180968724/"
+   },
+   {
+    "title": "Audubon: Puffins and their glowing beaks",
+    "url": "https://www.audubon.org/news/puffins-amp-their-sex-appeal-glowing-beaks"
+   },
+   {
+    "title": "Britannica: Freaky fluorescent frog found (2017)",
+    "url": "https://www.britannica.com/story/freaky-fluorescent-frog-found"
+   },
+   {
+    "title": "Smithsonian Magazine: Researchers find the first fluorescent frog",
+    "url": "https://www.smithsonianmag.com/smart-news/researchers-find-first-fluorescent-frog-species-180962538/"
+   },
+   {
+    "title": "National Geographic: Why do so many animals 'glow' in UV light? (2025)",
+    "url": "https://www.nationalgeographic.com/animals/article/why-animals-glow-uv-ultraviolet-light"
+   },
+   {
+    "title": "EurekAlert (Pensoft): Mexican hairy dwarf porcupines glow under UV light (Nov 2026)",
+    "url": "https://www.eurekalert.org/news-releases/1153161"
+   },
+   {
+    "title": "IFLScience: Mexican hairy dwarf porcupines glow under UV light (Nov 2026)",
+    "url": "https://www.iflscience.com/mexican-hairy-dwarf-porcupines-glow-under-uv-light-with-adorable-results-85299"
+   },
+   {
+    "title": "Sci.News: Porcupines glow under ultraviolet light, scientists say (Nov 2026)",
+    "url": "https://www.sci.news/biology/porcupine-photoluminescence-15225.html"
+   }
+  ]
+ },
+ "hooks": [
+  "You'd never know it, but this squirrel glows pink! You just need 1 special light. And 4 more animals glow too. Which ones?",
+  "Before you can see this squirrel glow pink, you need 1 special light. You'd never guess the 4 other animals that glow too! Which ones?",
+  "Before you shine 1 special light on it, this squirrel looks plain brown. Then it glows pink! You'd never guess what else glows. What?",
+  "You'd never know it, but this squirrel glows pink! Before you can see it, you need 1 special light. Which light?",
+  "You've never seen this squirrel glow pink before. But shine 1 special light, and it does! How?"
+ ],
+ "hook": "You'd never know it, but this squirrel glows pink! You just need 1 special light. And 4 more animals glow too. Which ones?",
+ "titles": [
+  "This Squirrel Glows PINK! 5 Animals That Glow Under UV Light",
+  "5 Animals That Glow Under UV Light (a Squirrel Glows PINK!)",
+  "These 5 Animals Glow Under UV Light! Can You Guess the Colors?",
+  "5 Glowing Animals for Kids: Pink Squirrel, Green Frog and More",
+  "Why Do Some Animals Glow? 5 Glowing Animals Under UV Light",
+  "5 Animals That Glow Under a Black Light, for Kids",
+  "The Squirrel That Glows Pink, and 4 More Glowing Animals",
+  "Glowing Animals for Kids: 5 That Light Up Under UV Light",
+  "5 Animals That Glow Pink, Green and Blue Under UV Light",
+  "A Platypus That Glows? 5 Animals That Glow Under UV Light"
+ ],
+ "title": "This Squirrel Glows PINK! 5 Animals That Glow Under UV Light",
+ "thumbnail_text": "HIDDEN COLORS",
+ "thumbnail": {
+  "svg": "thumb.svg",
+  "text_side": "left",
+  "zoom": 1.0
+ },
+ "description": "Animals that glow under UV light, for kids! A flying squirrel glows pink, a platypus glows too, and three more animals have a hidden glow.\nGlowing animals for kids, told as a true science story: how a black light works (fluorescence), the museum hunt, a puffin in tiny sunglasses, the first glowing frog, and brand-new glowing porcupine news from November 2026. Plus quizzes and a would-you-rather.",
+ "tags": [
+  "animals that glow under uv light",
+  "glowing animals for kids",
+  "flying squirrel glows pink",
+  "glowing platypus",
+  "biofluorescence for kids",
+  "black light animals",
+  "uv light for kids",
+  "puffin beak glows",
+  "polka-dot tree frog",
+  "glowing porcupine",
+  "Mexican hairy dwarf porcupine",
+  "animal facts for kids",
+  "science for kids"
+ ],
+ "search_queries": [
+  "animals that glow under uv light",
+  "glowing animals for kids",
+  "flying squirrel glows pink"
+ ],
+ "palette": {
+  "bg1": "#7a2ac8",
+  "bg2": "#12062e",
+  "accent": "#FFD23F"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "type": "illustration",
+   "svg": "s01.svg",
+   "motion": "zoom_in",
+   "narration": "You'd never know it, but this squirrel glows pink! You just need 1 special light. And 4 more animals glow too. Which ones? Today, we're glow detectives! We'll follow real scientists, meet five glowing animals, and find out how the glow works. Ready? Let's go!",
+   "chapter": "A squirrel that glows pink",
+   "focus": [
+    0.6,
+    0.4
+   ],
+   "layers": [
+    {
+     "svg": "s01_sq.svg",
+     "bob": 3,
+     "period": 3.4,
+     "blink": "s01_sq_blink.svg"
+    },
+    {
+     "svg": "s01_light.svg",
+     "on_word": "light",
+     "bob": 3,
+     "period": 4.0
+    },
+    {
+     "svg": "s01_glow.svg",
+     "on_word": "light",
+     "delay": 0.35,
+     "bob": 3,
+     "period": 3.4,
+     "anchor": [
+      0.5885416666666666,
+      0.36
+     ],
+     "blink": "s01_glow_blink.svg"
+    },
+    {
+     "svg": "s01_pink.svg",
+     "on_word": "light",
+     "delay": 0.8,
+     "bob": 5
+    },
+    {
+     "svg": "s01_who1.svg",
+     "on_word": "more",
+     "delay": 0.0,
+     "bob": 5,
+     "phase": 0.0
+    },
+    {
+     "svg": "s01_who2.svg",
+     "on_word": "more",
+     "delay": 0.25,
+     "bob": 5,
+     "phase": 0.4
+    },
+    {
+     "svg": "s01_who3.svg",
+     "on_word": "more",
+     "delay": 0.5,
+     "bob": 5,
+     "phase": 0.8
+    },
+    {
+     "svg": "s01_who4.svg",
+     "on_word": "more",
+     "delay": 0.75,
+     "bob": 5,
+     "phase": 1.2000000000000002
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "illustration",
+   "svg": "s02.svg",
+   "motion": "pan_right",
+   "narration": "First, meet the flying squirrel! It can't really fly. It glides! It has a furry flap of skin from its wrists to its ankles. When it leaps, the flap stretches out like a cape, and it swoops from tree to tree. It comes out at night, and its big eyes help it find its way in the dark.",
+   "layers": [
+    {
+     "svg": "s02_glide.svg",
+     "move": [
+      700,
+      140
+     ],
+     "bob": 10,
+     "period": 2.8,
+     "sway": 3
+    },
+    {
+     "svg": "s02_glides.svg",
+     "on_word": "glides",
+     "bob": 4
+    },
+    {
+     "svg": "s02_cape.svg",
+     "on_word": "cape",
+     "bob": 4
+    },
+    {
+     "svg": "s02_sit.svg",
+     "on_word": "night",
+     "bob": 3,
+     "blink": "s02_sit_blink.svg"
+    },
+    {
+     "svg": "s02_eyes.svg",
+     "on_word": "eyes",
+     "bob": 4,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s03",
+   "type": "illustration",
+   "svg": "s03.svg",
+   "motion": "zoom_in",
+   "narration": "One night, in a forest in Wisconsin, in the United States, a scientist named Jon Martin was out with a special flashlight. He was looking for lichens, plants and frogs that glow. Then he heard a chirp at a bird feeder. He pointed his flashlight at the feeder, and a flying squirrel glowed bubble-gum pink!",
+   "focus": [
+    0.65,
+    0.45
+   ],
+   "layers": [
+    {
+     "svg": "s03_place.svg",
+     "on_word": "wisconsin",
+     "bob": 4
+    },
+    {
+     "svg": "s03_jon.svg",
+     "on_word": "jon",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s03_lichen.svg",
+     "on_word": "lichens",
+     "bob": 4
+    },
+    {
+     "svg": "s03_sq.svg",
+     "bob": 3,
+     "period": 3.2,
+     "blink": "s03_sq_blink.svg"
+    },
+    {
+     "svg": "s03_chirp.svg",
+     "on_word": "chirp",
+     "bob": 6
+    },
+    {
+     "svg": "s03_on.svg",
+     "on_word": "pointed",
+     "bob": 2,
+     "period": 4.0
+    },
+    {
+     "svg": "s03_glow.svg",
+     "on_word": "pink",
+     "bob": 3,
+     "period": 3.2,
+     "anchor": [
+      0.4583333333333333,
+      0.35
+     ]
+    },
+    {
+     "svg": "s03_pink.svg",
+     "on_word": "pink",
+     "delay": 0.4,
+     "bob": 5
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "c1",
+   "type": "card",
+   "heading": "How Does It Glow?",
+   "subheading": "The special light",
+   "narration": "So what kind of flashlight was that? Let's find out how the glow works!",
+   "icon_svg": "c1.svg",
+   "chapter": "How the glow works"
+  },
+  {
+   "id": "s04",
+   "type": "illustration",
+   "svg": "s04.svg",
+   "motion": "pan_right",
+   "narration": "Light is all around us. But some light is invisible to our eyes! One kind is called ultraviolet light, or UV for short. Sunlight has UV light in it. Bumblebees can see UV light, but people can't.",
+   "layers": [
+    {
+     "svg": "s04_band.svg",
+     "on_word": "light",
+     "bob": 3
+    },
+    {
+     "svg": "s04_uv.svg",
+     "on_word": "ultraviolet",
+     "bob": 3,
+     "phase": 1
+    },
+    {
+     "svg": "s04_inv.svg",
+     "on_word": "invisible",
+     "bob": 4
+    },
+    {
+     "svg": "s04_sun.svg",
+     "on_word": "sunlight",
+     "bob": 2
+    },
+    {
+     "svg": "s04_bee.svg",
+     "on_word": "bumblebees",
+     "bob": 12,
+     "period": 2.0,
+     "sway": 4
+    },
+    {
+     "svg": "s04_bees.svg",
+     "on_word": "bumblebees",
+     "delay": 0.3,
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s05",
+   "type": "illustration",
+   "svg": "s05.svg",
+   "motion": "zoom_in",
+   "narration": "Jon's flashlight was a UV flashlight. Some people call it a black light. When its invisible UV light shines on some things, they soak it up and give it back as a color you can see! Invisible light goes in, and a glowing color comes out. Scientists call this fluorescence.",
+   "focus": [
+    0.6,
+    0.55
+   ],
+   "layers": [
+    {
+     "svg": "s05_torch.svg",
+     "bob": 2,
+     "period": 4
+    },
+    {
+     "svg": "s05_black.svg",
+     "on_word": "black",
+     "bob": 4
+    },
+    {
+     "svg": "s05_sq.svg",
+     "bob": 3,
+     "period": 3.2,
+     "blink": "s05_sq_blink.svg"
+    },
+    {
+     "svg": "s05_in.svg",
+     "on_word": "invisible",
+     "bob": 3
+    },
+    {
+     "svg": "s05_out.svg",
+     "on_word": "soak",
+     "delay": 0.5,
+     "bob": 3
+    },
+    {
+     "svg": "s05_word.svg",
+     "on_word": "fluorescence",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "quiz",
+   "question": "The UV flashlight turns off. What happens to the pink glow?",
+   "options": [
+    "It gets brighter",
+    "It stays the same",
+    "It goes away"
+   ],
+   "answer": 2,
+   "countdown": 5,
+   "narration": "Quiz time! What happens to the squirrel's pink glow when you switch the UV flashlight off? Does it get brighter, stay the same, or go away? Think fast!",
+   "reveal": "It goes away! No UV light, no glow.",
+   "svg": "q1.svg"
+  },
+  {
+   "id": "s06",
+   "type": "illustration",
+   "svg": "s06.svg",
+   "motion": "zoom_out",
+   "narration": "A firefly is different. A firefly makes its very own light, inside its body, so it can glow all by itself. A flying squirrel can't do that. It only glows when UV light shines on it.",
+   "layers": [
+    {
+     "svg": "s06_fly.svg",
+     "bob": 14,
+     "period": 2.2,
+     "sway": 3,
+     "blink": "s06_fly_blink.svg"
+    },
+    {
+     "svg": "s06_own.svg",
+     "on_word": "makes",
+     "bob": 4
+    },
+    {
+     "svg": "s06_sq.svg",
+     "bob": 3,
+     "blink": "s06_sq_blink.svg"
+    },
+    {
+     "svg": "s06_beam.svg",
+     "on_word": "only",
+     "bob": 2
+    },
+    {
+     "svg": "s06_glow.svg",
+     "on_word": "shines",
+     "bob": 3,
+     "anchor": [
+      0.78125,
+      0.5
+     ]
+    },
+    {
+     "svg": "s06_needs.svg",
+     "on_word": "only",
+     "delay": 0.2,
+     "bob": 4,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s07",
+   "type": "illustration",
+   "svg": "s07.svg",
+   "motion": "pan_left",
+   "narration": "Jon and his team wondered: do other flying squirrels glow too? So they visited two big museums, one in Chicago and one in Minnesota. Museums keep drawers full of animal skins, collected long ago. Some are more than a hundred years old!",
+   "chapter": "The museum hunt",
+   "layers": [
+    {
+     "svg": "s07_chi.svg",
+     "on_word": "chicago",
+     "bob": 4
+    },
+    {
+     "svg": "s07_min.svg",
+     "on_word": "minnesota",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s07_drawers.svg",
+     "on_word": "drawers",
+     "bob": 6
+    },
+    {
+     "svg": "s07_old.svg",
+     "on_word": "hundred",
+     "bob": 5
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "illustration",
+   "svg": "s08.svg",
+   "motion": "zoom_out",
+   "narration": "They checked 135 squirrel skins under UV light. Every flying squirrel but one glowed pink! But gray squirrels, fox squirrels and red squirrels, which are busy in the daytime, didn't glow at all.",
+   "layers": [
+    {
+     "svg": "s08_count.svg",
+     "on_word": "135",
+     "bob": 4
+    },
+    {
+     "svg": "s08_f1.svg",
+     "on_word": "flying",
+     "bob": 4,
+     "blink": "s08_f1_blink.svg"
+    },
+    {
+     "svg": "s08_f2.svg",
+     "on_word": "flying",
+     "delay": 0.2,
+     "bob": 4,
+     "phase": 0.7
+    },
+    {
+     "svg": "s08_f3.svg",
+     "on_word": "flying",
+     "delay": 0.4,
+     "bob": 4,
+     "phase": 1.4,
+     "blink": "s08_f3_blink.svg"
+    },
+    {
+     "svg": "s08_pink.svg",
+     "on_word": "one",
+     "bob": 4
+    },
+    {
+     "svg": "s08_g.svg",
+     "on_word": "gray",
+     "bob": 3,
+     "blink": "s08_g_blink.svg"
+    },
+    {
+     "svg": "s08_x.svg",
+     "on_word": "fox",
+     "bob": 3,
+     "phase": 0.8,
+     "blink": "s08_x_blink.svg"
+    },
+    {
+     "svg": "s08_r.svg",
+     "on_word": "red",
+     "bob": 3,
+     "phase": 1.6,
+     "blink": "s08_r_blink.svg"
+    },
+    {
+     "svg": "s08_no.svg",
+     "on_word": "didn't",
+     "bob": 4,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "quiz",
+   "question": "What color did the platypus glow?",
+   "options": [
+    "Pink",
+    "Blue-green",
+    "Orange"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "Then, just to see what would happen, the team shined the UV light on a platypus at the museum in Chicago. Quiz time! What color do you think it glowed? Pink, blue-green, or orange? Think fast!",
+   "reveal": "Blue-green! The platypus has a hidden blue-green glow.",
+   "svg": "q2.svg"
+  },
+  {
+   "id": "s09",
+   "type": "illustration",
+   "svg": "s09.svg",
+   "motion": "pan_right",
+   "narration": "The platypus was already a very surprising animal. It lives in rivers and lakes in Australia. It has a bill like a duck, it lays eggs, and when it dives for food, it closes its eyes! And now we know it glows, too.",
+   "layers": [
+    {
+     "svg": "s09_aus.svg",
+     "on_word": "australia",
+     "bob": 4
+    },
+    {
+     "svg": "s09_pl.svg",
+     "bob": 10,
+     "period": 3.0,
+     "move": [
+      120,
+      -20
+     ]
+    },
+    {
+     "svg": "s09_bill.svg",
+     "on_word": "bill",
+     "bob": 4
+    },
+    {
+     "svg": "s09_eggs.svg",
+     "on_word": "eggs",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s09_eyes.svg",
+     "on_word": "closes",
+     "bob": 4
+    },
+    {
+     "svg": "s09_glows.svg",
+     "on_word": "glows",
+     "bob": 5
+    }
+   ],
+   "ambient": [
+    "bubbles"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "card",
+   "heading": "Glow Tour!",
+   "subheading": "3 more glowing animals",
+   "narration": "Scientists have found even more animals that glow. Let's go on a glow tour, and meet three of them!",
+   "icon_svg": "c2.svg",
+   "chapter": "Glow tour: puffin and frog"
+  },
+  {
+   "id": "s10",
+   "type": "illustration",
+   "svg": "s10.svg",
+   "motion": "zoom_in",
+   "narration": "First stop: the Atlantic puffin, a seabird with a big, colorful bill. A scientist in the United Kingdom named Jamie Dunning shined a UV light on a puffin's bill, and two yellow ridges on it lit up!",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "layers": [
+    {
+     "svg": "s10_pf.svg",
+     "bob": 3,
+     "period": 3.2,
+     "blink": "s10_pf_blink.svg"
+    },
+    {
+     "svg": "s10_name.svg",
+     "on_word": "puffin",
+     "bob": 4
+    },
+    {
+     "svg": "s10_jamie.svg",
+     "on_word": "jamie",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s10_zoom.svg",
+     "on_word": "shined",
+     "delay": 0.3,
+     "bob": 4
+    },
+    {
+     "svg": "s10_ridges.svg",
+     "on_word": "lit",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s11",
+   "type": "illustration",
+   "svg": "s11.svg",
+   "motion": "pan_left",
+   "narration": "Later, scientists checked live puffins on an island in Maine. To keep the UV light out of the puffins' eyes, they gave them tiny sunglasses! Puffins can probably see UV light. So to another puffin, that bill might really shine.",
+   "layers": [
+    {
+     "svg": "s11_maine.svg",
+     "on_word": "maine",
+     "bob": 4
+    },
+    {
+     "svg": "s11_p1.svg",
+     "on_word": "sunglasses",
+     "bob": 4,
+     "blink": "s11_p1_blink.svg"
+    },
+    {
+     "svg": "s11_glasses.svg",
+     "on_word": "sunglasses",
+     "delay": 0.3,
+     "bob": 6
+    },
+    {
+     "svg": "s11_p2.svg",
+     "bob": 3,
+     "phase": 1,
+     "blink": "s11_p2_blink.svg"
+    },
+    {
+     "svg": "s11_see.svg",
+     "on_word": "probably",
+     "bob": 4,
+     "phase": 0.5
+    },
+    {
+     "svg": "s11_shine.svg",
+     "on_word": "shine",
+     "twinkle": 0.5
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s12",
+   "type": "illustration",
+   "svg": "s12.svg",
+   "motion": "pan_right",
+   "narration": "Next stop: South America, and the polka-dot tree frog. It's about as long as a paper clip, and it's green with little red dots. Scientists in Argentina shined UV light on it, and the whole frog glowed bright green! In 2017, they told the world: it was the first frog ever found with a glow like this. Since then, scientists have found a glow in lots of other frogs too.",
+   "layers": [
+    {
+     "svg": "s12_sa.svg",
+     "on_word": "south",
+     "bob": 4
+    },
+    {
+     "svg": "s12_frog.svg",
+     "bob": 4,
+     "period": 3.0,
+     "blink": "s12_frog_blink.svg"
+    },
+    {
+     "svg": "s12_clip.svg",
+     "on_word": "paper",
+     "bob": 3
+    },
+    {
+     "svg": "s12_year.svg",
+     "on_word": "2017",
+     "bob": 5
+    },
+    {
+     "svg": "s12_glow.svg",
+     "on_word": "glowed",
+     "bob": 4,
+     "period": 3.0,
+     "anchor": [
+      0.6927083333333334,
+      0.62
+     ]
+    },
+    {
+     "svg": "s12_first.svg",
+     "on_word": "first",
+     "bob": 4,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s13",
+   "type": "illustration",
+   "svg": "s13.svg",
+   "motion": "zoom_in",
+   "narration": "Last stop, and this one is brand-new news, from November 2026! Meet the Mexican hairy dwarf porcupine. It's shy, it lives up in the trees, and it comes out at night. In Mexico, scientists look after porcupines that were rescued. One of the scientists, Jonathan Pérez-Flores, had an idea: shine a UV flashlight on them!",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "chapter": "The newest glow: a porcupine",
+   "layers": [
+    {
+     "svg": "s13_new.svg",
+     "on_word": "november",
+     "bob": 4
+    },
+    {
+     "svg": "s13_pc.svg",
+     "bob": 3,
+     "period": 3.4,
+     "blink": "s13_pc_blink.svg"
+    },
+    {
+     "svg": "s13_shy.svg",
+     "on_word": "shy",
+     "bob": 4
+    },
+    {
+     "svg": "s13_trees.svg",
+     "on_word": "lives",
+     "bob": 4,
+     "phase": 0.5
+    },
+    {
+     "svg": "s13_night.svg",
+     "on_word": "comes",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s13_mex.svg",
+     "on_word": "mexico",
+     "bob": 4
+    },
+    {
+     "svg": "s13_idea.svg",
+     "on_word": "idea",
+     "bob": 6
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s14",
+   "type": "illustration",
+   "svg": "s14.svg",
+   "motion": "zoom_out",
+   "narration": "Every single porcupine glowed! Their heads glowed the brightest, a greenish blue. And their quills, which look yellow in daylight, glowed green, with blue tips!",
+   "layers": [
+    {
+     "svg": "s14_pc.svg",
+     "bob": 3,
+     "period": 3.4,
+     "blink": "s14_pc_blink.svg"
+    },
+    {
+     "svg": "s14_every.svg",
+     "on_word": "every",
+     "bob": 4
+    },
+    {
+     "svg": "s14_head.svg",
+     "on_word": "heads",
+     "bob": 4
+    },
+    {
+     "svg": "s14_quills.svg",
+     "on_word": "quills",
+     "bob": 3,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "quiz",
+   "question": "What part of the porcupine glowed bright yellow?",
+   "options": [
+    "Its nose",
+    "Its tail",
+    "Its hands and feet"
+   ],
+   "answer": 2,
+   "countdown": 5,
+   "narration": "Quiz time! One more part of the porcupine glowed bright yellow, and scientists say no one had reported that in any other mammal! Was it its nose, its tail, or its hands and feet? Think fast!",
+   "reveal": "Its hands and feet! The palms of its hands and the bottoms of its feet glowed bright yellow.",
+   "svg": "q3.svg"
+  },
+  {
+   "id": "s15",
+   "type": "illustration",
+   "svg": "s15.svg",
+   "motion": "pan_up",
+   "narration": "Then the scientists went on night walks with a UV flashlight. And up in the dark treetops, they spotted porcupines, glowing! They found them twenty times.",
+   "layers": [
+    {
+     "svg": "s15_walk.svg",
+     "on_word": "night",
+     "bob": 4
+    },
+    {
+     "svg": "s15_beam.svg",
+     "on_word": "flashlight",
+     "bob": 2,
+     "period": 4
+    },
+    {
+     "svg": "s15_p1.svg",
+     "on_word": "glowing",
+     "bob": 3
+    },
+    {
+     "svg": "s15_p2.svg",
+     "on_word": "glowing",
+     "delay": 0.3,
+     "bob": 3,
+     "phase": 0.8
+    },
+    {
+     "svg": "s15_p3.svg",
+     "on_word": "glowing",
+     "delay": 0.6,
+     "bob": 3,
+     "phase": 1.6
+    },
+    {
+     "svg": "s15_feet.svg",
+     "on_word": "treetops",
+     "bob": 4
+    },
+    {
+     "svg": "s15_20.svg",
+     "on_word": "twenty",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s16",
+   "type": "illustration",
+   "svg": "s16.svg",
+   "motion": "zoom_in",
+   "narration": "So why do these animals glow? Here's the surprise: scientists don't know yet! Maybe the glow helps animals spot each other at night. Maybe it helps some of them hide. Or maybe it has no job at all. It's a real mystery, and maybe one day, a curious kid like you will help solve it!",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "chapter": "Why do they glow?",
+   "layers": [
+    {
+     "svg": "s16_q.svg",
+     "pulse": 0.05,
+     "pulse_period": 1.6,
+     "anchor": [
+      0.5,
+      0.42
+     ]
+    },
+    {
+     "svg": "s16_know.svg",
+     "on_word": "know",
+     "bob": 4
+    },
+    {
+     "svg": "s16_see.svg",
+     "on_word": "spot",
+     "bob": 5
+    },
+    {
+     "svg": "s16_hide.svg",
+     "on_word": "hide",
+     "bob": 5,
+     "phase": 1
+    },
+    {
+     "svg": "s16_nojob.svg",
+     "on_word": "job",
+     "bob": 4,
+     "phase": 0.5
+    },
+    {
+     "svg": "s16_zoomy.svg",
+     "on_word": "kid",
+     "bob": 10,
+     "period": 2.4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "quiz",
+   "question": "Would you rather...",
+   "options": [
+    "Glow pink like a flying squirrel",
+    "Have glowing yellow hands and feet"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "narration": "Would you rather glow bubble-gum pink like a flying squirrel, or have glowing yellow hands and feet like the porcupine? There's no wrong answer!",
+   "reveal": "Great pick! I think I'd glow pink, just like the squirrel that started it all.",
+   "svg": "q4.svg"
+  },
+  {
+   "id": "s18",
+   "type": "illustration",
+   "svg": "s18.svg",
+   "motion": "zoom_in",
+   "narration": "Let's light them all up one more time! The flying squirrel glows pink. The platypus glows blue-green. The puffin has glowing ridges on its bill. The polka-dot tree frog glows green. And the porcupine glows green and blue, with yellow hands and feet!",
+   "chapter": "Recap",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s18_i1.svg",
+     "on_word": "squirrel",
+     "bob": 5,
+     "period": 3.0,
+     "phase": 0.0
+    },
+    {
+     "svg": "s18_i2.svg",
+     "on_word": "platypus",
+     "bob": 5,
+     "period": 3.0,
+     "phase": 0.4
+    },
+    {
+     "svg": "s18_i3.svg",
+     "on_word": "puffin",
+     "bob": 5,
+     "period": 3.0,
+     "phase": 0.8
+    },
+    {
+     "svg": "s18_i4.svg",
+     "on_word": "frog",
+     "bob": 5,
+     "period": 3.0,
+     "phase": 1.2000000000000002
+    },
+    {
+     "svg": "s18_i5.svg",
+     "on_word": "porcupine",
+     "bob": 5,
+     "period": 3.0,
+     "phase": 1.6
+    },
+    {
+     "svg": "s18_title.svg",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s19",
+   "type": "illustration",
+   "svg": "s19.svg",
+   "motion": "zoom_out",
+   "narration": "These glows were there all along, just waiting for the right light. So remember: some animals are hiding colors you can't see, until the right light shines on them!",
+   "layers": [
+    {
+     "svg": "s19_a.svg",
+     "bob": 4
+    },
+    {
+     "svg": "s19_b.svg",
+     "bob": 4,
+     "phase": 0.6
+    },
+    {
+     "svg": "s19_c.svg",
+     "bob": 4,
+     "phase": 1.2
+    },
+    {
+     "svg": "s19_d.svg",
+     "bob": 4,
+     "phase": 1.8
+    },
+    {
+     "svg": "s19_e.svg",
+     "bob": 4,
+     "phase": 2.4
+    },
+    {
+     "svg": "s19_zoomy.svg",
+     "move": [
+      300,
+      -60
+     ],
+     "bob": 8,
+     "period": 2.6
+    },
+    {
+     "svg": "s19_right.svg",
+     "on_word": "hiding",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  }
+ ],
+ "outro": {
+  "heading": "See you tomorrow!",
+  "subheading": "Stay curious!",
+  "narration": "That's all for today. Stay curious, and see you tomorrow on Zoomy Facts!"
+ },
+ "short": {
+  "title": "This squirrel glows pink under UV light! #shorts",
+  "description": "A scientist pointed a UV flashlight at a flying squirrel and it glowed bubble-gum pink! Then a platypus glowed blue-green, and in November 2026 scientists reported porcupines with glowing yellow hands and feet. True science for kids.",
+  "hook_text": "This squirrel glows PINK!",
+  "scenes": [
+   {
+    "from": "s03",
+    "motion": "zoom_in",
+    "layers": [
+     {
+      "svg": "s03_sq.svg",
+      "bob": 3,
+      "period": 3.2,
+      "blink": "s03_sq_blink.svg"
+     },
+     {
+      "svg": "s03_on.svg",
+      "on_word": "pointed",
+      "bob": 2,
+      "period": 4.0
+     },
+     {
+      "svg": "s03_glow.svg",
+      "on_word": "pink",
+      "bob": 3,
+      "period": 3.2,
+      "anchor": [
+       0.4583333333333333,
+       0.35
+      ]
+     },
+     {
+      "svg": "s03_pink.svg",
+      "on_word": "pink",
+      "delay": 0.4,
+      "bob": 5
+     }
+    ],
+    "narration": "A scientist pointed a special flashlight at a flying squirrel, and it glowed bubble-gum pink! How?",
+    "ambient": [
+     "motes"
+    ]
+   },
+   {
+    "from": "s05",
+    "layers": [
+     {
+      "svg": "s05_torch.svg",
+      "bob": 2,
+      "period": 4
+     },
+     {
+      "svg": "s05_sq.svg",
+      "bob": 3,
+      "period": 3.2,
+      "blink": "s05_sq_blink.svg"
+     },
+     {
+      "svg": "s05_in.svg",
+      "on_word": "invisible",
+      "bob": 3
+     },
+     {
+      "svg": "s05_out.svg",
+      "on_word": "soak",
+      "delay": 0.5,
+      "bob": 3
+     }
+    ],
+    "narration": "It was a UV flashlight. The squirrel's fur soaks up invisible UV light, and gives it back as pink light you can see!",
+    "ambient": [
+     "motes"
+    ]
+   },
+   {
+    "from": "s09",
+    "layers": [
+     {
+      "svg": "s09_pl.svg",
+      "bob": 10,
+      "period": 3.0,
+      "move": [
+       120,
+       -20
+      ]
+     },
+     {
+      "svg": "s09_glows.svg",
+      "on_word": "glows",
+      "bob": 5
+     }
+    ],
+    "narration": "Scientists tried a platypus next. It glowed blue-green!",
+    "ambient": [
+     "bubbles"
+    ]
+   },
+   {
+    "from": "s15",
+    "layers": [
+     {
+      "svg": "s15_beam.svg",
+      "on_word": "flashlight",
+      "bob": 2,
+      "period": 4
+     },
+     {
+      "svg": "s15_p1.svg",
+      "on_word": "glowing",
+      "bob": 3
+     },
+     {
+      "svg": "s15_p2.svg",
+      "on_word": "glowing",
+      "delay": 0.3,
+      "bob": 3,
+      "phase": 0.8
+     },
+     {
+      "svg": "s15_p3.svg",
+      "on_word": "glowing",
+      "delay": 0.6,
+      "bob": 3,
+      "phase": 1.6
+     },
+     {
+      "svg": "s15_feet.svg",
+      "on_word": "treetops",
+      "bob": 4
+     }
+    ],
+    "narration": "And in November 2026, scientists shared news of porcupines that glow green and blue, with bright yellow hands and feet!",
+    "ambient": [
+     "motes"
+    ]
+   },
+   {
+    "from": "s19",
+    "layers": [
+     {
+      "svg": "s19_a.svg",
+      "bob": 4
+     },
+     {
+      "svg": "s19_b.svg",
+      "bob": 4,
+      "phase": 0.6
+     },
+     {
+      "svg": "s19_c.svg",
+      "bob": 4,
+      "phase": 1.2
+     },
+     {
+      "svg": "s19_d.svg",
+      "bob": 4,
+      "phase": 1.8
+     },
+     {
+      "svg": "s19_e.svg",
+      "bob": 4,
+      "phase": 2.4
+     }
+    ],
+    "narration": "So which animal will glow next, when a scientist points a special flashlight?",
+    "ambient": [
+     "sparkles"
+    ]
+   }
+  ]
+ }
+}

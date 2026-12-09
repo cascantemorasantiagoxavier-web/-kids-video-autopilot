@@ -137,7 +137,11 @@ jump, sit; 5 skin tones, 3 hair styles, gold visor, `helmet=False` for space pyj
 Zoomy standing on its fins, and (micro world, plans/2026-12-08) `tardigrade_pro` (a cute water bear: walk, stand, wave, float,
 curl, tun; palettes moss, amber, rose, mint, frozen, dry, silhouette), `tardigrade_egg` (also hatching), `moss_pro`, `moss_stem`,
 `moss_jungle` (a micro-world background), `microscope_pro`, `petri_dish_pro`, `freezer_pro`, `test_box_pro`, `mars_globe` and a
-"mars" tone for `moon_ground`/`crater_pro`/`space_sky`. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
+"mars" tone for `moon_ground`/`crater_pro`/`space_sky`, and (glow world, plans/2026-12-09) `squirrel_pro` (flying, gray, fox, red; sit or
+glide; palettes day, uv = glowing pink, dim = a squirrel that does not glow under UV, silhouette), `platypus_pro` (walk/swim),
+`puffin_pro` (optional tiny sunglasses), `tree_frog_pro`, `dwarf_porcupine_pro` (sit/climb, `feet_glow`), each with a "uv" glowing palette,
+plus `uv_flashlight_pro` + `uv_beam`, `firefly_pro`, `bumblebee_pro`, `night_forest_pro` (night/uv/dusk), `bird_feeder_pro`,
+`specimen_cabinet_pro` and `neon()` (a fluorescent glow around any fragment). Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
 
 **Living pictures (engine/anim.py):** draw the background as the scene `svg` and every character,
 bubble and label as a transparent layer (`layer_doc`) listed in the scene's `layers`. Each layer
@@ -152,7 +156,7 @@ characters: merge fragments with `uniq_ids()` (see `*_full.svg`).
 
 **Check it like a viewer:** composite frames at several moments of each scene (background + layers),
 look at every one, and fix overlaps, cut-off labels (the camera zooms up to 12 %, so keep labels
-~110 px inside the edges), and anything plain. A Short shows the whole 16:9 picture; a Short scene
+~110 px inside the edges; `python3 tools/cropcheck.py $TODAY` checks every layer against the real camera moves), and anything plain. A Short shows the whole 16:9 picture; a Short scene
 whose subject is centred with nothing important near the sides can use `"fit": "tall"` (a bigger
 4:3 crop).
 

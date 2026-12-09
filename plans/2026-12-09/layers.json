@@ -1,0 +1,797 @@
+{
+ "s01": {
+  "layers": [
+   {
+    "svg": "s01_sq.svg",
+    "bob": 3,
+    "period": 3.4,
+    "blink": "s01_sq_blink.svg"
+   },
+   {
+    "svg": "s01_light.svg",
+    "on_word": "light",
+    "bob": 3,
+    "period": 4.0
+   },
+   {
+    "svg": "s01_glow.svg",
+    "on_word": "light",
+    "delay": 0.35,
+    "bob": 3,
+    "period": 3.4,
+    "anchor": [
+     0.5885416666666666,
+     0.36
+    ],
+    "blink": "s01_glow_blink.svg"
+   },
+   {
+    "svg": "s01_pink.svg",
+    "on_word": "light",
+    "delay": 0.8,
+    "bob": 5
+   },
+   {
+    "svg": "s01_who1.svg",
+    "on_word": "more",
+    "delay": 0.0,
+    "bob": 5,
+    "phase": 0.0
+   },
+   {
+    "svg": "s01_who2.svg",
+    "on_word": "more",
+    "delay": 0.25,
+    "bob": 5,
+    "phase": 0.4
+   },
+   {
+    "svg": "s01_who3.svg",
+    "on_word": "more",
+    "delay": 0.5,
+    "bob": 5,
+    "phase": 0.8
+   },
+   {
+    "svg": "s01_who4.svg",
+    "on_word": "more",
+    "delay": 0.75,
+    "bob": 5,
+    "phase": 1.2000000000000002
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s02": {
+  "layers": [
+   {
+    "svg": "s02_glide.svg",
+    "move": [
+     700,
+     140
+    ],
+    "bob": 10,
+    "period": 2.8,
+    "sway": 3
+   },
+   {
+    "svg": "s02_glides.svg",
+    "on_word": "glides",
+    "bob": 4
+   },
+   {
+    "svg": "s02_cape.svg",
+    "on_word": "cape",
+    "bob": 4
+   },
+   {
+    "svg": "s02_sit.svg",
+    "on_word": "night",
+    "bob": 3,
+    "blink": "s02_sit_blink.svg"
+   },
+   {
+    "svg": "s02_eyes.svg",
+    "on_word": "eyes",
+    "bob": 4,
+    "phase": 1
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s03": {
+  "layers": [
+   {
+    "svg": "s03_place.svg",
+    "on_word": "wisconsin",
+    "bob": 4
+   },
+   {
+    "svg": "s03_jon.svg",
+    "on_word": "jon",
+    "bob": 4,
+    "phase": 1
+   },
+   {
+    "svg": "s03_lichen.svg",
+    "on_word": "lichens",
+    "bob": 4
+   },
+   {
+    "svg": "s03_sq.svg",
+    "bob": 3,
+    "period": 3.2,
+    "blink": "s03_sq_blink.svg"
+   },
+   {
+    "svg": "s03_chirp.svg",
+    "on_word": "chirp",
+    "bob": 6
+   },
+   {
+    "svg": "s03_on.svg",
+    "on_word": "pointed",
+    "bob": 2,
+    "period": 4.0
+   },
+   {
+    "svg": "s03_glow.svg",
+    "on_word": "pink",
+    "bob": 3,
+    "period": 3.2,
+    "anchor": [
+     0.4583333333333333,
+     0.35
+    ]
+   },
+   {
+    "svg": "s03_pink.svg",
+    "on_word": "pink",
+    "delay": 0.4,
+    "bob": 5
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s04": {
+  "layers": [
+   {
+    "svg": "s04_band.svg",
+    "on_word": "light",
+    "bob": 3
+   },
+   {
+    "svg": "s04_uv.svg",
+    "on_word": "ultraviolet",
+    "bob": 3,
+    "phase": 1
+   },
+   {
+    "svg": "s04_inv.svg",
+    "on_word": "invisible",
+    "bob": 4
+   },
+   {
+    "svg": "s04_sun.svg",
+    "on_word": "sunlight",
+    "bob": 2
+   },
+   {
+    "svg": "s04_bee.svg",
+    "on_word": "bumblebees",
+    "bob": 12,
+    "period": 2.0,
+    "sway": 4
+   },
+   {
+    "svg": "s04_bees.svg",
+    "on_word": "bumblebees",
+    "delay": 0.3,
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s05": {
+  "layers": [
+   {
+    "svg": "s05_torch.svg",
+    "bob": 2,
+    "period": 4
+   },
+   {
+    "svg": "s05_black.svg",
+    "on_word": "black",
+    "bob": 4
+   },
+   {
+    "svg": "s05_sq.svg",
+    "bob": 3,
+    "period": 3.2,
+    "blink": "s05_sq_blink.svg"
+   },
+   {
+    "svg": "s05_in.svg",
+    "on_word": "invisible",
+    "bob": 3
+   },
+   {
+    "svg": "s05_out.svg",
+    "on_word": "soak",
+    "delay": 0.5,
+    "bob": 3
+   },
+   {
+    "svg": "s05_word.svg",
+    "on_word": "fluorescence",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s06": {
+  "layers": [
+   {
+    "svg": "s06_fly.svg",
+    "bob": 14,
+    "period": 2.2,
+    "sway": 3,
+    "blink": "s06_fly_blink.svg"
+   },
+   {
+    "svg": "s06_own.svg",
+    "on_word": "makes",
+    "bob": 4
+   },
+   {
+    "svg": "s06_sq.svg",
+    "bob": 3,
+    "blink": "s06_sq_blink.svg"
+   },
+   {
+    "svg": "s06_beam.svg",
+    "on_word": "only",
+    "bob": 2
+   },
+   {
+    "svg": "s06_glow.svg",
+    "on_word": "shines",
+    "bob": 3,
+    "anchor": [
+     0.78125,
+     0.5
+    ]
+   },
+   {
+    "svg": "s06_needs.svg",
+    "on_word": "only",
+    "delay": 0.2,
+    "bob": 4,
+    "phase": 1
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s07": {
+  "layers": [
+   {
+    "svg": "s07_chi.svg",
+    "on_word": "chicago",
+    "bob": 4
+   },
+   {
+    "svg": "s07_min.svg",
+    "on_word": "minnesota",
+    "bob": 4,
+    "phase": 1
+   },
+   {
+    "svg": "s07_drawers.svg",
+    "on_word": "drawers",
+    "bob": 6
+   },
+   {
+    "svg": "s07_old.svg",
+    "on_word": "hundred",
+    "bob": 5
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s08": {
+  "layers": [
+   {
+    "svg": "s08_count.svg",
+    "on_word": "135",
+    "bob": 4
+   },
+   {
+    "svg": "s08_f1.svg",
+    "on_word": "flying",
+    "bob": 4,
+    "blink": "s08_f1_blink.svg"
+   },
+   {
+    "svg": "s08_f2.svg",
+    "on_word": "flying",
+    "delay": 0.2,
+    "bob": 4,
+    "phase": 0.7
+   },
+   {
+    "svg": "s08_f3.svg",
+    "on_word": "flying",
+    "delay": 0.4,
+    "bob": 4,
+    "phase": 1.4,
+    "blink": "s08_f3_blink.svg"
+   },
+   {
+    "svg": "s08_pink.svg",
+    "on_word": "one",
+    "bob": 4
+   },
+   {
+    "svg": "s08_g.svg",
+    "on_word": "gray",
+    "bob": 3,
+    "blink": "s08_g_blink.svg"
+   },
+   {
+    "svg": "s08_x.svg",
+    "on_word": "fox",
+    "bob": 3,
+    "phase": 0.8,
+    "blink": "s08_x_blink.svg"
+   },
+   {
+    "svg": "s08_r.svg",
+    "on_word": "red",
+    "bob": 3,
+    "phase": 1.6,
+    "blink": "s08_r_blink.svg"
+   },
+   {
+    "svg": "s08_no.svg",
+    "on_word": "didn't",
+    "bob": 4,
+    "phase": 1
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s09": {
+  "layers": [
+   {
+    "svg": "s09_aus.svg",
+    "on_word": "australia",
+    "bob": 4
+   },
+   {
+    "svg": "s09_pl.svg",
+    "bob": 10,
+    "period": 3.0,
+    "move": [
+     120,
+     -20
+    ]
+   },
+   {
+    "svg": "s09_bill.svg",
+    "on_word": "bill",
+    "bob": 4
+   },
+   {
+    "svg": "s09_eggs.svg",
+    "on_word": "eggs",
+    "bob": 4,
+    "phase": 1
+   },
+   {
+    "svg": "s09_eyes.svg",
+    "on_word": "closes",
+    "bob": 4
+   },
+   {
+    "svg": "s09_glows.svg",
+    "on_word": "glows",
+    "bob": 5
+   }
+  ],
+  "ambient": [
+   "bubbles"
+  ]
+ },
+ "s10": {
+  "layers": [
+   {
+    "svg": "s10_pf.svg",
+    "bob": 3,
+    "period": 3.2,
+    "blink": "s10_pf_blink.svg"
+   },
+   {
+    "svg": "s10_name.svg",
+    "on_word": "puffin",
+    "bob": 4
+   },
+   {
+    "svg": "s10_jamie.svg",
+    "on_word": "jamie",
+    "bob": 4,
+    "phase": 1
+   },
+   {
+    "svg": "s10_zoom.svg",
+    "on_word": "shined",
+    "delay": 0.3,
+    "bob": 4
+   },
+   {
+    "svg": "s10_ridges.svg",
+    "on_word": "lit",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s11": {
+  "layers": [
+   {
+    "svg": "s11_maine.svg",
+    "on_word": "maine",
+    "bob": 4
+   },
+   {
+    "svg": "s11_p1.svg",
+    "on_word": "sunglasses",
+    "bob": 4,
+    "blink": "s11_p1_blink.svg"
+   },
+   {
+    "svg": "s11_glasses.svg",
+    "on_word": "sunglasses",
+    "delay": 0.3,
+    "bob": 6
+   },
+   {
+    "svg": "s11_p2.svg",
+    "bob": 3,
+    "phase": 1,
+    "blink": "s11_p2_blink.svg"
+   },
+   {
+    "svg": "s11_see.svg",
+    "on_word": "probably",
+    "bob": 4,
+    "phase": 0.5
+   },
+   {
+    "svg": "s11_shine.svg",
+    "on_word": "shine",
+    "twinkle": 0.5
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s12": {
+  "layers": [
+   {
+    "svg": "s12_sa.svg",
+    "on_word": "south",
+    "bob": 4
+   },
+   {
+    "svg": "s12_frog.svg",
+    "bob": 4,
+    "period": 3.0,
+    "blink": "s12_frog_blink.svg"
+   },
+   {
+    "svg": "s12_clip.svg",
+    "on_word": "paper",
+    "bob": 3
+   },
+   {
+    "svg": "s12_year.svg",
+    "on_word": "2017",
+    "bob": 5
+   },
+   {
+    "svg": "s12_glow.svg",
+    "on_word": "glowed",
+    "bob": 4,
+    "period": 3.0,
+    "anchor": [
+     0.6927083333333334,
+     0.62
+    ]
+   },
+   {
+    "svg": "s12_first.svg",
+    "on_word": "first",
+    "bob": 4,
+    "phase": 1
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s13": {
+  "layers": [
+   {
+    "svg": "s13_new.svg",
+    "on_word": "november",
+    "bob": 4
+   },
+   {
+    "svg": "s13_pc.svg",
+    "bob": 3,
+    "period": 3.4,
+    "blink": "s13_pc_blink.svg"
+   },
+   {
+    "svg": "s13_shy.svg",
+    "on_word": "shy",
+    "bob": 4
+   },
+   {
+    "svg": "s13_trees.svg",
+    "on_word": "lives",
+    "bob": 4,
+    "phase": 0.5
+   },
+   {
+    "svg": "s13_night.svg",
+    "on_word": "comes",
+    "bob": 4,
+    "phase": 1
+   },
+   {
+    "svg": "s13_mex.svg",
+    "on_word": "mexico",
+    "bob": 4
+   },
+   {
+    "svg": "s13_idea.svg",
+    "on_word": "idea",
+    "bob": 6
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s14": {
+  "layers": [
+   {
+    "svg": "s14_pc.svg",
+    "bob": 3,
+    "period": 3.4,
+    "blink": "s14_pc_blink.svg"
+   },
+   {
+    "svg": "s14_every.svg",
+    "on_word": "every",
+    "bob": 4
+   },
+   {
+    "svg": "s14_head.svg",
+    "on_word": "heads",
+    "bob": 4
+   },
+   {
+    "svg": "s14_quills.svg",
+    "on_word": "quills",
+    "bob": 3,
+    "phase": 1
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s15": {
+  "layers": [
+   {
+    "svg": "s15_walk.svg",
+    "on_word": "night",
+    "bob": 4
+   },
+   {
+    "svg": "s15_beam.svg",
+    "on_word": "flashlight",
+    "bob": 2,
+    "period": 4
+   },
+   {
+    "svg": "s15_p1.svg",
+    "on_word": "glowing",
+    "bob": 3
+   },
+   {
+    "svg": "s15_p2.svg",
+    "on_word": "glowing",
+    "delay": 0.3,
+    "bob": 3,
+    "phase": 0.8
+   },
+   {
+    "svg": "s15_p3.svg",
+    "on_word": "glowing",
+    "delay": 0.6,
+    "bob": 3,
+    "phase": 1.6
+   },
+   {
+    "svg": "s15_feet.svg",
+    "on_word": "treetops",
+    "bob": 4
+   },
+   {
+    "svg": "s15_20.svg",
+    "on_word": "twenty",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s16": {
+  "layers": [
+   {
+    "svg": "s16_q.svg",
+    "pulse": 0.05,
+    "pulse_period": 1.6,
+    "anchor": [
+     0.5,
+     0.42
+    ]
+   },
+   {
+    "svg": "s16_know.svg",
+    "on_word": "know",
+    "bob": 4
+   },
+   {
+    "svg": "s16_see.svg",
+    "on_word": "spot",
+    "bob": 5
+   },
+   {
+    "svg": "s16_hide.svg",
+    "on_word": "hide",
+    "bob": 5,
+    "phase": 1
+   },
+   {
+    "svg": "s16_nojob.svg",
+    "on_word": "job",
+    "bob": 4,
+    "phase": 0.5
+   },
+   {
+    "svg": "s16_zoomy.svg",
+    "on_word": "kid",
+    "bob": 10,
+    "period": 2.4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s18": {
+  "layers": [
+   {
+    "svg": "s18_i1.svg",
+    "on_word": "squirrel",
+    "bob": 5,
+    "period": 3.0,
+    "phase": 0.0
+   },
+   {
+    "svg": "s18_i2.svg",
+    "on_word": "platypus",
+    "bob": 5,
+    "period": 3.0,
+    "phase": 0.4
+   },
+   {
+    "svg": "s18_i3.svg",
+    "on_word": "puffin",
+    "bob": 5,
+    "period": 3.0,
+    "phase": 0.8
+   },
+   {
+    "svg": "s18_i4.svg",
+    "on_word": "frog",
+    "bob": 5,
+    "period": 3.0,
+    "phase": 1.2000000000000002
+   },
+   {
+    "svg": "s18_i5.svg",
+    "on_word": "porcupine",
+    "bob": 5,
+    "period": 3.0,
+    "phase": 1.6
+   },
+   {
+    "svg": "s18_title.svg",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s19": {
+  "layers": [
+   {
+    "svg": "s19_a.svg",
+    "bob": 4
+   },
+   {
+    "svg": "s19_b.svg",
+    "bob": 4,
+    "phase": 0.6
+   },
+   {
+    "svg": "s19_c.svg",
+    "bob": 4,
+    "phase": 1.2
+   },
+   {
+    "svg": "s19_d.svg",
+    "bob": 4,
+    "phase": 1.8
+   },
+   {
+    "svg": "s19_e.svg",
+    "bob": 4,
+    "phase": 2.4
+   },
+   {
+    "svg": "s19_zoomy.svg",
+    "move": [
+     300,
+     -60
+    ],
+    "bob": 8,
+    "period": 2.6
+   },
+   {
+    "svg": "s19_right.svg",
+    "on_word": "hiding",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ }
+}

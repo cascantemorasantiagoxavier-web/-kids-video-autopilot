@@ -97,3 +97,23 @@ numbers decide after the first 5 published videos.
   mars_globe, and a "mars" tone for moon_ground/crater_pro/space_sky. Formats tried so far: fun_facts, quiz, how_it_works,
   guess_the_animal, what_if, countdown. Rule kept: a quiz picture never shows the answer; the thumbnail text and picture must tell
   one true story together. Week plan (yt-plan): Geminids on Dec 11-13 (peak night Dec 13-14); winter solstice near Dec 21.
+- 2026-12-09 (Wednesday): still no data/stats.json (last Stats run 2026-12-08 19:05 UTC: "YouTube not connected yet"; YT_CLIENT_ID,
+  YT_CLIENT_SECRET and YT_REFRESH_TOKEN still missing), so no numbers and still too early for learnings; six videos are produced and
+  waiting. The one fix stays "connect YouTube". Planned "This Squirrel Glows PINK! 5 Animals That Glow Under UV Light" - a seventh format,
+  story: a true glow-detective story (Jon Martin's UV flashlight at a Wisconsin bird feeder, how a black light and fluorescence work and
+  why a firefly is different, the museum hunt and the blue-green platypus, the puffin's glowing bill ridges and tiny sunglasses, the
+  first glowing frog, and the Mexican hairy dwarf porcupine with yellow-glowing hands and feet), then the honest beat: nobody knows yet why
+  they glow. Timely: the porcupine study made the news on Nov 25-30, 2026. 3 quizzes and a would-you-rather. Hook 76, chosen over two
+  84-scoring options because it sounds natural read aloud; title 100, thumbnail "HIDDEN COLORS". 19 sources (National Geographic x4,
+  Smithsonian x3, NASA, Britannica x3, Britannica Kids, NG Education, AMNH, University of Nottingham, Audubon, EurekAlert/Pensoft,
+  IFLScience, Sci.News). ECC agent-evaluator (independent agent) graded hook/clarity/facts/art/packaging 4/4/3/3/4, then 5/5/4/4/5 after
+  fixes; it caught a quiz picture (q1) whose dark squirrel hinted the answer, the Short dating the porcupine glow to 2026 (first seen in
+  2024; only the paper and news are 2026), "wild" porcupines (not in the sources), "135 skins... all but one" reading as 134 of 135,
+  labels inside the camera's pan/zoom crop, s03 repeating s01's layout, and a thumbnail/description that gave away the q2 answer. New
+  tool: tools/cropcheck.py checks every layer against the real camera moves (it also flags 4 layers in 2026-12-08's plan). New svgkit
+  pieces (GLOW WORLD): squirrel_pro (flying/gray/fox/red, sit/glide, day/uv/dim/silhouette), platypus_pro, puffin_pro (sunglasses),
+  tree_frog_pro, dwarf_porcupine_pro (feet_glow), uv_flashlight_pro, uv_beam, firefly_pro, bumblebee_pro, night_forest_pro,
+  bird_feeder_pro, specimen_cabinet_pro, neon(). Formats tried so far: fun_facts, quiz, how_it_works, guess_the_animal, what_if,
+  countdown, story (still untried: would_you_rather, riddles). Rules kept: a quiz picture never shows the answer, and neither does the
+  thumbnail or description; date a discovery by when it happened, the news by when it was published. Week plan (yt-plan): Geminids on
+  Dec 11-13 (peak night Dec 13-14); winter solstice near Dec 21.
