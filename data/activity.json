@@ -398,5 +398,15 @@
   "at": "2026-12-09T11:18:36Z",
   "level": "info",
   "message": "2026-12-09: video produced (416s, -13.9 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-09T11:18:37Z",
+  "level": "warning",
+  "message": "2026-12-09: video is ready but YouTube is not connected yet (add the YT_* secrets)"
+ },
+ {
+  "at": "2026-12-09T11:18:37Z",
+  "level": "notify",
+  "message": "Video ready - YouTube not connected - This Squirrel Glows PINK! 5 Animals That Glow Under UV Light is rendered and waiting."
  }
 ]
