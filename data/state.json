@@ -378,11 +378,34 @@
    "short_duration": 34.4,
    "produced_at": "2026-12-08T11:09:10Z",
    "waiting_youtube": true
+  },
+  "2026-12-09": {
+   "date": "2026-12-09",
+   "status": "planned",
+   "attempts": {},
+   "errors": [],
+   "events": [
+    {
+     "at": "2026-12-09T10:54:45Z",
+     "status": "planned"
+    }
+   ],
+   "plan_hash": "414d43bc713b",
+   "plan_qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "estimated_seconds": 404,
+    "words": 1009
+   },
+   "topic": "Animals that glow under UV light, told as a true glow-detective story: the flying squirrel that glowed pink at a Wisconsin bird feeder, how a UV flashlight and fluorescence work (and how a firefly is different), the museum hunt and the blue-green platypus, a puffin's glowing bill ridges (and tiny sunglasses), the first glowing frog, and the brand-new (Nov 2026) Mexican hairy dwarf porcupine with yellow-glowing hands and feet; why they glow is still a mystery",
+   "title": "This Squirrel Glows PINK! 5 Animals That Glow Under UV Light",
+   "format": "story"
   }
  },
  "system": {
   "last_tick": "2026-12-09T10:54:43Z",
   "youtube_connected": false
  },
- "updated": "2026-12-09T10:54:43Z"
+ "updated": "2026-12-09T10:54:45Z"
 }

@@ -378,5 +378,10 @@
   "at": "2026-12-08T19:05:40Z",
   "level": "info",
   "message": "stats: YouTube not connected yet"
+ },
+ {
+  "at": "2026-12-09T10:54:45Z",
+  "level": "info",
+  "message": "2026-12-09: plan approved by QA - \"This Squirrel Glows PINK! 5 Animals That Glow Under UV Light\" (~404s)"
  }
 ]
