@@ -448,5 +448,10 @@
   "at": "2026-12-10T11:13:59Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - Geminid Meteor Shower for Kids: 5 Shooting Star Riddles is rendered and waiting."
+ },
+ {
+  "at": "2026-12-10T23:34:18Z",
+  "level": "info",
+  "message": "stats: YouTube not connected yet"
  }
 ]
