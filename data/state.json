@@ -431,7 +431,7 @@
   },
   "2026-12-10": {
    "date": "2026-12-10",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 1
    },
@@ -444,6 +444,10 @@
     {
      "at": "2026-12-10T10:50:54Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-10T11:13:58Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "b8c9b1aedc53",
@@ -456,12 +460,27 @@
    },
    "topic": "The Geminid meteor shower as five shooting-star riddles: a shooting star is a tiny space rock that makes the air glow (22 miles a second, more than 30 miles up, colours like fireworks, meteoroid/meteor/meteorite); the Geminids come from the rocky asteroid Phaethon, not a comet; they seem to fly out of Gemini, the Twins (Castor and Pollux); in 2026 a thin crescent Moon sets early on the best night (Sun Dec 13 into Mon Dec 14); your eyes need 20-30 minutes in the dark; how to watch with a grown-up",
    "title": "Geminid Meteor Shower for Kids: 5 Shooting Star Riddles",
-   "format": "riddles"
+   "format": "riddles",
+   "release": "day-2026-12-10",
+   "duration": 460.5,
+   "chapters": [
+    "0:00 Riddle 1: what is a shooting star?",
+    "1:59 Riddle 2: where do they come from?",
+    "3:21 Riddle 3: why are they called Geminids?",
+    "4:32 Riddle 4: what can hide them?",
+    "5:39 Riddle 5: how to watch",
+    "6:41 Would you rather + all five answers"
+   ],
+   "loudness": -14.0,
+   "render_seconds": 936,
+   "has_short": true,
+   "short_duration": 37.4,
+   "produced_at": "2026-12-10T11:13:58Z"
   }
  },
  "system": {
   "last_tick": "2026-12-10T10:50:51Z",
   "youtube_connected": false
  },
- "updated": "2026-12-10T10:50:54Z"
+ "updated": "2026-12-10T11:13:58Z"
 }
