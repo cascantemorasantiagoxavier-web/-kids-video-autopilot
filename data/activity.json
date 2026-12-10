@@ -438,5 +438,15 @@
   "at": "2026-12-10T11:13:58Z",
   "level": "info",
   "message": "2026-12-10: video produced (460s, -14.0 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-10T11:13:59Z",
+  "level": "warning",
+  "message": "2026-12-10: video is ready but YouTube is not connected yet (add the YT_* secrets)"
+ },
+ {
+  "at": "2026-12-10T11:13:59Z",
+  "level": "notify",
+  "message": "Video ready - YouTube not connected - Geminid Meteor Shower for Kids: 5 Shooting Star Riddles is rendered and waiting."
  }
 ]
