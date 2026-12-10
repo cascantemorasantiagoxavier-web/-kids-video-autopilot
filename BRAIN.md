@@ -141,7 +141,12 @@ curl, tun; palettes moss, amber, rose, mint, frozen, dry, silhouette), `tardigra
 glide; palettes day, uv = glowing pink, dim = a squirrel that does not glow under UV, silhouette), `platypus_pro` (walk/swim),
 `puffin_pro` (optional tiny sunglasses), `tree_frog_pro`, `dwarf_porcupine_pro` (sit/climb, `feet_glow`), each with a "uv" glowing palette,
 plus `uv_flashlight_pro` + `uv_beam`, `firefly_pro`, `bumblebee_pro`, `night_forest_pro` (night/uv/dusk), `bird_feeder_pro`,
-`specimen_cabinet_pro` and `neon()` (a fluorescent glow around any fragment). Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
+`specimen_cabinet_pro` and `neon()` (a fluorescent glow around any fragment), and (night sky, plans/2026-12-10) `meteor_pro` (a shooting
+star in 6 colours, optional face), `meteor_shower` (meteors fanning out from one radiant), `asteroid_pro` (craters, a trail of rocky bits,
+a faint tail, a "?" silhouette), `comet_pro`, `constellation_pro` + `gemini_pro`/`gemini_xy` (Gemini from real star positions),
+`crescent_moon_pro` (sleepy face, nightcap), `clock_pro` (minutes wedge), `telescope_pro`, `airplane_pro`, `firework_pro`, `spacecraft_pro`
+(space telescope or probe), `blanket_pro`, and winter clothes for `astronaut_pro(helmet=False, hat=, scarf=, mittens=)` plus `adult=True`
+for a grown-up. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
 
 **Living pictures (engine/anim.py):** draw the background as the scene `svg` and every character,
 bubble and label as a transparent layer (`layer_doc`) listed in the scene's `layers`. Each layer

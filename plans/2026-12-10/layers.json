@@ -1,0 +1,805 @@
+{
+ "s01": {
+  "layers": [
+   {
+    "svg": "s01_m1.svg",
+    "on_word": "seen",
+    "twinkle": 0.15,
+    "phase": 0.0,
+    "move": [
+     55.63103127400724,
+     22.47639560495472
+    ]
+   },
+   {
+    "svg": "s01_m2.svg",
+    "on_word": "december",
+    "twinkle": 0.15,
+    "phase": 0.3,
+    "move": [
+     45.96266658713868,
+     38.56725658119235
+    ]
+   },
+   {
+    "svg": "s01_m3.svg",
+    "on_word": "50",
+    "twinkle": 0.15,
+    "phase": 0.6,
+    "move": [
+     59.088465180732484,
+     10.418890660015819
+    ]
+   },
+   {
+    "svg": "s01_m4.svg",
+    "on_word": "shooting",
+    "twinkle": 0.15,
+    "phase": 0.8999999999999999,
+    "move": [
+     52.97685557153562,
+     28.168293767153447
+    ]
+   },
+   {
+    "svg": "s01_m5.svg",
+    "on_word": "wish",
+    "twinkle": 0.15,
+    "phase": 1.2,
+    "move": [
+     58.21774357655979,
+     14.515313735980063
+    ]
+   },
+   {
+    "svg": "s01_kb.svg",
+    "bob": 3,
+    "period": 3.6,
+    "blink": "s01_kb_blink.svg"
+   },
+   {
+    "svg": "s01_ka.svg",
+    "bob": 2,
+    "period": 4.0,
+    "phase": 1.1,
+    "blink": "s01_ka_blink.svg"
+   },
+   {
+    "svg": "s01_50.svg",
+    "on_word": "50",
+    "delay": 0.4,
+    "bob": 4
+   },
+   {
+    "svg": "s01_zoomy.svg",
+    "bob": 10,
+    "period": 2.8,
+    "sway": 2,
+    "blink": "s01_zoomy_blink.svg"
+   },
+   {
+    "svg": "s01_riddle.svg",
+    "on_word": "riddle",
+    "bob": 5
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s02": {
+  "layers": [
+   {
+    "svg": "s02_drift.svg",
+    "move": [
+     140,
+     30
+    ],
+    "bob": 6,
+    "period": 4.5
+   },
+   {
+    "svg": "s02_name.svg",
+    "on_word": "meteoroids",
+    "bob": 4
+   },
+   {
+    "svg": "s02_pea.svg",
+    "on_word": "pea",
+    "bob": 4
+   },
+   {
+    "svg": "s02_sand.svg",
+    "on_word": "sand",
+    "bob": 4,
+    "phase": 1
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s03": {
+  "layers": [
+   {
+    "svg": "s03_rock.svg",
+    "move": [
+     260,
+     120
+    ],
+    "bob": 4
+   },
+   {
+    "svg": "s03_fast.svg",
+    "on_word": "22",
+    "bob": 4
+   },
+   {
+    "svg": "s03_car.svg",
+    "on_word": "car",
+    "bob": 3
+   },
+   {
+    "svg": "s03_streak.svg",
+    "on_word": "squishes",
+    "bob": 3
+   },
+   {
+    "svg": "s03_hot.svg",
+    "on_word": "hot",
+    "bob": 4,
+    "phase": 1
+   },
+   {
+    "svg": "s03_whoosh.svg",
+    "on_word": "whoosh",
+    "bob": 5
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s04": {
+  "layers": [
+   {
+    "svg": "s04_up.svg",
+    "on_word": "30",
+    "bob": 3
+   },
+   {
+    "svg": "s04_plane.svg",
+    "on_word": "airplanes",
+    "bob": 6,
+    "period": 3.0
+   },
+   {
+    "svg": "s04_c1.svg",
+    "on_word": "white",
+    "twinkle": 0.12,
+    "phase": 0.0
+   },
+   {
+    "svg": "s04_c2.svg",
+    "on_word": "yellow",
+    "twinkle": 0.12,
+    "phase": 0.4
+   },
+   {
+    "svg": "s04_c3.svg",
+    "on_word": "green",
+    "twinkle": 0.12,
+    "phase": 0.8
+   },
+   {
+    "svg": "s04_c4.svg",
+    "on_word": "red",
+    "twinkle": 0.12,
+    "phase": 1.2000000000000002
+   },
+   {
+    "svg": "s04_c5.svg",
+    "on_word": "blue",
+    "twinkle": 0.12,
+    "phase": 1.6
+   },
+   {
+    "svg": "s04_fw.svg",
+    "on_word": "fireworks",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s05": {
+  "layers": [
+   {
+    "svg": "s05_t1.svg",
+    "on_word": "space",
+    "bob": 3
+   },
+   {
+    "svg": "s05_t2.svg",
+    "on_word": "sky",
+    "bob": 3,
+    "phase": 1
+   },
+   {
+    "svg": "s05_q.svg",
+    "on_word": "name",
+    "bob": 5,
+    "fade": [
+     1,
+     0,
+     0.66,
+     0.72
+    ]
+   },
+   {
+    "svg": "s05_t3.svg",
+    "on_word": "meteorite",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s06": {
+  "layers": [
+   {
+    "svg": "s06_mys.svg",
+    "bob": 4,
+    "period": 3.4
+   },
+   {
+    "svg": "s06_wide.svg",
+    "on_word": "wide",
+    "bob": 4
+   },
+   {
+    "svg": "s06_merc.svg",
+    "on_word": "mercury",
+    "bob": 3
+   },
+   {
+    "svg": "s06_closer.svg",
+    "on_word": "closer",
+    "delay": 0.3,
+    "bob": 3,
+    "phase": 1
+   },
+   {
+    "svg": "s06_trail.svg",
+    "on_word": "trail",
+    "bob": 4,
+    "phase": 0.5
+   },
+   {
+    "svg": "s06_earth.svg",
+    "on_word": "december",
+    "bob": 4,
+    "blink": "s06_earth_blink.svg"
+   },
+   {
+    "svg": "s06_dec.svg",
+    "on_word": "december",
+    "delay": 0.3,
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s07": {
+  "layers": [
+   {
+    "svg": "s07_most.svg",
+    "on_word": "comets",
+    "bob": 3
+   },
+   {
+    "svg": "s07_ph.svg",
+    "on_word": "rock",
+    "bob": 6,
+    "period": 3.6,
+    "blink": "s07_ph_blink.svg"
+   },
+   {
+    "svg": "s07_name.svg",
+    "on_word": "rock",
+    "delay": 0.3,
+    "bob": 3
+   },
+   {
+    "svg": "s07_walk.svg",
+    "on_word": "walking",
+    "move": [
+     120,
+     -10
+    ]
+   },
+   {
+    "svg": "s07_hour.svg",
+    "on_word": "hour",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s08": {
+  "layers": [
+   {
+    "svg": "s08_earth.svg",
+    "move": [
+     -90,
+     20
+    ],
+    "bob": 3,
+    "blink": "s08_earth_blink.svg"
+   },
+   {
+    "svg": "s08_dec.svg",
+    "on_word": "december",
+    "bob": 3
+   },
+   {
+    "svg": "s08_meteors.svg",
+    "on_word": "geminids",
+    "twinkle": 0.2
+   },
+   {
+    "svg": "s08_scope.svg",
+    "on_word": "telescope",
+    "bob": 6,
+    "period": 3.8
+   },
+   {
+    "svg": "s08_1983.svg",
+    "on_word": "1983",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s09": {
+  "layers": [
+   {
+    "svg": "s09_ph.svg",
+    "bob": 5,
+    "blink": "s09_ph_blink.svg"
+   },
+   {
+    "svg": "s09_glow.svg",
+    "on_word": "brighter",
+    "bob": 5
+   },
+   {
+    "svg": "s09_tail.svg",
+    "on_word": "tail",
+    "bob": 3
+   },
+   {
+    "svg": "s09_rc.svg",
+    "on_word": "rock",
+    "bob": 4
+   },
+   {
+    "svg": "s09_probe.svg",
+    "on_word": "japan",
+    "move": [
+     -90,
+     20
+    ],
+    "bob": 6,
+    "period": 3.4
+   },
+   {
+    "svg": "s09_2028.svg",
+    "on_word": "2028",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s10": {
+  "layers": [
+   {
+    "svg": "s10_lines.svg",
+    "on_word": "group",
+    "bob": 2
+   },
+   {
+    "svg": "s10_twins.svg",
+    "on_word": "twins",
+    "bob": 4
+   },
+   {
+    "svg": "s10_white.svg",
+    "on_word": "white",
+    "pulse": 0.08,
+    "pulse_period": 1.6
+   },
+   {
+    "svg": "s10_gold.svg",
+    "on_word": "golden",
+    "pulse": 0.08,
+    "pulse_period": 1.6,
+    "phase": 0.5
+   },
+   {
+    "svg": "s10_fly.svg",
+    "on_word": "fly",
+    "twinkle": 0.15
+   },
+   {
+    "svg": "s10_q.svg",
+    "on_word": "riddle",
+    "bob": 5
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s11": {
+  "layers": [
+   {
+    "svg": "s11_gem.svg",
+    "bob": 3,
+    "period": 3.8,
+    "blink": "s11_gem_blink.svg"
+   },
+   {
+    "svg": "s11_title.svg",
+    "on_word": "gemini's",
+    "bob": 4
+   },
+   {
+    "svg": "s11_story.svg",
+    "on_word": "story",
+    "bob": 3
+   },
+   {
+    "svg": "s11_fly.svg",
+    "on_word": "start",
+    "twinkle": 0.15
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s12": {
+  "layers": [
+   {
+    "svg": "s12_far.svg",
+    "on_word": "farther",
+    "bob": 3
+   },
+   {
+    "svg": "s12_snow.svg",
+    "on_word": "snow",
+    "bob": 4
+   },
+   {
+    "svg": "s12_one.svg",
+    "on_word": "spot",
+    "bob": 4
+   },
+   {
+    "svg": "s12_earth.svg",
+    "on_word": "earth",
+    "bob": 4
+   }
+  ],
+  "ambient": []
+ },
+ "s13": {
+  "layers": [
+   {
+    "svg": "s13_bright.svg",
+    "on_word": "shine",
+    "bob": 4
+   },
+   {
+    "svg": "s13_faint.svg",
+    "on_word": "night",
+    "fade": [
+     1,
+     0.15,
+     0.35,
+     0.6
+    ]
+   },
+   {
+    "svg": "s13_hide.svg",
+    "on_word": "hide",
+    "bob": 3
+   },
+   {
+    "svg": "s13_sliver.svg",
+    "on_word": "sliver",
+    "bob": 4,
+    "phase": 1
+   },
+   {
+    "svg": "s13_bed.svg",
+    "on_word": "bed",
+    "bob": 5
+   },
+   {
+    "svg": "s13_q.svg",
+    "on_word": "riddle",
+    "bob": 5
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s14": {
+  "layers": [
+   {
+    "svg": "s14_cal.svg",
+    "on_word": "sunday",
+    "bob": 4
+   },
+   {
+    "svg": "s14_moon.svg",
+    "on_word": "moon",
+    "move": [
+     -30,
+     150
+    ],
+    "bob": 3
+   },
+   {
+    "svg": "s14_dark.svg",
+    "on_word": "dark",
+    "bob": 4
+   },
+   {
+    "svg": "s14_stars.svg",
+    "on_word": "dark",
+    "fade": [
+     0,
+     1,
+     0.45,
+     0.7
+    ]
+   },
+   {
+    "svg": "s14_south.svg",
+    "on_word": "equator",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s15": {
+  "layers": [
+   {
+    "svg": "s15_clock.svg",
+    "on_word": "50",
+    "bob": 4
+   },
+   {
+    "svg": "s15_min.svg",
+    "on_word": "minute",
+    "bob": 3
+   },
+   {
+    "svg": "s15_old.svg",
+    "on_word": "ago",
+    "bob": 3
+   },
+   {
+    "svg": "s15_new.svg",
+    "on_word": "perfect",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s16": {
+  "layers": [
+   {
+    "svg": "s16_kid.svg",
+    "bob": 2,
+    "period": 4.2,
+    "blink": "s16_kid_blink.svg"
+   },
+   {
+    "svg": "s16_more.svg",
+    "fade": [
+     0,
+     1,
+     0.2,
+     1.0
+    ]
+   },
+   {
+    "svg": "s16_two.svg",
+    "on_word": "two",
+    "bob": 4
+   },
+   {
+    "svg": "s16_clock.svg",
+    "on_word": "minutes",
+    "bob": 4
+   },
+   {
+    "svg": "s16_q.svg",
+    "on_word": "riddle",
+    "bob": 5
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s17": {
+  "layers": [
+   {
+    "svg": "s17_kid.svg",
+    "bob": 3,
+    "period": 4,
+    "blink": "s17_kid_blink.svg"
+   },
+   {
+    "svg": "s17_tab.svg",
+    "on_word": "screens",
+    "bob": 4
+   },
+   {
+    "svg": "s17_scope.svg",
+    "on_word": "telescope",
+    "bob": 3
+   },
+   {
+    "svg": "s17_eyes.svg",
+    "on_word": "eyes",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s18": {
+  "layers": [
+   {
+    "svg": "s18_adult.svg",
+    "bob": 2,
+    "period": 4.4,
+    "blink": "s18_adult_blink.svg"
+   },
+   {
+    "svg": "s18_kid.svg",
+    "bob": 2,
+    "period": 4.0,
+    "phase": 1
+   },
+   {
+    "svg": "s18_dark.svg",
+    "on_word": "dark",
+    "bob": 3
+   },
+   {
+    "svg": "s18_warm.svg",
+    "on_word": "warm",
+    "bob": 4
+   },
+   {
+    "svg": "s18_look.svg",
+    "on_word": "patch",
+    "bob": 3
+   },
+   {
+    "svg": "s18_time.svg",
+    "on_word": "midnight",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s19": {
+  "layers": [
+   {
+    "svg": "s19_1.svg",
+    "on_word": "rock",
+    "bob": 4,
+    "phase": 0.0
+   },
+   {
+    "svg": "s19_2.svg",
+    "on_word": "phaethon",
+    "bob": 4,
+    "phase": 0.5
+   },
+   {
+    "svg": "s19_3.svg",
+    "on_word": "twins",
+    "bob": 4,
+    "phase": 1.0
+   },
+   {
+    "svg": "s19_4.svg",
+    "on_word": "moon",
+    "bob": 4,
+    "phase": 1.5
+   },
+   {
+    "svg": "s19_5.svg",
+    "on_word": "eyes",
+    "bob": 4,
+    "phase": 2.0
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s20": {
+  "layers": [
+   {
+    "svg": "s20_met.svg",
+    "move": [
+     -110,
+     40
+    ],
+    "bob": 6,
+    "blink": "s20_met_blink.svg"
+   },
+   {
+    "svg": "s20_kb.svg",
+    "bob": 3
+   },
+   {
+    "svg": "s20_ka.svg",
+    "bob": 2,
+    "phase": 1,
+    "blink": "s20_ka_blink.svg"
+   },
+   {
+    "svg": "s20_look.svg",
+    "on_word": "look",
+    "bob": 4
+   },
+   {
+    "svg": "s20_rock.svg",
+    "on_word": "piece",
+    "bob": 4
+   },
+   {
+    "svg": "s20_zoomy.svg",
+    "bob": 10,
+    "period": 2.6
+   },
+   {
+    "svg": "s20_solved.svg",
+    "on_word": "solved",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ }
+}

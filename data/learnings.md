@@ -117,3 +117,23 @@ numbers decide after the first 5 published videos.
   countdown, story (still untried: would_you_rather, riddles). Rules kept: a quiz picture never shows the answer, and neither does the
   thumbnail or description; date a discovery by when it happened, the news by when it was published. Week plan (yt-plan): Geminids on
   Dec 11-13 (peak night Dec 13-14); winter solstice near Dec 21.
+- 2026-12-10 (Thursday): still no data/stats.json (last Stats run 2026-12-10 03:41 UTC: "YouTube not connected yet"; the YT_CLIENT_ID,
+  YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets are still missing), so no numbers and still too early for learnings; seven videos are produced and
+  waiting. The one fix stays "connect YouTube". Planned "Geminid Meteor Shower for Kids: 5 Shooting Star Riddles" - an eighth format,
+  riddles: five "What am I?" riddles, each with a 5-second quiz (a shooting star is a tiny space rock that makes the air glow; the Geminids
+  come from the rocky asteroid Phaethon, not a comet; they seem to fly out of Gemini, the Twins; in 2026 the thin crescent Moon goes to bed
+  early on the best night, Sunday Dec 13 into Monday; your eyes need 20-30 minutes in the dark), a bonus meteoroid/meteor/meteorite riddle,
+  how to watch with a grown-up, a would-you-rather and a recap. Timely: it publishes three days before the peak. Hook 86 ("You've never seen
+  a star fall..."), title 98 - a new title shape for the channel: search-led (the main query first) instead of curiosity-led, to compare
+  once stats exist; thumbnail "WHAT AM I?". 13 sources (NASA x4, Royal Museums Greenwich, EarthSky x2, Space.com, National Geographic,
+  Science News Explores, UCAR, JAXA, DLR). ECC agent-evaluator (independent agent) graded hook/clarity/facts/art/packaging 5/4/4/4/4, then
+  5/5/5/4/5 after fixes (its last art polish items were fixed too); it caught a chapter title and a description line that gave away quiz
+  answers, "it all happens more than 30 miles up" and "much of that color" (sources say most Geminids, and partly), the Short applying the
+  Geminid speed to all shooting stars, an analogy (snow and headlights) that stopped before its point, a "grown-up" drawn with kid
+  proportions, and a label "GEMINIDS: A ROCK!" (they come FROM a rock). New svgkit pieces (NIGHT SKY & METEORS): meteor_pro, meteor_shower,
+  asteroid_pro, comet_pro, constellation_pro + gemini_pro/gemini_xy, crescent_moon_pro, clock_pro, telescope_pro, airplane_pro,
+  firework_pro, spacecraft_pro, blanket_pro, and winter clothes + adult=True for astronaut_pro(helmet=False). Formats tried so far:
+  fun_facts, quiz, how_it_works, guess_the_animal, what_if, countdown, story, riddles (still untried: would_you_rather). Rules kept: chapter
+  titles and the description must not give away a quiz answer either (YouTube shows the chapter name in the player); a seated figure must
+  touch its blanket; vary the backdrop when many scenes share one setting. Week plan (yt-plan): winter solstice "why are days short" near
+  Dec 21; full Moon on Dec 23-24.

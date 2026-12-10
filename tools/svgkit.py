@@ -2288,11 +2288,13 @@ def _limb(points, w, fill, line, band=None):
 
 def astronaut_pro(x, y, s=1.0, pose="stand", face="happy", skin="tan", hair="brown", hair_style="short",
                   suit="#f4f6ff", accent="#ff5a6e", flip=False, look=(0, 0), shadow=True, visor="clear", antenna=True,
-                  helmet=True):
+                  helmet=True, hat=None, scarf=None, mittens=None, adult=False):
     """A cute kid astronaut in a puffy spacesuit with a big glass bubble helmet. (x, y) = between the boots on the ground.
     pose: stand, wave, jump (knees tucked, arms up), walk, point (arm forward), sit. face: any cute_face mood, or
     "shout" (an open mouth). hair_style: short, puffs, bob. visor: clear, or gold (a reflective visor, face hidden).
-    helmet=False: the same kid at home in cosy space pyjamas (no helmet, no backpack, bare hands; try suit="#9fd0ff")."""
+    helmet=False: the same kid at home in cosy space pyjamas (no helmet, no backpack, bare hands; try suit="#9fd0ff").
+    Winter clothes (helmet=False): suit = the coat colour, hat = a knit hat with a pompom, scarf, mittens (colours).
+    adult=True: grown-up proportions (longer legs, a smaller head), for a parent next to a kid."""
     line = "#5a6790"
     sk, skd = SKIN.get(skin, SKIN["tan"])
     hc = HAIR.get(hair, hair)
@@ -2324,7 +2326,11 @@ def astronaut_pro(x, y, s=1.0, pose="stand", face="happy", skin="tan", hair="bro
         bodyg += (f'<path d="M92 -318 L168 -478" stroke="{line}" stroke-width="9" stroke-linecap="round"/>'
                   f'<circle cx="171" cy="-486" r="15" fill="{accent}" stroke="{line}" stroke-width="7"/>'
                   f'<circle cx="166" cy="-491" r="5" fill="#ffffff" opacity="0.8"/>')
-    # legs and boots
+    # legs and boots (a grown-up gets longer legs; everything above the hips is lifted to match)
+    lift = 80 if adult else 0
+    if adult:
+        P = dict(P, lh=[(px, py * (150 + lift) / 150) for px, py in P["lh"]], rh=[(px, py * (150 + lift) / 150) for px, py in P["rh"]])
+    legs_g, bodyg = bodyg, ""
     for leg in (P["lh"], P["rh"]):
         bodyg += _limb(leg, 66, f"url(#{sg})", line, band=accent)
         bx, by = leg[-1]
@@ -2332,26 +2338,41 @@ def astronaut_pro(x, y, s=1.0, pose="stand", face="happy", skin="tan", hair="bro
         bodyg += (f'<path d="M{bx - 42:.0f} {by + 18:.0f} C {bx - 44:.0f} {by - 20:.0f}, {bx + 40:.0f} {by - 24:.0f}, {bx + 44 + dirx * 10:.0f} {by + 10:.0f} '
                   f'C {bx + 46 + dirx * 10:.0f} {by + 26:.0f}, {bx - 40:.0f} {by + 30:.0f}, {bx - 42:.0f} {by + 18:.0f} Z" fill="#7d86a8" stroke="{line}" stroke-width="8"/>'
                   f'<path d="M{bx - 30:.0f} {by + 2:.0f} q 30 -12 60 -2" stroke="#ffffff" stroke-width="6" fill="none" opacity="0.5" stroke-linecap="round"/>')
+    legs_g, bodyg = legs_g + bodyg, ""
     # torso
     bodyg += (f'<path d="M-100 -300 C -110 -230, -100 -165, -80 -140 L80 -140 C 100 -165, 110 -230, 100 -300 C 60 -322, -60 -322, -100 -300 Z" '
               f'fill="url(#{sg})" stroke="{line}" stroke-width="9" stroke-linejoin="round"/>'
-              f'<path d="M-86 -150 H86" stroke="{accent}" stroke-width="16"/>'
-              f'<rect x="-48" y="-262" width="96" height="62" rx="14" fill="#e7ebfa" stroke="{line}" stroke-width="7"/>'
-              f'<circle cx="-24" cy="-231" r="10" fill="#ff5a6e"/><circle cx="2" cy="-231" r="10" fill="#ffd23f"/><circle cx="26" cy="-231" r="10" fill="#38c8ff"/>'
-              f'<path d="M-82 -290 C -70 -240, -72 -200, -66 -170" stroke="#ffffff" stroke-width="12" fill="none" opacity="0.6" stroke-linecap="round"/>')
+              f'<path d="M-86 -150 H86" stroke="{accent}" stroke-width="16"/>')
+    if not helmet and (hat or scarf):
+        bodyg += (f'<path d="M0 -296 V-146" stroke="{_shade(suit, -0.45)}" stroke-width="7"/>'
+                  + "".join(f'<path d="M-8 {yy} H8" stroke="{_shade(suit, -0.45)}" stroke-width="4"/>' for yy in range(-280, -150, 18))
+                  + f'<path d="M-74 -200 Q -50 -190 -26 -200 M26 -200 Q 50 -190 74 -200" stroke="{_shade(suit, -0.45)}" stroke-width="6" fill="none" stroke-linecap="round"/>')
+    else:
+        bodyg += (f'<rect x="-48" y="-262" width="96" height="62" rx="14" fill="#e7ebfa" stroke="{line}" stroke-width="7"/>'
+              f'<circle cx="-24" cy="-231" r="10" fill="#ff5a6e"/><circle cx="2" cy="-231" r="10" fill="#ffd23f"/><circle cx="26" cy="-231" r="10" fill="#38c8ff"/>')
+    bodyg += (f'<path d="M-82 -290 C -70 -240, -72 -200, -66 -170" stroke="#ffffff" stroke-width="12" fill="none" opacity="0.6" stroke-linecap="round"/>')
     # arms and gloves
     for arm in (P["la"], P["ra"]):
         bodyg += _limb(arm, 54, f"url(#{sg})", line, band=accent)
         hx, hy = arm[-1]
-        bodyg += (f'<circle cx="{hx:.0f}" cy="{hy:.0f}" r="{31 if helmet else 27}" fill="{accent if helmet else sk}" stroke="{line if helmet else skd}" stroke-width="8"/>'
+        hf, hl = (accent, line) if helmet else ((mittens, _shade(mittens, -0.5)) if mittens else (sk, skd))
+        bodyg += (f'<circle cx="{hx:.0f}" cy="{hy:.0f}" r="{31 if (helmet or mittens) else 27}" fill="{hf}" stroke="{hl}" stroke-width="8"/>'
                   f'<circle cx="{hx - 9:.0f}" cy="{hy - 10:.0f}" r="9" fill="#ffffff" opacity="0.55"/>')
     # helmet collar (or, without a helmet, a neck and a pyjama collar)
     if helmet:
         bodyg += (f'<ellipse cx="0" cy="-312" rx="96" ry="30" fill="{_shade(suit, -0.12)}" stroke="{line}" stroke-width="9"/>'
                   f'<ellipse cx="0" cy="-318" rx="78" ry="18" fill="{accent}" opacity="0.85"/>')
     else:
-        bodyg += (f'<rect x="-30" y="-372" width="60" height="70" rx="20" fill="{skd}"/>'
-                  f'<path d="M-60 -312 Q 0 -280 60 -312 L40 -296 Q 0 -276 -40 -296 Z" fill="{accent}" stroke="{line}" stroke-width="6"/>')
+        bodyg += f'<rect x="-30" y="-372" width="60" height="70" rx="20" fill="{skd}"/>'
+        if scarf:
+            sl = _shade(scarf, -0.5)
+            bodyg += (f'<path d="M30 -318 L70 -200 L30 -192 L4 -300 Z" fill="{scarf}" stroke="{sl}" stroke-width="6" stroke-linejoin="round"/>'
+                      f'<path d="M44 -262 L16 -256 M56 -228 L26 -222" stroke="#ffffff" stroke-width="8" opacity="0.6"/>'
+                      f'<path d="M-80 -330 Q 0 -296 80 -330 L76 -296 Q 0 -262 -76 -296 Z" fill="{scarf}" stroke="{sl}" stroke-width="6" stroke-linejoin="round"/>'
+                      f'<path d="M-60 -310 Q 0 -284 60 -310" stroke="#ffffff" stroke-width="8" fill="none" opacity="0.5"/>'
+                      + "".join(f'<path d="M{fx_} -192 v18" stroke="{scarf}" stroke-width="6" stroke-linecap="round"/>' for fx_ in (36, 50, 64)))
+        else:
+            bodyg += f'<path d="M-60 -312 Q 0 -280 60 -312 L40 -296 Q 0 -276 -40 -296 Z" fill="{accent}" stroke="{line}" stroke-width="6"/>'
     # head inside the helmet
     hcy = -430
     head = ""
@@ -2380,12 +2401,25 @@ def astronaut_pro(x, y, s=1.0, pose="stand", face="happy", skin="tan", hair="bro
         head += cute_face(0, hcy + 4, 0.9, mood, line="#3a2440", iris="#6a4a2a", look=look, eye_gap=32, eye_r=19, mouth_y=36)
         if face == "shout":
             head += f'<ellipse cx="0" cy="{hcy + 50}" rx="16" ry="20" fill="#c2335e" stroke="#3a2440" stroke-width="5"/>'
+        if hat and not helmet:
+            hl_ = _shade(hat, -0.5)
+            hg_, hgdef = radial([(0, _shade(hat, 0.4), 1), (0.6, hat, 1), (1, _shade(hat, -0.25), 1)], cx=0.35, cy=0.3, r=0.85)
+            head += (hgdef + f'<path d="M-94 {hcy - 22} C -100 {hcy - 128}, 100 {hcy - 128}, 94 {hcy - 22} Z" fill="url(#{hg_})" stroke="{hl_}" stroke-width="7" stroke-linejoin="round"/>'
+                     + "".join(f'<path d="M{k_ * 26} {hcy - 34} C {k_ * 24} {hcy - 70}, {k_ * 20} {hcy - 96}, {k_ * 14} {hcy - 112}" stroke="{hl_}" stroke-width="4" fill="none" opacity="0.35"/>' for k_ in range(-3, 4))
+                     + f'<rect x="-100" y="{hcy - 46}" width="200" height="44" rx="22" fill="{_shade(hat, -0.12)}" stroke="{hl_}" stroke-width="7"/>'
+                     + "".join(f'<path d="M{xx} {hcy - 40} v32" stroke="{hl_}" stroke-width="4" opacity="0.45" stroke-linecap="round"/>' for xx in range(-80, 90, 20))
+                     + f'<path d="M{-60} {hcy - 104} C -30 {hcy - 118}, 10 {hcy - 120}, 30 {hcy - 112}" stroke="#ffffff" stroke-width="9" fill="none" opacity="0.35" stroke-linecap="round"/>'
+                     + f'<path d="{fluffy([(math.cos(k_ * 0.785) * 30, hcy - 128 + math.sin(k_ * 0.785) * 30) for k_ in range(8)], 0.35)}" fill="#ffffff" stroke="{_shade("#ffffff", -0.3)}" stroke-width="5"/>')
     glass = (f'<circle cx="0" cy="{hcy}" r="124" fill="url(#{hg})" stroke="{line}" stroke-width="10"/>'
               f'<path d="M-92 {hcy - 30} A 100 100 0 0 1 -30 {hcy - 98}" stroke="#ffffff" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.85"/>'
               f'<circle cx="-14" cy="{hcy - 104}" r="8" fill="#ffffff" opacity="0.9"/>'
               f'<path d="M70 {hcy + 70} A 100 100 0 0 0 104 {hcy + 20}" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.45"/>') if helmet else ""
     sx = -s if flip else s
-    return out + f'<g transform="translate({x} {y}) scale({sx} {s})">{shade}<g transform="rotate({P["body"]})">{bodyg}{head}{glass}</g></g>'
+    if adult:
+        head = f'<g transform="translate(0 -330) scale(0.8) translate(0 330)">{head}{glass}</g>'
+        glass = ""
+    upper = f'<g transform="translate(0 {-lift})">{bodyg}{head}{glass}</g>' if lift else bodyg + head + glass
+    return out + f'<g transform="translate({x} {y}) scale({sx} {s})">{shade}<g transform="rotate({P["body"]})">{legs_g}{upper}</g></g>'
 
 
 def boot_print(x, y, s=1.0, rot=0, tone="gray"):
@@ -3689,3 +3723,372 @@ def specimen_cabinet_pro(x, y, s=1.0, cols=3, rows=4, open_row=2, inside="", woo
           f'<rect x="{ox - 190}" y="{oy + 96}" width="380" height="34" rx="6" fill="{wood}" stroke="{line}" stroke-width="6"/>'
           f'<rect x="{ox - 30}" y="{oy + 104}" width="60" height="16" rx="8" fill="#e8c46a" stroke="{line}" stroke-width="3"/>')
     return f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+# ================================================================ NIGHT SKY & METEORS (Dec 2026, Geminid shooting-star riddles video)
+# meteor_pro (a shooting star: glowing head and tapering tail in 6 colours, optional friendly face), meteor_shower (many
+# meteors fanning out from one radiant point), asteroid_pro (a lumpy glossy space rock with craters, an optional trail of
+# rocky bits, a faint tail, a "?" silhouette), comet_pro (an icy comet with a glowing coma, a dust tail and an ion tail),
+# constellation_pro + gemini_pro / gemini_xy (the real star pattern of Gemini, the Twins, from star positions, with Castor
+# and Pollux), crescent_moon_pro (a thin Moon at any crescent phase, sleepy face and nightcap), clock_pro (an alarm clock with
+# a highlighted minutes wedge), telescope_pro, airplane_pro, firework_pro, spacecraft_pro (a space telescope or a probe),
+# blanket_pro, and winter clothes for astronaut_pro(helmet=False): hat, scarf and mittens.
+
+METEOR_COLORS = {"white": ("#ffffff", "#bcd8ff"), "yellow": ("#fff6c2", "#ffc93c"), "green": ("#e6ffe0", "#4dff88"),
+                 "blue": ("#e6f3ff", "#4d9dff"), "red": ("#ffe0da", "#ff5a4d"), "orange": ("#fff0d6", "#ff9a3d")}
+
+
+def meteor_pro(x, y, length=520, angle=35, color="white", head_r=14, face=None, look=(0, 0), glow=True, width=None):
+    """A shooting star. (x, y) = the glowing head; angle = its direction of travel in degrees (0 = right, 90 = down);
+    the tail streams out behind it. color: white, yellow, green, blue, red, orange (or any hex).
+    face: a cute_face mood for a big friendly meteor (use head_r >= 50; the face stays upright)."""
+    core, hue = METEOR_COLORS.get(color, (color, color))
+    w = width or head_r * 2.2
+    tg, tdef = linear([(0, hue, 0.0), (0.55, hue, 0.35), (0.9, core, 0.85), (1, core, 1)], x1=0, y1=0, x2=1, y2=0)
+    cg, cdef = linear([(0, core, 0.0), (1, core, 1)], x1=0, y1=0, x2=1, y2=0)
+    out = tdef + cdef
+    rot = (f'<g transform="translate({x:.1f} {y:.1f}) rotate({angle:.1f})">'
+           f'<path d="M{-length:.1f} 0 C {-length * 0.5:.1f} {-w * 0.18:.1f}, {-head_r * 2:.1f} {-w / 2:.1f}, 0 {-w / 2:.1f} '
+           f'A {w / 2:.1f} {w / 2:.1f} 0 0 1 0 {w / 2:.1f} C {-head_r * 2:.1f} {w / 2:.1f}, {-length * 0.5:.1f} {w * 0.18:.1f}, {-length:.1f} 0 Z" fill="url(#{tg})"/>'
+           f'<path d="M{-length * 0.75:.1f} 0 L0 0" stroke="url(#{cg})" stroke-width="{max(2.0, w * 0.22):.1f}" stroke-linecap="round"/></g>')
+    out += rot
+    if glow:
+        hg, hdef = radial([(0, core, 0.95), (0.35, hue, 0.45), (1, hue, 0)])
+        out += hdef + f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{head_r * (3.2 if face else 4.2):.1f}" fill="url(#{hg})"/>'
+    if face:
+        bg, bdef = radial([(0, "#ffffff", 1), (0.55, core, 1), (1, hue, 1)], cx=0.38, cy=0.32, r=0.8)
+        out += (bdef + f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{head_r:.1f}" fill="url(#{bg})" stroke="{_shade(hue, -0.45)}" stroke-width="{head_r * 0.08:.1f}"/>'
+                f'<ellipse cx="{x - head_r * 0.38:.1f}" cy="{y - head_r * 0.45:.1f}" rx="{head_r * 0.28:.1f}" ry="{head_r * 0.14:.1f}" fill="#ffffff" opacity="0.8" '
+                f'transform="rotate(-30 {x - head_r * 0.38:.1f} {y - head_r * 0.45:.1f})"/>'
+                + cute_face(x, y - head_r * 0.08, head_r / 120, face, line=_shade(hue, -0.6), iris=_shade(hue, -0.35), look=look,
+                            eye_gap=38, eye_r=20, mouth_y=34))
+    else:
+        out += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{head_r * 0.62:.1f}" fill="{core}"/>'
+    return out
+
+
+def meteor_shower(rx, ry, n=9, seed=1, r0=120, r1=700, colors=("white", "yellow", "white", "green"), length=(160, 380),
+                  head=(6, 11), spread=(0, 360)):
+    """Many meteors fanning out from one radiant point (rx, ry), all travelling away from it.
+    spread = the range of directions in degrees (0 = right, 90 = down)."""
+    r = random.Random(seed)
+    out = ""
+    for k in range(n):
+        a = r.uniform(*spread)
+        d = r.uniform(r0, r1)
+        hx, hy = rx + math.cos(math.radians(a)) * d, ry + math.sin(math.radians(a)) * d
+        L = min(r.uniform(*length), d * 0.9)
+        out += meteor_pro(hx, hy, L, a, colors[k % len(colors)], r.uniform(*head))
+    return out
+
+
+ROCK_TONES = {"gray": ("#e2ddd4", "#a59d92", "#5e574e", "#3f3a33"), "warm": ("#f0d8bc", "#b8926a", "#73553a", "#4a3420"),
+              "dark": ("#9fa0b4", "#5f6178", "#33344a", "#22233a"), "silhouette": ("#2a2f5a", "#1d2147", "#141838", "#8a93c8")}
+
+
+def asteroid_pro(x, y, r=200, seed=3, tone="gray", face=None, look=(0, 0), trail=0, trail_angle=180, tail=False,
+                 craters=5, rot=0, glow=None):
+    """A lumpy, glossy space rock with craters. (x, y) = its middle, r = its rough radius.
+    tone: gray, warm, dark, silhouette (a dark mystery shape with a light rim, for riddles - no craters or face).
+    trail: how many rocky bits stream away behind it along trail_angle (degrees; 180 = to the left).
+    tail: a faint glowing tail (the little tail Phaethon grows near the Sun). glow: a colour for a soft halo."""
+    rr = random.Random(seed)
+    light, base, dark, line = ROCK_TONES.get(tone, ROCK_TONES["gray"])
+    pts = []
+    for k in range(13):
+        a = 2 * math.pi * k / 13 + rr.uniform(-0.08, 0.08)
+        m = rr.uniform(0.84, 1.08)
+        pts.append((math.cos(a) * r * m, math.sin(a) * r * m * 0.86))
+    d = smooth_d(pts)
+    out = ""
+    ta = math.radians(trail_angle)
+    if tail:
+        tg, tdef = linear([(0, "#cfe8ff", 0.55), (1, "#cfe8ff", 0)], x1=0, y1=0, x2=1, y2=0)
+        out += tdef + (f'<g transform="translate({x} {y}) rotate({trail_angle})">'
+                       f'<path d="M0 {-r * 0.55:.0f} C {r * 1.2:.0f} {-r * 0.6:.0f}, {r * 2.6:.0f} {-r * 0.3:.0f}, {r * 3.4:.0f} 0 '
+                       f'C {r * 2.6:.0f} {r * 0.3:.0f}, {r * 1.2:.0f} {r * 0.6:.0f}, 0 {r * 0.55:.0f} Z" fill="url(#{tg})"/></g>')
+    if trail:
+        for k in range(trail):
+            dist = r * (1.25 + k * 0.55 + rr.uniform(0, 0.25))
+            off = rr.uniform(-r * 0.35, r * 0.35) * (1 + k * 0.08)
+            bx = x + math.cos(ta) * dist - math.sin(ta) * off
+            by = y + math.sin(ta) * dist + math.cos(ta) * off
+            br = max(4.0, r * rr.uniform(0.05, 0.11) * (1 - k / (trail * 1.4)))
+            bp = [(bx + math.cos(2 * math.pi * j / 6) * br * rr.uniform(0.7, 1.15), by + math.sin(2 * math.pi * j / 6) * br * rr.uniform(0.7, 1.15)) for j in range(6)]
+            out += (f'<circle cx="{bx + rr.uniform(-br, br) * 2:.1f}" cy="{by + rr.uniform(-br, br) * 2:.1f}" r="{max(1.5, br * 0.3):.1f}" fill="{light}" opacity="0.6"/>'
+                    f'<path d="{smooth_d(bp)}" fill="{base}" stroke="{line}" stroke-width="{max(1.5, br * 0.22):.1f}"/>'
+                    f'<circle cx="{bx - br * 0.3:.1f}" cy="{by - br * 0.3:.1f}" r="{br * 0.3:.1f}" fill="{light}" opacity="0.7"/>')
+    if glow:
+        hg, hdef = radial([(0, glow, 0.5), (1, glow, 0)])
+        out += hdef + f'<circle cx="{x}" cy="{y}" r="{r * 1.7:.0f}" fill="url(#{hg})"/>'
+    g, gdef = radial([(0, light, 1), (0.55, base, 1), (1, dark, 1)], cx=0.36, cy=0.3, r=0.85)
+    cid = _id("ast")
+    body = gdef + f'<clipPath id="{cid}"><path d="{d}"/></clipPath>'
+    body += f'<path d="{d}" fill="url(#{g})"/>'
+    if tone != "silhouette":
+        inner = ""
+        for k in range(craters):
+            cx_, cy_ = rr.uniform(-r * 0.6, r * 0.6), rr.uniform(-r * 0.5, r * 0.55)
+            cw = r * rr.uniform(0.12, 0.26)
+            inner += (f'<ellipse cx="{cx_:.1f}" cy="{cy_:.1f}" rx="{cw:.1f}" ry="{cw * 0.72:.1f}" fill="{dark}" opacity="0.5"/>'
+                      f'<ellipse cx="{cx_ + cw * 0.18:.1f}" cy="{cy_ + cw * 0.14:.1f}" rx="{cw * 0.72:.1f}" ry="{cw * 0.5:.1f}" fill="{base}" opacity="0.9"/>'
+                      f'<ellipse cx="{cx_ - cw * 0.05:.1f}" cy="{cy_ - cw * 0.05:.1f}" rx="{cw * 0.62:.1f}" ry="{cw * 0.42:.1f}" fill="{dark}" opacity="0.35"/>')
+        for k in range(18):
+            inner += f'<circle cx="{rr.uniform(-r, r):.1f}" cy="{rr.uniform(-r, r):.1f}" r="{rr.uniform(2, r * 0.03):.1f}" fill="{dark}" opacity="0.5"/>'
+        inner += f'<path d="{d}" fill="none" stroke="{dark}" stroke-width="{r * 0.16:.1f}" opacity="0.35" transform="translate({r * 0.06:.1f} {r * 0.08:.1f})"/>'
+        body += f'<g clip-path="url(#{cid})">{inner}</g>'
+        body += f'<ellipse cx="{-r * 0.38:.1f}" cy="{-r * 0.42:.1f}" rx="{r * 0.26:.1f}" ry="{r * 0.12:.1f}" fill="#ffffff" opacity="0.55" transform="rotate(-28 {-r * 0.38:.1f} {-r * 0.42:.1f})"/>'
+        body += f'<path d="{d}" fill="none" stroke="{line}" stroke-width="{max(3.0, r * 0.045):.1f}" stroke-linejoin="round"/>'
+    else:
+        body += f'<path d="{d}" fill="none" stroke="{line}" stroke-width="{max(4.0, r * 0.05):.1f}" stroke-linejoin="round" opacity="0.9"/>'
+    if face and tone != "silhouette":
+        body += cute_face(0, r * 0.02, r / 170, face, line="#2a2018", iris="#5a3a22", look=look, eye_gap=46, eye_r=24, mouth_y=40)
+    return out + f'<g transform="translate({x} {y}) rotate({rot})">{body}</g>'
+
+
+def comet_pro(x, y, r=46, angle=200, length=700, face=None, look=(0, 0)):
+    """An icy comet: a small lumpy ice ball in a glowing cloud (coma), a wide curved dust tail and a straight blue ion tail.
+    (x, y) = the nucleus; angle = the direction the tails point (comet tails point away from the Sun)."""
+    dg, ddef = linear([(0, "#fff3c8", 0.9), (0.5, "#ffe7a8", 0.35), (1, "#ffe7a8", 0)], x1=0, y1=0, x2=1, y2=0)
+    ig, idef = linear([(0, "#bfe4ff", 0.9), (1, "#6fb8ff", 0)], x1=0, y1=0, x2=1, y2=0)
+    cg, cdef = radial([(0, "#ffffff", 0.95), (0.35, "#d8f0ff", 0.55), (1, "#9fd0ff", 0)])
+    L = length
+    bid, bdef = blur_filter(max(4, r * 0.25))
+    tails = (bdef + f'<g transform="translate({x} {y}) rotate({angle})" filter="url(#{bid})">'
+             f'<path d="M0 {-r * 1.0:.0f} C {L * 0.35:.0f} {-r * 1.3:.0f}, {L * 0.75:.0f} {L * 0.02:.0f}, {L:.0f} {L * 0.2:.0f} '
+             f'C {L * 0.72:.0f} {L * 0.16:.0f}, {L * 0.3:.0f} {r * 1.1:.0f}, 0 {r * 1.0:.0f} Z" fill="url(#{dg})"/>'
+             f'<path d="M0 {-r * 0.35:.0f} L{L * 1.1:.0f} {-r * 0.6:.0f} L{L * 1.1:.0f} {-r * 0.1:.0f} L0 {r * 0.35:.0f} Z" fill="url(#{ig})"/></g>')
+    nucleus = asteroid_pro(x, y, r, seed=11, tone="dark", face=face, look=look, craters=2)
+    nucleus = nucleus.replace(ROCK_TONES["dark"][0], "#eaf6ff").replace(ROCK_TONES["dark"][1], "#a9c8e8")
+    return ddef + idef + cdef + tails + f'<circle cx="{x}" cy="{y}" r="{r * 3.4:.0f}" fill="url(#{cg})"/>' + nucleus
+
+
+# Gemini's main stars: (right ascension in hours, declination in degrees, visual magnitude). Positions J2000, rounded.
+GEMINI_STARS = {
+    "Castor": (7.577, 31.89, 1.6), "Pollux": (7.755, 28.03, 1.1), "Alhena": (6.629, 16.40, 1.9), "Mebsuta": (6.732, 25.13, 3.0),
+    "Tejat": (6.383, 22.51, 2.9), "Propus": (6.248, 22.51, 3.3), "Wasat": (7.335, 21.98, 3.5), "Mekbuda": (7.069, 20.57, 3.8),
+    "kappa": (7.741, 24.40, 3.6), "iota": (7.429, 27.80, 3.8), "tau": (7.186, 30.25, 4.4), "theta": (6.879, 33.96, 3.6),
+    "upsilon": (7.599, 26.90, 4.1), "lambda": (7.302, 16.54, 3.6), "xi": (6.755, 12.90, 3.4), "nu": (6.483, 20.21, 4.1),
+}
+GEMINI_LINES = [("Castor", "tau"), ("tau", "theta"), ("tau", "Mebsuta"), ("Mebsuta", "Tejat"), ("Tejat", "Propus"), ("Mebsuta", "nu"),
+                ("tau", "iota"), ("iota", "upsilon"), ("Pollux", "upsilon"), ("upsilon", "kappa"), ("upsilon", "Wasat"),
+                ("Wasat", "Mekbuda"), ("Mekbuda", "Alhena"), ("Wasat", "lambda"), ("lambda", "xi")]
+
+
+def gemini_xy(name, x=960, y=540, s=1.0, rot=90):
+    """Screen position of one of Gemini's stars, as drawn by gemini_pro with the same x, y, s, rot.
+    rot=90 stands the Twins up (Castor and Pollux at the top, as when Gemini sets in the west); rot=0 is north-up."""
+    ra0 = sum(v[0] for v in GEMINI_STARS.values()) / len(GEMINI_STARS)
+    de0 = sum(v[1] for v in GEMINI_STARS.values()) / len(GEMINI_STARS)
+    ra, de, _ = GEMINI_STARS[name]
+    px = -(ra - ra0) * 15 * math.cos(math.radians(de0)) * 38 * s
+    py = -(de - de0) * 38 * s
+    a = math.radians(rot)
+    return x + px * math.cos(a) - py * math.sin(a), y + px * math.sin(a) + py * math.cos(a)
+
+
+def constellation_pro(stars, lines=(), line_color="#9fc0ff", line_opacity=0.55, colors=None, faces=None, names=None,
+                      size=1.0, name_size=40):
+    """Draw a star pattern. stars: {name: (x, y, magnitude)} in screen pixels; lines: pairs of names.
+    colors: {name: hex} (default white-blue); faces: {name: cute_face mood}; names: {name: label text}."""
+    colors, faces, names = colors or {}, faces or {}, names or {}
+    out = ""
+    for a, b in lines:
+        (ax, ay, _), (bx, by, _) = stars[a], stars[b]
+        out += f'<path d="M{ax:.1f} {ay:.1f} L{bx:.1f} {by:.1f}" stroke="{line_color}" stroke-width="{5 * size:.1f}" stroke-linecap="round" opacity="{line_opacity}" stroke-dasharray="{2 * size:.0f} {12 * size:.0f}"/>'
+    for n_, (sx, sy, mag) in stars.items():
+        col = colors.get(n_, "#eaf2ff")
+        rad = max(5.0, (5.2 - mag) * 5.5) * size
+        if n_ in faces:
+            rad = max(rad, 46 * size)
+        hg, hdef = radial([(0, col, 0.9), (0.3, col, 0.35), (1, col, 0)])
+        out += hdef + f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{rad * 3.6:.1f}" fill="url(#{hg})"/>'
+        if n_ in faces:
+            bg, bdef = radial([(0, "#ffffff", 1), (0.6, col, 1), (1, _shade(col, -0.25), 1)], cx=0.38, cy=0.32, r=0.8)
+            pts = [(sx + math.cos(-math.pi / 2 + k * math.pi / 5) * (rad * 1.25 if k % 2 == 0 else rad * 0.62),
+                    sy + math.sin(-math.pi / 2 + k * math.pi / 5) * (rad * 1.25 if k % 2 == 0 else rad * 0.62)) for k in range(10)]
+            out += bdef + (f'<path d="{smooth_d(pts)}" fill="url(#{bg})" stroke="{_shade(col, -0.55)}" stroke-width="{rad * 0.08:.1f}" stroke-linejoin="round"/>'
+                           + cute_face(sx, sy + rad * 0.05, rad / 150, faces[n_], line=_shade(col, -0.65), iris=_shade(col, -0.45),
+                                       eye_gap=40, eye_r=22, mouth_y=36))
+        else:
+            out += sparkle(sx, sy, rad * 1.7, col) + f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{rad * 0.55:.1f}" fill="#ffffff"/>'
+        if n_ in names:
+            out += pro_label(sx, sy + rad * (2.6 if n_ in faces else 2.4) + name_size * 0.5, names[n_], name_size, col)
+    return out
+
+
+def gemini_pro(x=960, y=540, s=1.0, rot=90, lines=True, faces=None, names=False, minor=True, size=None,
+               castor="#f4f8ff", pollux="#ffd27a"):
+    """Gemini, the Twins, from the real star positions. Castor shines white and Pollux golden (EarthSky).
+    faces: {"Castor": mood, "Pollux": mood} gives the two bright stars friendly faces. names=True labels them."""
+    st = {n_: (*gemini_xy(n_, x, y, s, rot), v[2]) for n_, v in GEMINI_STARS.items() if minor or v[2] < 3.0}
+    ln = [p for p in GEMINI_LINES if p[0] in st and p[1] in st] if lines else []
+    nm = {"Castor": "CASTOR", "Pollux": "POLLUX"} if names else {}
+    return constellation_pro(st, ln, colors={"Castor": castor, "Pollux": pollux}, faces=faces, names=nm, size=size or s)
+
+
+def crescent_moon_pro(x, y, r=120, lit=0.2, rot=-25, face=None, nightcap=False, glow=True, earthshine=True):
+    """A thin Moon. lit = how much of it is lit (0.05 = a sliver, 0.45 = nearly half); the lit side is on the right before
+    rot turns it. face: a cute_face mood drawn on the thick part ("blink" looks sleepy). nightcap=True adds a floppy
+    nightcap (the Moon going to bed early)."""
+    rx = r * (1 - 2 * min(0.49, lit))
+    g, gdef = radial([(0, "#fffdf0", 1), (0.6, "#fff1b8", 1), (1, "#e9c86a", 1)], cx=0.75, cy=0.35, r=0.9)
+    d = f"M0 {-r} A {r} {r} 0 0 1 0 {r} A {rx:.1f} {r} 0 0 0 0 {-r} Z"
+    out = gdef
+    if glow:
+        hg, hdef = radial([(0, "#fff6d0", 0.45), (0.5, "#fff6d0", 0.12), (1, "#fff6d0", 0)])
+        out += hdef + f'<circle cx="{r * 0.4:.0f}" cy="0" r="{r * 2.6:.0f}" fill="url(#{hg})"/>'
+    if earthshine:
+        out += f'<circle cx="0" cy="0" r="{r}" fill="#3a4a8a" opacity="0.28"/>'
+    out += (f'<path d="{d}" fill="url(#{g})" stroke="#b89a3a" stroke-width="{max(3.0, r * 0.035):.1f}" stroke-linejoin="round"/>'
+            f'<path d="M{r * 0.35:.1f} {-r * 0.86:.1f} A {r * 0.95:.1f} {r * 0.95:.1f} 0 0 1 {r * 0.92:.1f} {-r * 0.1:.1f}" stroke="#ffffff" '
+            f'stroke-width="{r * 0.07:.1f}" fill="none" opacity="0.7" stroke-linecap="round"/>')
+    if face:
+        fx = (rx + r) / 2 + r * 0.02
+        er = r * 0.07
+        if face in ("blink", "joy"):
+            eye = f'<path d="M{fx - er * 1.3:.1f} {-r * 0.22:.1f} Q {fx:.1f} {-r * 0.22 + er * 1.2:.1f} {fx + er * 1.3:.1f} {-r * 0.22:.1f}" stroke="#7a5a1a" stroke-width="{er * 0.45:.1f}" fill="none" stroke-linecap="round"/>'
+        else:
+            eye = (f'<circle cx="{fx:.1f}" cy="{-r * 0.22:.1f}" r="{er * 1.25:.1f}" fill="#4a3a1a"/>'
+                   f'<circle cx="{fx - er * 0.4:.1f}" cy="{-r * 0.22 - er * 0.45:.1f}" r="{er * 0.45:.1f}" fill="#ffffff"/>')
+        out += (eye + f'<ellipse cx="{fx + er * 0.2:.1f}" cy="{-r * 0.02:.1f}" rx="{er * 1.2:.1f}" ry="{er * 0.7:.1f}" fill="#ff9fb0" opacity="0.7"/>'
+                f'<path d="M{fx - er * 1.1:.1f} {r * 0.16:.1f} Q {fx:.1f} {r * 0.16 + er * 1.4:.1f} {fx + er * 1.1:.1f} {r * 0.14:.1f}" stroke="#7a5a1a" stroke-width="{er * 0.4:.1f}" fill="none" stroke-linecap="round"/>')
+    if nightcap:
+        cg, cdef = linear([(0, "#7a8cff", 1), (1, "#4a52c8", 1)], x1=0, y1=0, x2=1, y2=1)
+        out += cdef + (f'<path d="M{-r * 0.12:.1f} {-r * 0.82:.1f} C {r * 0.1:.1f} {-r * 1.5:.1f}, {r * 0.7:.1f} {-r * 1.55:.1f}, {r * 1.25:.1f} {-r * 1.1:.1f} '
+                       f'C {r * 0.95:.1f} {-r * 1.05:.1f}, {r * 0.75:.1f} {-r * 0.8:.1f}, {r * 0.62:.1f} {-r * 0.62:.1f} Z" fill="url(#{cg})" stroke="#2a2a7a" stroke-width="{r * 0.04:.1f}" stroke-linejoin="round"/>'
+                       f'<path d="M{-r * 0.2:.1f} {-r * 0.78:.1f} Q {r * 0.25:.1f} {-r * 0.92:.1f} {r * 0.68:.1f} {-r * 0.56:.1f}" stroke="#ffffff" stroke-width="{r * 0.16:.1f}" fill="none" stroke-linecap="round"/>'
+                       f'<circle cx="{r * 1.28:.1f}" cy="{-r * 1.08:.1f}" r="{r * 0.13:.1f}" fill="#ffffff" stroke="#2a2a7a" stroke-width="{r * 0.03:.1f}"/>')
+    return f'<g transform="translate({x} {y}) rotate({rot})">{out}</g>'
+
+
+def clock_pro(x, y, r=150, hour=9, minute=0, wedge=None, color="#38c8ff", face=None, bells=True, hands=True):
+    """A cute alarm clock. wedge=(from_minute, to_minute, colour) shades part of the dial (e.g. (0, 30, "#ffd23f") for
+    half an hour). face: a cute_face mood on the lower dial. (x, y) = the dial's centre."""
+    line = _shade(color, -0.6)
+    g, gdef = radial([(0, _shade(color, 0.5), 1), (0.6, color, 1), (1, _shade(color, -0.3), 1)], cx=0.35, cy=0.3, r=0.85)
+    out = gdef
+    if bells:
+        for sgn in (-1, 1):
+            bx, by = sgn * r * 0.62, -r * 0.92
+            out += (f'<path d="M{bx - r * 0.3:.1f} {by + r * 0.12:.1f} A {r * 0.3:.1f} {r * 0.3:.1f} 0 0 1 {bx + r * 0.3:.1f} {by + r * 0.12:.1f} Z" '
+                    f'fill="url(#{g})" stroke="{line}" stroke-width="{r * 0.05:.1f}" transform="rotate({sgn * 28} {bx:.1f} {by:.1f})"/>')
+        out += (f'<path d="M{-r * 0.55:.1f} {r * 0.85:.1f} L{-r * 0.75:.1f} {r * 1.12:.1f} M{r * 0.55:.1f} {r * 0.85:.1f} L{r * 0.75:.1f} {r * 1.12:.1f}" '
+                f'stroke="{line}" stroke-width="{r * 0.1:.1f}" stroke-linecap="round"/>')
+    out += f'<circle r="{r}" fill="url(#{g})" stroke="{line}" stroke-width="{r * 0.05:.1f}"/><circle r="{r * 0.8:.1f}" fill="#ffffff" stroke="{line}" stroke-width="{r * 0.03:.1f}"/>'
+    if wedge:
+        m0, m1, wc = wedge
+        a0, a1 = math.radians(m0 * 6 - 90), math.radians(m1 * 6 - 90)
+        R = r * 0.8
+        big = 1 if (m1 - m0) % 60 > 30 else 0
+        out += (f'<path d="M0 0 L{math.cos(a0) * R:.1f} {math.sin(a0) * R:.1f} A {R:.1f} {R:.1f} 0 {big} 1 {math.cos(a1) * R:.1f} {math.sin(a1) * R:.1f} Z" '
+                f'fill="{wc}" opacity="0.75"/>')
+    for k in range(12):
+        a = math.radians(k * 30 - 90)
+        L1 = r * (0.62 if k % 3 == 0 else 0.68)
+        out += (f'<path d="M{math.cos(a) * L1:.1f} {math.sin(a) * L1:.1f} L{math.cos(a) * r * 0.74:.1f} {math.sin(a) * r * 0.74:.1f}" '
+                f'stroke="{line}" stroke-width="{r * (0.04 if k % 3 == 0 else 0.025):.1f}" stroke-linecap="round"/>')
+    if face:
+        out += cute_face(0, r * 0.3, r / 420, face, line=line, iris=_shade(color, -0.4), eye_gap=40, eye_r=22, mouth_y=36)
+    if hands:
+        ah = math.radians((hour % 12 + minute / 60) * 30 - 90)
+        am = math.radians(minute * 6 - 90)
+        out += (f'<path d="M0 0 L{math.cos(ah) * r * 0.42:.1f} {math.sin(ah) * r * 0.42:.1f}" stroke="{line}" stroke-width="{r * 0.075:.1f}" stroke-linecap="round"/>'
+                f'<path d="M0 0 L{math.cos(am) * r * 0.62:.1f} {math.sin(am) * r * 0.62:.1f}" stroke="{line}" stroke-width="{r * 0.05:.1f}" stroke-linecap="round"/>'
+                f'<circle r="{r * 0.07:.1f}" fill="#ff5a6e" stroke="{line}" stroke-width="{r * 0.025:.1f}"/>')
+    out += f'<path d="M{-r * 0.7:.1f} {-r * 0.35:.1f} A {r * 0.78:.1f} {r * 0.78:.1f} 0 0 1 {-r * 0.3:.1f} {-r * 0.72:.1f}" stroke="#ffffff" stroke-width="{r * 0.06:.1f}" fill="none" opacity="0.6" stroke-linecap="round"/>'
+    return f'<g transform="translate({x} {y})">{out}</g>'
+
+
+def telescope_pro(x, y, s=1.0, rot=-28, color="#5a6ad0"):
+    """A little telescope on a tripod. (x, y) = the ground under the tripod; rot tilts the tube (negative = up and right)."""
+    line = _shade(color, -0.6)
+    tg, tdef = linear([(0, _shade(color, 0.45), 1), (0.5, color, 1), (1, _shade(color, -0.35), 1)])
+    g = (f'<ellipse cx="0" cy="4" rx="150" ry="18" fill="#000000" opacity="0.25"/>'
+         f'<path d="M0 -230 L-120 0 M0 -230 L120 0 M0 -230 L10 4" stroke="#6b4a2c" stroke-width="16" stroke-linecap="round"/>'
+         f'<path d="M0 -230 L-120 0 M0 -230 L120 0" stroke="#a8784a" stroke-width="7" stroke-linecap="round"/>'
+         f'<g transform="translate(0 -250) rotate({rot})">'
+         f'<rect x="-170" y="-34" width="300" height="68" rx="20" fill="url(#{tg})" stroke="{line}" stroke-width="8"/>'
+         f'<rect x="120" y="-46" width="60" height="92" rx="16" fill="{_shade(color, -0.15)}" stroke="{line}" stroke-width="8"/>'
+         f'<ellipse cx="180" cy="0" rx="12" ry="40" fill="#bfe8ff" stroke="{line}" stroke-width="6"/>'
+         f'<rect x="-210" y="-16" width="44" height="32" rx="8" fill="#3a3f5c" stroke="{line}" stroke-width="6"/>'
+         f'<path d="M-140 -20 H90" stroke="#ffffff" stroke-width="9" opacity="0.4" stroke-linecap="round"/>'
+         f'<rect x="-20" y="-40" width="40" height="80" rx="10" fill="#ffd23f" stroke="{line}" stroke-width="6"/></g>'
+         f'<circle cx="0" cy="-250" r="16" fill="#3a3f5c" stroke="{line}" stroke-width="6"/>')
+    return tdef + f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def airplane_pro(x, y, s=1.0, color="#ffffff", accent="#38c8ff", flip=False):
+    """A friendly passenger jet seen from the side (no airline). (x, y) = its middle; flies right."""
+    line = "#3a4a7a"
+    fg, fdef = linear([(0, "#ffffff", 1), (0.6, color, 1), (1, _shade(color, -0.2), 1)])
+    g = (f'<path d="M-40 -10 L-120 -120 L-70 -120 L60 -10 Z" fill="{accent}" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+         f'<path d="M-250 -30 L-300 -140 L-250 -140 L-190 -40 Z" fill="{accent}" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+         f'<path d="M-300 -40 C -300 -70, -250 -76, -200 -76 L190 -76 C 260 -76, 310 -50, 320 -16 C 300 14, 250 22, 190 22 L-230 22 C -280 22, -300 0, -300 -40 Z" '
+         f'fill="url(#{fg})" stroke="{line}" stroke-width="8" stroke-linejoin="round"/>'
+         f'<path d="M240 -62 C 268 -58, 292 -44, 302 -30 L262 -30 Z" fill="#5a7ad0" stroke="{line}" stroke-width="5"/>'
+         + "".join(f'<circle cx="{-160 + k * 42}" cy="-42" r="11" fill="#bfe8ff" stroke="{line}" stroke-width="4"/>' for k in range(9))
+         + f'<path d="M-260 -6 H250" stroke="{accent}" stroke-width="10"/>'
+         f'<path d="M-30 6 L-140 110 L-80 110 L70 6 Z" fill="{_shade(accent, -0.15)}" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+         f'<rect x="-70" y="30" width="80" height="34" rx="16" fill="#c9d2e8" stroke="{line}" stroke-width="6"/>'
+         f'<path d="M-200 -66 H160" stroke="#ffffff" stroke-width="8" opacity="0.7" stroke-linecap="round"/>')
+    sx = -s if flip else s
+    return fdef + f'<g transform="translate({x} {y}) scale({sx} {s})">{g}</g>'
+
+
+def firework_pro(x, y, r=180, colors=("#ff5a6e", "#ffd23f", "#4dff88", "#4d9dff"), seed=1, rays=18):
+    """A firework burst: rays of glowing dots fanning out from the middle."""
+    rr = random.Random(seed)
+    hg, hdef = radial([(0, "#ffffff", 0.5), (0.4, colors[0], 0.18), (1, colors[0], 0)])
+    out = hdef + f'<circle cx="{x}" cy="{y}" r="{r * 1.3:.0f}" fill="url(#{hg})"/>'
+    for k in range(rays):
+        a = 2 * math.pi * k / rays + rr.uniform(-0.05, 0.05)
+        col = colors[k % len(colors)]
+        L = r * rr.uniform(0.85, 1.05)
+        out += (f'<path d="M{x + math.cos(a) * r * 0.25:.1f} {y + math.sin(a) * r * 0.25:.1f} L{x + math.cos(a) * L * 0.85:.1f} {y + math.sin(a) * L * 0.85:.1f}" '
+                f'stroke="{col}" stroke-width="{r * 0.035:.1f}" stroke-linecap="round" opacity="0.8"/>'
+                f'<circle cx="{x + math.cos(a) * L:.1f}" cy="{y + math.sin(a) * L:.1f}" r="{r * 0.05:.1f}" fill="{col}"/>'
+                f'<circle cx="{x + math.cos(a) * L:.1f}" cy="{y + math.sin(a) * L:.1f}" r="{r * 0.022:.1f}" fill="#ffffff"/>')
+    return out + sparkle(x, y, r * 0.22, "#ffffff")
+
+
+def spacecraft_pro(x, y, s=1.0, kind="telescope", rot=0, panel="#3a6ad0"):
+    """A generic spacecraft. kind: telescope (a tube with an open end and two solar panels, like an early infrared
+    space telescope) or probe (a gold box with long solar panels and a dish). (x, y) = its middle."""
+    line = "#2a3358"
+    pg, pdef = linear([(0, _shade(panel, 0.3), 1), (1, _shade(panel, -0.25), 1)], x1=0, y1=0, x2=1, y2=1)
+    def wing(x0, w, h, y0=0):
+        cells = "".join(f'<path d="M{x0 + w * k / 4:.1f} {y0 - h / 2:.1f} V{y0 + h / 2:.1f}" stroke="#bfd6ff" stroke-width="3" opacity="0.6"/>' for k in range(1, 4))
+        return (f'<rect x="{x0:.1f}" y="{y0 - h / 2:.1f}" width="{w}" height="{h}" rx="6" fill="url(#{pg})" stroke="{line}" stroke-width="6"/>'
+                f'<path d="M{x0:.1f} {y0} H{x0 + w:.1f}" stroke="#bfd6ff" stroke-width="3" opacity="0.6"/>{cells}')
+    if kind == "probe":
+        gg, gdef = linear([(0, "#ffe9a0", 1), (0.5, "#f2b33a", 1), (1, "#b06a12", 1)], x1=0, y1=0, x2=1, y2=1)
+        g = (gdef + f'<path d="M-90 0 H-300 M90 0 H300" stroke="{line}" stroke-width="10"/>' + wing(-320, 200, 90) + wing(120, 200, 90)
+             + f'<rect x="-80" y="-80" width="160" height="160" rx="16" fill="url(#{gg})" stroke="{line}" stroke-width="8"/>'
+             f'<path d="M-60 -50 L40 -60 M-50 20 L50 30" stroke="#fff3c0" stroke-width="6" opacity="0.6"/>'
+             f'<path d="M0 -80 V-110" stroke="{line}" stroke-width="8"/><path d="M-70 -110 Q 0 -190 70 -110 Z" fill="#eef2ff" stroke="{line}" stroke-width="7"/>'
+             f'<circle cx="0" cy="-138" r="9" fill="{line}"/>')
+    else:
+        tg, tdef = linear([(0, "#ffffff", 1), (0.5, "#d8deef", 1), (1, "#9aa4c4", 1)])
+        g = (tdef + f'<path d="M0 -70 V-110 M0 70 V110" stroke="{line}" stroke-width="10"/>'
+             + wing(-80, 160, 110, -170) + wing(-80, 160, 110, 170)
+             + f'<rect x="-190" y="-70" width="380" height="140" rx="34" fill="url(#{tg})" stroke="{line}" stroke-width="8"/>'
+             f'<ellipse cx="190" cy="0" rx="26" ry="70" fill="#2a3358" stroke="{line}" stroke-width="8"/>'
+             f'<ellipse cx="190" cy="0" rx="12" ry="44" fill="#5a6ad0"/>'
+             f'<rect x="-120" y="-70" width="30" height="140" fill="#ffd23f" stroke="{line}" stroke-width="5"/>'
+             f'<path d="M-160 -44 H150" stroke="#ffffff" stroke-width="10" opacity="0.7" stroke-linecap="round"/>')
+    return pdef + f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{g}</g>'
+
+
+def blanket_pro(x, y, w=620, h=170, color="#ff5a6e", stripe="#ffd23f"):
+    """A cosy plaid blanket lying on the ground, seen in perspective. (x, y) = its middle."""
+    line = _shade(color, -0.55)
+    cid = _id("bk")
+    top, bot = w * 0.42, w * 0.5
+    d = f"M{-top:.1f} {-h / 2:.1f} L{top:.1f} {-h / 2:.1f} L{bot:.1f} {h / 2:.1f} L{-bot:.1f} {h / 2:.1f} Z"
+    stripes = "".join(f'<path d="M{-top + k * top / 3:.1f} {-h / 2:.1f} L{-bot + k * bot / 3:.1f} {h / 2:.1f}" stroke="{stripe}" stroke-width="{w * 0.025:.1f}" opacity="0.8"/>' for k in range(1, 6))
+    stripes += "".join(f'<path d="M{-w:.1f} {-h / 2 + k * h / 4:.1f} H{w:.1f}" stroke="#ffffff" stroke-width="{h * 0.06:.1f}" opacity="0.45"/>' for k in range(1, 4))
+    fringe = "".join(f'<path d="M{-bot + k * bot / 10:.1f} {h / 2:.1f} v{h * 0.12:.1f}" stroke="{stripe}" stroke-width="5" stroke-linecap="round"/>' for k in range(1, 20))
+    return (f'<g transform="translate({x} {y})"><ellipse cx="0" cy="{h * 0.55:.1f}" rx="{bot * 1.05:.1f}" ry="{h * 0.2:.1f}" fill="#000000" opacity="0.18"/>'
+            f'<clipPath id="{cid}"><path d="{d}"/></clipPath><path d="{d}" fill="{color}"/>'
+            f'<g clip-path="url(#{cid})">{stripes}</g>{fringe}<path d="{d}" fill="none" stroke="{line}" stroke-width="7" stroke-linejoin="round"/></g>')
