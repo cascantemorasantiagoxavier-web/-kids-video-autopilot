@@ -473,5 +473,15 @@
   "at": "2026-12-11T11:12:51Z",
   "level": "info",
   "message": "2026-12-11: video produced (452s, -14.1 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-11T11:12:52Z",
+  "level": "warning",
+  "message": "2026-12-11: video is ready but YouTube is not connected yet (add the YT_* secrets)"
+ },
+ {
+  "at": "2026-12-11T11:12:52Z",
+  "level": "notify",
+  "message": "Video ready - YouTube not connected - Would You Rather? 10 Animal Super Senses for Kids is rendered and waiting."
  }
 ]
