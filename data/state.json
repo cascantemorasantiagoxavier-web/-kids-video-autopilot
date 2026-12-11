@@ -477,11 +477,34 @@
    "short_duration": 37.4,
    "produced_at": "2026-12-10T11:13:58Z",
    "waiting_youtube": true
+  },
+  "2026-12-11": {
+   "date": "2026-12-11",
+   "status": "planned",
+   "attempts": {},
+   "errors": [],
+   "events": [
+    {
+     "at": "2026-12-11T10:57:03Z",
+     "status": "planned"
+    }
+   ],
+   "plan_hash": "e805b53c31a6",
+   "plan_qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "estimated_seconds": 413,
+    "words": 1033
+   },
+   "topic": "Would you rather: five rounds of real animal super senses, one per human sense - eyes (eagle sees 4-5 times farther, a rabbit over a mile away; chameleon eyes move separately), ears (bats are not blind but hunt by echo; elephants feel rumbles through the ground with their feet), noses (a dog's up to 300 million smell sensors; a snake smells with its forked tongue), taste (butterflies taste with their feet and drum on leaves to find the plant for their eggs; catfish have 100,000+ taste buds all over), touch (the star-nosed mole's 22-ray star; the platypus's electric bill)",
+   "title": "Would You Rather? 10 Animal Super Senses for Kids",
+   "format": "would_you_rather"
   }
  },
  "system": {
   "last_tick": "2026-12-11T10:57:02Z",
   "youtube_connected": false
  },
- "updated": "2026-12-11T10:57:02Z"
+ "updated": "2026-12-11T10:57:03Z"
 }

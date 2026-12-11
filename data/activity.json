@@ -453,5 +453,10 @@
   "at": "2026-12-10T23:34:18Z",
   "level": "info",
   "message": "stats: YouTube not connected yet"
+ },
+ {
+  "at": "2026-12-11T10:57:03Z",
+  "level": "info",
+  "message": "2026-12-11: plan approved by QA - \"Would You Rather? 10 Animal Super Senses for Kids\" (~413s)"
  }
 ]
