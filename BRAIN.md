@@ -146,7 +146,11 @@ star in 6 colours, optional face), `meteor_shower` (meteors fanning out from one
 a faint tail, a "?" silhouette), `comet_pro`, `constellation_pro` + `gemini_pro`/`gemini_xy` (Gemini from real star positions),
 `crescent_moon_pro` (sleepy face, nightcap), `clock_pro` (minutes wedge), `telescope_pro`, `airplane_pro`, `firework_pro`, `spacecraft_pro`
 (space telescope or probe), `blanket_pro`, and winter clothes for `astronaut_pro(helmet=False, hat=, scarf=, mittens=)` plus `adult=True`
-for a grown-up. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
+for a grown-up, and (animal senses, plans/2026-12-11) `eagle_pro` (perch/fly), `chameleon_pro` (turret eyes that look two ways,
+`tongue`), `branch_pro`, `bat_pro`, `elephant_pro` (`lift` a foot, glowing touch `spots`, trunk down/up/ground), `dog_pro` (stand/sniff),
+`snake_pro` (forked tongue, `scent`), `butterfly_pro` (`feet_glow`, `drum`), `catfish_pro` (whiskers, glowing taste `buds`), `star_mole_pro`
+(22-ray star, `nose_hidden`, `bubble`), `rabbit_pro`, `moth_pro`, `sense_icon_pro` (eye, ear, nose, tongue, hand), and places `savanna_pro`
++ `acacia_pro`, `meadow_pro` (`sky`, `rainbow`), `rainforest_pro`, `mountains_pro`, `soil_section`, `murky_river`. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
 
 **Living pictures (engine/anim.py):** draw the background as the scene `svg` and every character,
 bubble and label as a transparent layer (`layer_doc`) listed in the scene's `layers`. Each layer

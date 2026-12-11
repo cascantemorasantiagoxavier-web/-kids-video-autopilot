@@ -137,3 +137,27 @@ numbers decide after the first 5 published videos.
   titles and the description must not give away a quiz answer either (YouTube shows the chapter name in the player); a seated figure must
   touch its blanket; vary the backdrop when many scenes share one setting. Week plan (yt-plan): winter solstice "why are days short" near
   Dec 21; full Moon on Dec 23-24.
+- 2026-12-11 (Friday): still no data/stats.json (last Stats run 2026-12-10 23:34 UTC: "YouTube not connected yet"; YT_CLIENT_ID,
+  YT_CLIENT_SECRET and YT_REFRESH_TOKEN still missing), so no numbers and still too early for learnings; eight videos are produced and
+  waiting. The one fix stays "connect YouTube". Planned "Would You Rather? 10 Animal Super Senses for Kids" - the ninth and last untried
+  format, would_you_rather, built on the school "5 senses" topic and a break from three space-heavy days: five rounds, one per sense, two
+  real animal powers per round (eagle vs chameleon eyes; bat ears vs elephant feet; a dog's nose vs a snake's tongue; butterfly feet vs a
+  catfish body; the star-nosed mole's star vs the platypus's electric bill), five would-you-rather votes plus three real quizzes (bats are
+  not blind; why a mother butterfly drums on leaves; the mole's 22 rays), a recap of all ten and the payoff "your own five senses are
+  super too". Hook 73 with a new shape ("It sounds silly. But before you laugh, 2 real animals can!"), title 98, thumbnail "HEAR WITH
+  FEET?" (an elephant lifting a glowing foot). 24 sources (Live Science x2, All About Vision, Audubon, San Diego Zoo, Perth Zoo, NPS,
+  Maryland DNR, Stanford Medicine, KQED, NWF, PBS NOVA, PetMD, Britannica x2, WSU Ask Dr. Universe, North Dakota Game and Fish, The Naked
+  Scientists, KidsHealth, AMNH x2, Natural History Museum London, Australian Museum, McGill OSS). ECC agent-evaluator (independent agent)
+  graded hook/clarity/facts/art/packaging 4/4/4/4/4, then 5/5/5/5/5 after fixes; it caught a "smelling spot" pointer that landed on the
+  snake's eye, LEFT/RIGHT labels that read as up/down on a side-on snake, "50 times more" after "up to 300 million" (now "up to 50"),
+  "a bat sends out calls" (only many bats echolocate), a nostril line that credited the wiggle instead of each nostril smelling by itself,
+  ground waves in the caption band, a Short line whose picture lacked the thing it described, and the "You could never X, but Y does"
+  hook template the 12-06 audit asked to vary. New svgkit pieces (ANIMAL SENSES): eagle_pro (perch/soar), chameleon_pro (turret eyes that
+  look two ways, sticky tongue, curly tail), branch_pro, bat_pro, elephant_pro (lifts a foot, glowing touch spots, trunk down/up/ground),
+  dog_pro (stand/sniff), snake_pro (forked tongue, scent dots), butterfly_pro (glowing taste-feet, drumming), catfish_pro (whiskers, glowing
+  taste buds), star_mole_pro (22-ray star, hidden-nose quiz version, sniff bubble), rabbit_pro, moth_pro, sense_icon_pro (eye, ear, nose,
+  tongue, hand), and places savanna_pro + acacia_pro, meadow_pro (with rainbow and sky colours), rainforest_pro, mountains_pro, soil_section,
+  murky_river. All nine formats have now been tried once (fun_facts, quiz, how_it_works, guess_the_animal, what_if, countdown, story,
+  riddles, would_you_rather): once stats exist, compare them before repeating any. Rules kept: an on_word must be the FIRST time that word
+  is said in the scene (a label meant for the end of a line needs a word that only appears there); a pointer label must land on the body
+  part it names. Week plan (yt-plan): winter solstice "why are days short" near Dec 21; full Moon on Dec 23-24.

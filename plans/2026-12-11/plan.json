@@ -1,0 +1,1119 @@
+{
+ "date": "2026-12-11",
+ "format": "would_you_rather",
+ "topic": "Would you rather: five rounds of real animal super senses, one per human sense - eyes (eagle sees 4-5 times farther, a rabbit over a mile away; chameleon eyes move separately), ears (bats are not blind but hunt by echo; elephants feel rumbles through the ground with their feet), noses (a dog's up to 300 million smell sensors; a snake smells with its forked tongue), taste (butterflies taste with their feet and drum on leaves to find the plant for their eggs; catfish have 100,000+ taste buds all over), touch (the star-nosed mole's 22-ray star; the platypus's electric bill)",
+ "topic_key": "animal-super-senses-would-you-rather",
+ "research": {
+  "summary": "Eagle: birds of prey see 'four to five times farther' than the average person, 20/5 or 20/4 vision (Live Science); 'what looks sharp and clear to us at 5 feet is just as clear to an eagle from 20 feet away' (All About Vision); a golden eagle 'spots the minute movement of its favorite prey, a rabbit, over a mile away' (Audubon). Chameleon: eyes 'can be moved independently of each other'; it 'can rotate and focus its eyes separately to look at two different objects at the same time'; 'a full 360-degree view around its body'; when it sees prey 'both eyes can focus in the same direction'; a sticky-tipped tongue (San Diego Zoo); eyes 'can move independently, see in two directions at once and swivel nearly 180 degrees', 'a long, sticky tongue' (Perth Zoo). Bats: 'sound waves at frequencies above human hearing, called ultrasound' that 'bounce off objects' and return to the bats' ears; they 'navigate and find insect prey using echolocation' (NPS); bats can see about as well as people (not blind); echolocation is precise enough to detect an object as thin as a human hair; about 70% of bat species echolocate (Maryland DNR). Elephants: they communicate 'by listening with their feet to vibrations in the ground'; distant elephants 'can get the news by feeling the ground ripple through their feet or trunk'; in a playback study 'the elephants at the watering hole responded only to the familiar calls', i.e. they recognize whether an underground message comes from a familiar or unfamiliar source (Stanford Medicine, 2007); low-frequency sounds 'too deep to be heard by most humans' (National Wildlife Federation); pressure-sensing Pacinian corpuscles clustered around the edge of the foot; listening poses include standing still and lifting a foot (KQED). Dogs: 'up to 300 million olfactory receptors in their noses, compared to about six million in us' (300/6 = 50); smell '10,000 to 100,000 times as acute'; 'could detect a teaspoon of sugar in a million gallons of water, or two Olympic-sized pools worth'; dogs can wiggle their nostrils independently, which helps them tell which nostril an odor arrived in (PBS NOVA); 'up to 300 million olfactory receptors... versus only about 6 million for us'; 'Dogs can smell separately with each nostril' (PetMD, quoting a Virginia-Maryland College of Veterinary Medicine veterinarian). Snakes: the flicking tongue picks up odor particles and brings them to the vomeronasal (Jacobson's) organs just above the palate, 'not to taste them, but to smell them'; each tip of the forked tongue delivers to its own side, so the snake can tell which side has the stronger scent (Britannica). Butterflies: 'Butterflies taste with their feet; this lets them quickly identify if a plant is suitable for baby caterpillars' (Britannica); a female 'drums on different plants, tasting for the perfect place to lay eggs' (WSU Ask Dr. Universe, entomologist Rich Zack). Catfish: 'the entire body of a channel catfish is covered in taste receptors', most near the mouth and on the barbels (whiskers), 'aptly nicknamed swimming tongues' (North Dakota Game and Fish); catfish 'typically have more than 100,000 taste buds. Some large catfish can have as many as 175,000', most concentrated on the whiskers (Live Science); taste buds over the whole body including the tail, and their taste lets them tell which direction food is coming from (The Naked Scientists); 'People are born with about 10,000 taste buds' (KidsHealth). Star-nosed mole: '22 finger-like tentacles' with about 25,000 papillae, touching 'up to 10 times per second', '120 milliseconds for its quickest find-and-gulp' (about one-eighth of a second), sniffs underwater by exhaling and inhaling bubbles (AMNH); 22 rays, 11 on each side of the nostrils, about 25,000 Eimer's organs, fastest 120 ms, lives in wetlands with moist soil in eastern North America, blows a bubble and sucks it back to smell underwater (Natural History Museum, London). Platypus: 'closes its eyes, ears and nostrils when foraging underwater'; the bill has 'receptors sensitive to pressure, and with electro-receptors' (Australian Museum); 'About 40,000 specialized electroreceptor skin cells'; electroreceptors 'track the electrical signals produced by the muscular contractions of the small prey'; 'closes its eyes, nose, and ears when it dives'; called an 'electric sixth sense' (AMNH); 'almost 40,000 special cells in their bills called electroreceptors' (McGill Office for Science and Society).",
+  "sources": [
+   {
+    "title": "Live Science: What if humans had eagle vision?",
+    "url": "https://www.livescience.com/18658-humans-eagle-vision.html"
+   },
+   {
+    "title": "All About Vision: What is eagle eye vision?",
+    "url": "https://www.allaboutvision.com/eye-care/pets-animals/eagle-vision"
+   },
+   {
+    "title": "Audubon: How golden eagles spot prey from incredible distances",
+    "url": "https://audubon.org/news/how-golden-eagles-spot-prey-incredible-distances"
+   },
+   {
+    "title": "San Diego Zoo: Veiled chameleon",
+    "url": "https://animals.sandiegozoo.org/node/211"
+   },
+   {
+    "title": "Perth Zoo: Veiled chameleon",
+    "url": "https://perthzoo.wa.gov.au/animal/veiled-chameleon"
+   },
+   {
+    "title": "National Park Service: Bat echolocation",
+    "url": "https://www.nps.gov/subjects/bats/echolocation.htm"
+   },
+   {
+    "title": "Maryland DNR: Bat echolocation",
+    "url": "https://dnr.maryland.gov/wildlife/pages/plants_wildlife/bats/batelocu.aspx"
+   },
+   {
+    "title": "Stanford Medicine: African elephants communicate by ground vibration (2007)",
+    "url": "https://med.stanford.edu/news/all-news/2007/05/caller-id-in-the-wild-african-elephants-communicate-by-ground-vibration-stanford-researcher-finds"
+   },
+   {
+    "title": "KQED Science: How elephants listen with their feet",
+    "url": "https://kqed.org/science/1926248/how-elephants-listen-with-their-feet"
+   },
+   {
+    "title": "National Wildlife Federation: Secret sounds of elephants",
+    "url": "https://www.nwf.org/en/Magazines/National-Wildlife/2005/Secret-Sounds-of-Elephants"
+   },
+   {
+    "title": "PBS NOVA: Dogs' dazzling sense of smell",
+    "url": "https://www.pbs.org/wgbh/nova/article/dogs-sense-of-smell"
+   },
+   {
+    "title": "PetMD: Dog nose facts (vet-reviewed)",
+    "url": "https://petmd.com/dog/behavior/5-dog-nose-facts-you-probably-didnt-know"
+   },
+   {
+    "title": "Britannica: Smelling in stereo - the real reason snakes have flicking, forked tongues",
+    "url": "https://www.britannica.com/story/smelling-in-stereo--the-real-reason-snakes-have-flicking-forkedtongues"
+   },
+   {
+    "title": "Britannica: What unusual body part can butterflies taste with?",
+    "url": "https://www.britannica.com/one-good-fact/what-unusual-body-part-can-butterflies-taste-with"
+   },
+   {
+    "title": "WSU Ask Dr. Universe: How do butterflies taste with their feet?",
+    "url": "https://askdruniverse.wsu.edu/2026/07/16/butterflies-taste-feet/"
+   },
+   {
+    "title": "North Dakota Game and Fish: Catfish taste receptors",
+    "url": "https://gf.nd.gov/wildlife-notes/catfish-taste-receptors"
+   },
+   {
+    "title": "Live Science: What animal has the best sense of taste?",
+    "url": "https://www.livescience.com/32970-what-animal-has-the-best-sense-of-taste.html"
+   },
+   {
+    "title": "The Naked Scientists: Catfish, super-taster of the underwater world",
+    "url": "https://thenakedscientists.com/articles/interviews/catfish-super-taster-underwater-world"
+   },
+   {
+    "title": "KidsHealth: What are taste buds?",
+    "url": "https://kidshealth.org/CookChildrens/en/kids/taste-buds.html"
+   },
+   {
+    "title": "American Museum of Natural History: The star-nosed mole",
+    "url": "https://www.amnh.org/explore/news-blogs/news-posts/star-nosed-mole"
+   },
+   {
+    "title": "Natural History Museum (London): Star-nosed moles have a hand on their face",
+    "url": "https://www.nhm.ac.uk/discover/star-nosed-moles-have-a-hand-on-their-face.html"
+   },
+   {
+    "title": "Australian Museum: Platypus",
+    "url": "https://australian.museum/learn/animals/mammals/platypus/"
+   },
+   {
+    "title": "American Museum of Natural History: To hunt, the platypus uses its electric sixth sense",
+    "url": "https://www.amnh.org/explore/news-blogs/platypus-electroreception-hunting"
+   },
+   {
+    "title": "McGill Office for Science and Society: The platypus",
+    "url": "https://www.mcgill.ca/oss/node/6938"
+   }
+  ]
+ },
+ "hooks": [
+  "Would you rather hear with your feet, or taste with your whole body? It sounds silly. But before you laugh, 2 real animals can! Which would you pick?",
+  "Would you rather have 5 animal super senses? You've never heard with your feet, but an elephant can. Which would you pick?",
+  "You have 5 senses, but you've never heard with your feet. An elephant can! So which animal super sense would you pick?",
+  "Would you rather hear with your feet like an elephant? You never could, but what if you could swap all 5 of your senses?",
+  "A dog's nose can have up to 300 million smell sensors. Yours has about 6 million. So would you rather trade noses?"
+ ],
+ "hook": "Would you rather hear with your feet, or taste with your whole body? It sounds silly. But before you laugh, 2 real animals can! Which would you pick?",
+ "titles": [
+  "Would You Rather? 10 Animal Super Senses for Kids",
+  "Would You Rather? 10 Animal Super Senses (5 Senses for Kids)",
+  "Would You Rather Taste With Your Feet? 5 Animal Senses",
+  "5 Senses for Kids: Would You Rather Have Animal Senses?",
+  "Would You Rather Have These 10 Animal Super Senses?",
+  "Animal Senses for Kids: 5 Rounds of Would You Rather",
+  "Would You Rather Smell Like a Dog? 5 Animal Senses",
+  "Hear With Your Feet? 10 Animal Super Senses for Kids",
+  "Would You Rather? Animal Super Senses Game for Kids",
+  "10 Animal Super Senses: Would You Rather for Kids"
+ ],
+ "title": "Would You Rather? 10 Animal Super Senses for Kids",
+ "thumbnail_text": "HEAR WITH FEET?",
+ "thumbnail": {
+  "svg": "thumb.svg",
+  "text_side": "left",
+  "zoom": 1.0
+ },
+ "description": "Would you rather for kids: pick between 10 real animal super senses! Would you rather hear with your feet like an elephant, or taste with your whole body like a catfish?\nFive rounds for the 5 senses for kids (seeing, hearing, smelling, tasting and touching): eagle and chameleon eyes, bat ears and elephant feet, a dog's nose and a snake's tongue, butterfly feet and a catfish body, a star-nosed mole and a platypus. Plus quizzes along the way.",
+ "tags": [
+  "would you rather for kids",
+  "animal senses for kids",
+  "5 senses for kids",
+  "five senses for kids",
+  "animal super senses",
+  "would you rather animals",
+  "elephants hear with their feet",
+  "butterflies taste with their feet",
+  "catfish taste buds",
+  "star-nosed mole for kids",
+  "dog sense of smell for kids",
+  "chameleon eyes for kids",
+  "bat echolocation for kids",
+  "platypus electric sense",
+  "animal facts for kids"
+ ],
+ "search_queries": [
+  "would you rather for kids",
+  "animal senses for kids",
+  "5 senses for kids"
+ ],
+ "palette": {
+  "bg1": "#2f8ad0",
+  "bg2": "#0e2a5a",
+  "accent": "#FFD23F"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "type": "illustration",
+   "svg": "s01.svg",
+   "motion": "zoom_out",
+   "narration": "Would you rather hear with your feet, or taste with your whole body? It sounds silly. But before you laugh, 2 real animals can! Which would you pick? Today, you get to swap your five senses for animal super senses! Five rounds: seeing, hearing, smelling, tasting and touching. In each round, you pick one of two real animal powers. Then we find out what it's really like. Ready? Let's go!",
+   "chapter": "Would you rather? 5 rounds",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s01_ele.svg",
+     "bob": 3,
+     "period": 3.8,
+     "blink": "s01_ele_blink.svg"
+    },
+    {
+     "svg": "s01_elel.svg",
+     "on_word": "feet",
+     "bob": 3,
+     "period": 3.8
+    },
+    {
+     "svg": "s01_cat.svg",
+     "bob": 4,
+     "period": 4.2,
+     "phase": 1
+    },
+    {
+     "svg": "s01_catl.svg",
+     "on_word": "body",
+     "bob": 4,
+     "period": 4.2,
+     "phase": 1
+    },
+    {
+     "svg": "s01_kid.svg",
+     "bob": 3,
+     "period": 3.4,
+     "blink": "s01_kid_blink.svg"
+    },
+    {
+     "svg": "s01_i1.svg",
+     "on_word": "seeing",
+     "bob": 4,
+     "phase": 0.0
+    },
+    {
+     "svg": "s01_i2.svg",
+     "on_word": "hearing",
+     "bob": 4,
+     "phase": 0.4
+    },
+    {
+     "svg": "s01_i3.svg",
+     "on_word": "smelling",
+     "bob": 4,
+     "phase": 0.8
+    },
+    {
+     "svg": "s01_i4.svg",
+     "on_word": "tasting",
+     "bob": 4,
+     "phase": 1.2000000000000002
+    },
+    {
+     "svg": "s01_i5.svg",
+     "on_word": "touching",
+     "bob": 4,
+     "phase": 1.6
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "c1",
+   "type": "card",
+   "heading": "Round 1",
+   "subheading": "Super Eyes",
+   "narration": "Round one: super eyes!",
+   "icon_svg": "c1.svg",
+   "chapter": "Round 1: Super eyes"
+  },
+  {
+   "id": "q1",
+   "type": "quiz",
+   "question": "Would you rather have...",
+   "options": [
+    "Eagle eyes",
+    "Chameleon eyes"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "narration": "Would you rather have eagle eyes, that see really far away? Or chameleon eyes, that look two ways at once? Pick one!",
+   "reveal": "Great pick! Now let's see what those eyes can do.",
+   "svg": "q1.svg"
+  },
+  {
+   "id": "s02",
+   "type": "illustration",
+   "svg": "s02.svg",
+   "motion": "pan_right",
+   "narration": "Eagle eyes first! Eagles can see about four to five times farther than most people. A golden eagle can spot a rabbit more than a mile away! Here's another way to picture it. If you can see something clearly from 5 feet away, an eagle can see it just as clearly from 20 feet away.",
+   "layers": [
+    {
+     "svg": "s02_eagle.svg",
+     "bob": 3,
+     "period": 3.6,
+     "blink": "s02_eagle_blink.svg"
+    },
+    {
+     "svg": "s02_far.svg",
+     "on_word": "farther",
+     "bob": 4
+    },
+    {
+     "svg": "s02_line.svg",
+     "on_word": "spot"
+    },
+    {
+     "svg": "s02_rabbit.svg",
+     "on_word": "rabbit",
+     "bob": 4
+    },
+    {
+     "svg": "s02_ft.svg",
+     "on_word": "20",
+     "bob": 3,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s03",
+   "type": "illustration",
+   "svg": "s03.svg",
+   "motion": "zoom_in",
+   "narration": "Now, chameleon eyes! Each eye can move all by itself. So one eye can look forward, while the other looks back! A chameleon can see almost all the way around its body, without turning its head. And when it spots a bug, both eyes point at it together. Then, zap! Out shoots its long, sticky tongue.",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s03_cham.svg",
+     "bob": 2,
+     "period": 4.0,
+     "blink": "s03_cham_blink.svg"
+    },
+    {
+     "svg": "s03_fwd.svg",
+     "on_word": "forward",
+     "bob": 3
+    },
+    {
+     "svg": "s03_back.svg",
+     "on_word": "back",
+     "bob": 3,
+     "phase": 1
+    },
+    {
+     "svg": "s03_bug.svg",
+     "on_word": "spots",
+     "bob": 10,
+     "period": 2.6,
+     "sway": 4
+    },
+    {
+     "svg": "s03_both.svg",
+     "on_word": "together"
+    },
+    {
+     "svg": "s03_zap.svg",
+     "on_word": "zap"
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "card",
+   "heading": "Round 2",
+   "subheading": "Super Ears",
+   "narration": "Round two: super ears! But first, a quick quiz.",
+   "icon_svg": "c2.svg",
+   "chapter": "Round 2: Super ears"
+  },
+  {
+   "id": "q2",
+   "type": "quiz",
+   "question": "True or false: bats are blind.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "True or false? Bats are blind. Think fast!",
+   "reveal": "False! Bats can see. But at night, many bats find their food with their ears.",
+   "svg": "q2.svg"
+  },
+  {
+   "id": "q3",
+   "type": "quiz",
+   "question": "Would you rather have...",
+   "options": [
+    "Bat ears",
+    "Elephant feet"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "narration": "Would you rather have bat ears, that hear echoes in the dark? Or elephant feet, that feel sounds through the ground? Choose!",
+   "reveal": "Ooh, nice choice! Let's find out more.",
+   "svg": "q3.svg"
+  },
+  {
+   "id": "s04",
+   "type": "illustration",
+   "svg": "s04.svg",
+   "motion": "pan_left",
+   "narration": "Bat ears! Many bats send out little calls, so high that people usually can't hear them. The sound bounces off things and comes back as an echo. By listening to the echoes, a bat can find a bug in the dark. It can even find something as thin as a hair!",
+   "layers": [
+    {
+     "svg": "s04_bat.svg",
+     "bob": 12,
+     "period": 2.4,
+     "blink": "s04_bat_blink.svg"
+    },
+    {
+     "svg": "s04_calls.svg",
+     "on_word": "calls",
+     "move": [
+      60,
+      0
+     ],
+     "period": 2.0
+    },
+    {
+     "svg": "s04_high.svg",
+     "on_word": "high",
+     "bob": 3
+    },
+    {
+     "svg": "s04_moth.svg",
+     "bob": 10,
+     "period": 2.2,
+     "sway": 4,
+     "blink": "s04_moth_blink.svg"
+    },
+    {
+     "svg": "s04_echo.svg",
+     "on_word": "echo",
+     "move": [
+      -60,
+      0
+     ]
+    },
+    {
+     "svg": "s04_find.svg",
+     "on_word": "find",
+     "bob": 3
+    },
+    {
+     "svg": "s04_hair.svg",
+     "on_word": "hair",
+     "bob": 3,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s05",
+   "type": "illustration",
+   "svg": "s05.svg",
+   "motion": "pan_right",
+   "narration": "Elephant feet! Elephants talk with deep, rumbly sounds. Some are so low that most people can't hear them at all. But the rumbles also travel through the ground, and other elephants can feel them with their feet!",
+   "layers": [
+    {
+     "svg": "s05_ea.svg",
+     "bob": 2,
+     "period": 4.0,
+     "blink": "s05_ea_blink.svg"
+    },
+    {
+     "svg": "s05_rumble.svg",
+     "on_word": "rumbly",
+     "move": [
+      40,
+      0
+     ],
+     "period": 2.4
+    },
+    {
+     "svg": "s05_low.svg",
+     "on_word": "low",
+     "bob": 3
+    },
+    {
+     "svg": "s05_eb.svg",
+     "bob": 2,
+     "period": 4.4,
+     "phase": 1,
+     "blink": "s05_eb_blink.svg"
+    },
+    {
+     "svg": "s05_ground.svg",
+     "on_word": "ground",
+     "move": [
+      140,
+      0
+     ],
+     "period": 3.0
+    },
+    {
+     "svg": "s05_feet.svg",
+     "on_word": "feet",
+     "bob": 2,
+     "period": 4.4,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "illustration",
+   "svg": "s06.svg",
+   "motion": "zoom_in",
+   "narration": "Special touch spots around the edge of each foot pick up the shakes. To listen, an elephant may stand very still, and even lift one foot! Scientists think elephants can even tell when a rumble comes from elephants they know.",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "layers": [
+    {
+     "svg": "s06_ele.svg",
+     "bob": 2,
+     "period": 4.0,
+     "blink": "s06_ele_blink.svg"
+    },
+    {
+     "svg": "s06_spots.svg",
+     "on_word": "spots",
+     "bob": 2,
+     "period": 4.0
+    },
+    {
+     "svg": "s06_lift.svg",
+     "on_word": "lift",
+     "bob": 3
+    },
+    {
+     "svg": "s06_far.svg",
+     "on_word": "know",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "card",
+   "heading": "Round 3",
+   "subheading": "Super Noses",
+   "narration": "Round three: super noses!",
+   "icon_svg": "c3.svg",
+   "chapter": "Round 3: Super noses"
+  },
+  {
+   "id": "q4",
+   "type": "quiz",
+   "question": "Would you rather have...",
+   "options": [
+    "A dog's nose",
+    "A snake's tongue"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "narration": "Would you rather have a dog's nose? Or smell with your tongue, like a snake? Pick one!",
+   "reveal": "Sniff, sniff! Let's find out.",
+   "svg": "q4.svg"
+  },
+  {
+   "id": "s07",
+   "type": "illustration",
+   "svg": "s07.svg",
+   "motion": "zoom_out",
+   "narration": "A dog's nose! Inside your nose, there are about 6 million tiny smell sensors. A dog's nose can have up to 300 million! That's up to 50 times more! A dog could smell one teaspoon of sugar in two giant swimming pools of water! And a dog can wiggle each nostril on its own, and each nostril smells by itself. That helps it tell which side a smell is coming from!",
+   "layers": [
+    {
+     "svg": "s07_dog.svg",
+     "bob": 2,
+     "period": 3.0,
+     "sway": 1,
+     "blink": "s07_dog_blink.svg"
+    },
+    {
+     "svg": "s07_you.svg",
+     "on_word": "inside",
+     "bob": 3
+    },
+    {
+     "svg": "s07_dogn.svg",
+     "on_word": "300",
+     "bob": 3,
+     "phase": 1
+    },
+    {
+     "svg": "s07_50.svg",
+     "on_word": "50",
+     "bob": 4
+    },
+    {
+     "svg": "s07_pools.svg",
+     "on_word": "teaspoon",
+     "bob": 3
+    },
+    {
+     "svg": "s07_nost.svg",
+     "on_word": "wiggle",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "illustration",
+   "svg": "s08.svg",
+   "motion": "pan_right",
+   "narration": "A snake's tongue! When a snake flicks its tongue, it isn't tasting. It's catching smells from the air! Then it carries them to a special smelling spot in the roof of its mouth. Its tongue has two tips, one for each side, so it can tell which side has the stronger smell. Flick, flick! This way!",
+   "layers": [
+    {
+     "svg": "s08_snake.svg",
+     "bob": 3,
+     "period": 3.2,
+     "blink": "s08_snake_blink.svg"
+    },
+    {
+     "svg": "s08_scent.svg",
+     "on_word": "catching",
+     "move": [
+      -70,
+      0
+     ],
+     "period": 2.6
+    },
+    {
+     "svg": "s08_smell.svg",
+     "on_word": "smells",
+     "bob": 3
+    },
+    {
+     "svg": "s08_roof.svg",
+     "on_word": "roof",
+     "bob": 2
+    },
+    {
+     "svg": "s08_side.svg",
+     "on_word": "tips",
+     "bob": 3
+    },
+    {
+     "svg": "s08_flick.svg",
+     "on_word": "way",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "card",
+   "heading": "Round 4",
+   "subheading": "Super Taste",
+   "narration": "Round four: super taste!",
+   "icon_svg": "c4.svg",
+   "chapter": "Round 4: Super taste"
+  },
+  {
+   "id": "q5",
+   "type": "quiz",
+   "question": "Would you rather taste with...",
+   "options": [
+    "Butterfly feet",
+    "A catfish body"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "narration": "Would you rather taste with your feet, like a butterfly? Or taste with your whole body, like a catfish? Choose!",
+   "reveal": "Yum! Let's find out.",
+   "svg": "q5.svg"
+  },
+  {
+   "id": "s09",
+   "type": "illustration",
+   "svg": "s09.svg",
+   "motion": "zoom_in",
+   "narration": "Butterfly feet! A butterfly has taste sensors on its feet. When it lands on a leaf, it can taste the leaf just by standing on it! And a mother butterfly drums on leaves with her feet.",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s09_fly.svg",
+     "bob": 4,
+     "period": 3.0,
+     "blink": "s09_fly_blink.svg"
+    },
+    {
+     "svg": "s09_feet.svg",
+     "on_word": "sensors",
+     "bob": 4,
+     "period": 3.0
+    },
+    {
+     "svg": "s09_yum.svg",
+     "on_word": "standing",
+     "bob": 4
+    },
+    {
+     "svg": "s09_drum.svg",
+     "on_word": "drums",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "quiz",
+   "question": "Why does a mother butterfly drum on leaves?",
+   "options": [
+    "To clean her feet",
+    "To find a plant for her eggs",
+    "To make music"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "Why does she do it? To clean her feet? To find the right plant for her eggs? Or to make music? Think fast!",
+   "reveal": "To find the right plant for her eggs! When her baby caterpillars hatch, the food they need is right there.",
+   "svg": "q6.svg"
+  },
+  {
+   "id": "s10",
+   "type": "illustration",
+   "svg": "s10.svg",
+   "motion": "pan_left",
+   "narration": "A catfish body! A catfish has taste buds all over, from its whiskers to its tail. That's why catfish are called swimming tongues! Most catfish have more than 100,000 taste buds, and some big ones have up to 175,000! You were born with about 10,000. So a catfish has more than 10 times as many as you! Their taste buds even help them tell which way their food is.",
+   "layers": [
+    {
+     "svg": "s10_fish.svg",
+     "bob": 8,
+     "period": 3.4,
+     "blink": "s10_fish_blink.svg"
+    },
+    {
+     "svg": "s10_buds.svg",
+     "on_word": "buds",
+     "bob": 8,
+     "period": 3.4
+    },
+    {
+     "svg": "s10_most.svg",
+     "on_word": "most",
+     "bob": 3
+    },
+    {
+     "svg": "s10_big.svg",
+     "on_word": "big",
+     "bob": 3,
+     "phase": 1
+    },
+    {
+     "svg": "s10_you.svg",
+     "on_word": "born",
+     "bob": 3
+    },
+    {
+     "svg": "s10_swim.svg",
+     "on_word": "swimming",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "bubbles",
+    "rays"
+   ]
+  },
+  {
+   "id": "c5",
+   "type": "card",
+   "heading": "Round 5",
+   "subheading": "Super Touch",
+   "narration": "Last round: super touch! Quiz first.",
+   "icon_svg": "c5.svg",
+   "chapter": "Round 5: Super touch"
+  },
+  {
+   "id": "q7",
+   "type": "quiz",
+   "question": "How many little fingers are on its nose?",
+   "options": [
+    "5",
+    "10",
+    "22"
+   ],
+   "answer": 2,
+   "countdown": 5,
+   "narration": "Meet the star-nosed mole! Its nose looks like a pink star, made of lots of little fingers. How many? 5, 10, or 22? Think fast!",
+   "reveal": "22! Eleven on each side.",
+   "svg": "q7.svg"
+  },
+  {
+   "id": "q8",
+   "type": "quiz",
+   "question": "Would you rather have...",
+   "options": [
+    "A star nose",
+    "A platypus bill"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "narration": "Would you rather have a star nose, like this mole? Or a super bill, like a platypus? Choose!",
+   "reveal": "Great choice! Let's find out.",
+   "svg": "q8.svg"
+  },
+  {
+   "id": "s11",
+   "type": "illustration",
+   "svg": "s11.svg",
+   "motion": "zoom_out",
+   "narration": "Star nose! The star-nosed mole lives in wet, muddy ground. Its star has about 25,000 tiny touch bumps. It can touch up to 10 things every second! Its fastest find-and-gulp ever measured took about one-eighth of a second. Cut one second into 8 tiny pieces. It's that quick! Gulp!",
+   "layers": [
+    {
+     "svg": "s11_mole.svg",
+     "bob": 2,
+     "period": 3.2,
+     "blink": "s11_mole_blink.svg"
+    },
+    {
+     "svg": "s11_wet.svg",
+     "on_word": "wet",
+     "bob": 3
+    },
+    {
+     "svg": "s11_glow.svg",
+     "on_word": "bumps",
+     "bob": 2,
+     "period": 3.2
+    },
+    {
+     "svg": "s11_ten.svg",
+     "on_word": "every",
+     "bob": 3
+    },
+    {
+     "svg": "s11_clock.svg",
+     "on_word": "fastest",
+     "bob": 3
+    },
+    {
+     "svg": "s11_gulp.svg",
+     "on_word": "gulp",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s12",
+   "type": "illustration",
+   "svg": "s12.svg",
+   "motion": "zoom_in",
+   "narration": "And here's the fun part. Under water, it blows little bubbles out of its nose, then sniffs them right back in, to smell what's around!",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "layers": [
+    {
+     "svg": "s12_mole.svg",
+     "bob": 6,
+     "period": 3.0,
+     "blink": "s12_mole_blink.svg"
+    },
+    {
+     "svg": "s12_fun.svg",
+     "on_word": "fun",
+     "bob": 3
+    },
+    {
+     "svg": "s12_sniff.svg",
+     "on_word": "bubbles",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "bubbles",
+    "rays"
+   ]
+  },
+  {
+   "id": "s13",
+   "type": "illustration",
+   "svg": "s13.svg",
+   "motion": "pan_right",
+   "narration": "A platypus bill! When a platypus dives, it closes its eyes, its ears and its nose. So how does it find food? With its bill! The bill feels tiny touches. And it has about 40,000 special spots that feel the tiny electric signals little animals make when they move. It's like a secret sixth sense!",
+   "layers": [
+    {
+     "svg": "s13_platy.svg",
+     "bob": 8,
+     "period": 3.2
+    },
+    {
+     "svg": "s13_shut.svg",
+     "on_word": "closes",
+     "bob": 3
+    },
+    {
+     "svg": "s13_shrimp.svg",
+     "on_word": "food",
+     "bob": 6,
+     "period": 2.4,
+     "sway": 3
+    },
+    {
+     "svg": "s13_zap.svg",
+     "on_word": "electric",
+     "twinkle": 0.25
+    },
+    {
+     "svg": "s13_spots.svg",
+     "on_word": "special",
+     "bob": 3
+    },
+    {
+     "svg": "s13_sixth.svg",
+     "on_word": "sixth",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "bubbles",
+    "rays"
+   ]
+  },
+  {
+   "id": "s14",
+   "type": "illustration",
+   "svg": "s14.svg",
+   "motion": "zoom_out",
+   "narration": "Wow! Five rounds, ten super senses: eagle eyes and chameleon eyes, bat ears and elephant feet, a dog's nose and a snake's tongue, butterfly feet and a catfish body, a star nose and a platypus bill!",
+   "chapter": "Recap: 10 super senses",
+   "layers": [
+    {
+     "svg": "s14_1.svg",
+     "on_word": "eagle",
+     "bob": 3,
+     "phase": 0.0
+    },
+    {
+     "svg": "s14_2.svg",
+     "on_word": "bat",
+     "bob": 3,
+     "phase": 0.4
+    },
+    {
+     "svg": "s14_3.svg",
+     "on_word": "dog",
+     "bob": 3,
+     "phase": 0.8
+    },
+    {
+     "svg": "s14_4.svg",
+     "on_word": "butterfly",
+     "bob": 3,
+     "phase": 1.2000000000000002
+    },
+    {
+     "svg": "s14_5.svg",
+     "on_word": "star",
+     "bob": 3,
+     "phase": 1.6
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s15",
+   "type": "illustration",
+   "svg": "s15.svg",
+   "motion": "zoom_in",
+   "narration": "So, would you rather hear with your feet, like an elephant, or taste with your whole body, like a catfish? There's no wrong answer! And don't forget: your own five senses are pretty super too. They help you see rainbows, hear songs, smell cookies, taste dinner and feel a warm hug.",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s15_ele.svg",
+     "on_word": "elephant",
+     "bob": 4
+    },
+    {
+     "svg": "s15_cat.svg",
+     "on_word": "catfish",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s15_ka.svg",
+     "bob": 3,
+     "period": 3.4,
+     "blink": "s15_ka_blink.svg"
+    },
+    {
+     "svg": "s15_kb.svg",
+     "bob": 3,
+     "period": 3.8,
+     "phase": 1
+    },
+    {
+     "svg": "s15_wrong.svg",
+     "on_word": "wrong",
+     "bob": 3
+    },
+    {
+     "svg": "s15_super.svg",
+     "on_word": "super",
+     "bob": 3
+    },
+    {
+     "svg": "s15_zoomy.svg",
+     "bob": 8,
+     "period": 2.6,
+     "blink": "s15_zoomy_blink.svg"
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  }
+ ],
+ "outro": {
+  "heading": "See you tomorrow!",
+  "subheading": "Stay curious!",
+  "narration": "That's all for today. Stay curious, and see you tomorrow on Zoomy Facts!"
+ },
+ "short": {
+  "title": "Elephants can listen with their FEET! #shorts",
+  "description": "Did you know elephants can listen with their feet? Elephants talk with deep, rumbly sounds, and the rumbles travel through the ground. Special touch spots around the edge of each foot feel the shakes! True animal facts for kids.",
+  "hook_text": "Hearing with feet?!",
+  "scenes": [
+   {
+    "from": "s05",
+    "layers": [
+     {
+      "svg": "s05_ea.svg",
+      "bob": 2,
+      "period": 4.0,
+      "blink": "s05_ea_blink.svg"
+     },
+     {
+      "svg": "s05_rumble.svg",
+      "on_word": "rumbly",
+      "move": [
+       40,
+       0
+      ],
+      "period": 2.4
+     },
+     {
+      "svg": "s05_low.svg",
+      "on_word": "low",
+      "bob": 3
+     },
+     {
+      "svg": "s05_eb.svg",
+      "bob": 2,
+      "period": 4.4,
+      "phase": 1,
+      "blink": "s05_eb_blink.svg"
+     },
+     {
+      "svg": "s05_ground.svg",
+      "on_word": "ground",
+      "move": [
+       140,
+       0
+      ],
+      "period": 3.0
+     }
+    ],
+    "narration": "Did you know elephants can listen with their feet? They talk with deep, rumbly sounds. Some are so low that most people can't hear them. But the rumbles also travel through the ground.",
+    "ambient": [
+     "motes"
+    ]
+   },
+   {
+    "from": "s06",
+    "layers": [
+     {
+      "svg": "s06_ele.svg",
+      "bob": 2,
+      "period": 4.0,
+      "blink": "s06_ele_blink.svg"
+     },
+     {
+      "svg": "s06_spots.svg",
+      "on_word": "spots",
+      "bob": 2,
+      "period": 4.0
+     }
+    ],
+    "fit": "tall",
+    "narration": "Special touch spots around the edge of each foot pick up the shakes!",
+    "ambient": [
+     "motes"
+    ]
+   },
+   {
+    "svg": "thumb.svg",
+    "motion": "zoom_in",
+    "fit": "tall",
+    "narration": "To listen, an elephant may stand very still, and even lift one foot. So next time you see an elephant standing very still, maybe it's listening with its feet!"
+   }
+  ]
+ }
+}
