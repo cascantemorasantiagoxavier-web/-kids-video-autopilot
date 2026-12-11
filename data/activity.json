@@ -483,5 +483,10 @@
   "at": "2026-12-11T11:12:52Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - Would You Rather? 10 Animal Super Senses for Kids is rendered and waiting."
+ },
+ {
+  "at": "2026-12-11T15:49:36Z",
+  "level": "info",
+  "message": "stats: YouTube not connected yet"
  }
 ]
