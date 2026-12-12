@@ -527,11 +527,34 @@
    "short_duration": 27.8,
    "produced_at": "2026-12-11T11:12:51Z",
    "waiting_youtube": true
+  },
+  "2026-12-12": {
+   "date": "2026-12-12",
+   "status": "planned",
+   "attempts": {},
+   "errors": [],
+   "events": [
+    {
+     "at": "2026-12-12T11:05:25Z",
+     "status": "planned"
+    }
+   ],
+   "plan_hash": "f9c453328748",
+   "plan_qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "estimated_seconds": 419,
+    "words": 1047
+   },
+   "topic": "What color were dinosaurs? How scientists read colour from fossil feathers and skin (melanosome 'colour packets': sausage = black, meatball = rusty red-brown, none = white; checked against living birds), then five guess-the-colour quizzes: Sinosauropteryx (rusty with a white-striped tail, bandit mask, countershading), Anchiornis (grey, black-tipped white wings, rusty crest), Microraptor (shiny black with a blue sheen like a crow), Caihong (rainbow-shimmer neck like a hummingbird), a young Diplodocus (Dec 2025: spots or speckles); T. rex is still a mystery and scientists keep checking",
+   "title": "What Color Were Dinosaurs? Guess All 5!",
+   "format": "quiz"
   }
  },
  "system": {
   "last_tick": "2026-12-12T11:05:24Z",
   "youtube_connected": false
  },
- "updated": "2026-12-12T11:05:24Z"
+ "updated": "2026-12-12T11:05:25Z"
 }

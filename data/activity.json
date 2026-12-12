@@ -493,5 +493,10 @@
   "at": "2026-12-12T09:56:09Z",
   "level": "info",
   "message": "stats: YouTube not connected yet"
+ },
+ {
+  "at": "2026-12-12T11:05:25Z",
+  "level": "info",
+  "message": "2026-12-12: plan approved by QA - \"What Color Were Dinosaurs? Guess All 5!\" (~419s)"
  }
 ]
