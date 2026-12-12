@@ -513,5 +513,15 @@
   "at": "2026-12-12T11:21:17Z",
   "level": "info",
   "message": "2026-12-12: video produced (483s, -14.1 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-12T11:21:18Z",
+  "level": "warning",
+  "message": "2026-12-12: video is ready but YouTube is not connected yet (add the YT_* secrets)"
+ },
+ {
+  "at": "2026-12-12T11:21:18Z",
+  "level": "notify",
+  "message": "Video ready - YouTube not connected - What Color Were Dinosaurs? Guess All 5! is rendered and waiting."
  }
 ]
