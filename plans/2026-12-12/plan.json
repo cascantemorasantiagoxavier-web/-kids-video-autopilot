@@ -1,0 +1,1121 @@
+{
+ "date": "2026-12-12",
+ "format": "quiz",
+ "topic": "What color were dinosaurs? How scientists read colour from fossil feathers and skin (melanosome 'colour packets': sausage = black, meatball = rusty red-brown, none = white; checked against living birds), then five guess-the-colour quizzes: Sinosauropteryx (rusty with a white-striped tail, bandit mask, countershading), Anchiornis (grey, black-tipped white wings, rusty crest), Microraptor (shiny black with a blue sheen like a crow), Caihong (rainbow-shimmer neck like a hummingbird), a young Diplodocus (Dec 2025: spots or speckles); T. rex is still a mystery and scientists keep checking",
+ "topic_key": "what-color-were-dinosaurs-quiz",
+ "research": {
+  "summary": "Why it was hard: 'one thing that fossils don't tell us a whole lot about is dinosaur color'; some scientists look to the colours of their reptile cousins (snakes, turtles, lizards) (WSU Ask Dr. Universe); 'Up to now, though, fossils have not provided a lot of clues about what color dinosaurs were' (NPR, 2015). Birds: 'all birds are dinosaurs' (AMNH, paleontologist Aki Watanabe). Melanosomes: found in fossil feathers; 'Different kinds of melanosomes create different colors in the feathers'; in 2010 two teams reported melanosomes in Sinosauropteryx and Anchiornis (AMNH); 'a hundred melanosomes can fit across a human hair' (National Geographic, 2010); hair 'gets its color from a pigment called melanin, which also gives your skin its color' (KidsHealth). Shape trick: 'a sausage-shaped kind that produces ... eumelanin' which gives raven feathers their black colour, 'a meatball-shaped variant that makes pheomelanin, which imparts a rusty red hue'; 'Gray and brown colors ... arise from combinations of eumelanin, pheomelanin and pigment absence'; feathers 'unpigmented by melanosomes and thus white'; carotenoids 'produce bright reds and yellows' and 'have turned up in the fossil record on occasion' (Scientific American, Jakob Vinther); black melanosomes are sausage-shaped, red ones meatball-shaped (NPR). Checking against birds: scientists 'compared melanosome shape and density from a Microraptor fossil' to modern birds (AMNH). Sinosauropteryx: Nature, Jan 2010, led by Fucheng Zhang; dark tail areas 'absolutely packed with phaeomelanosomes', a tail striped with 'chestnut to rufous [reddish brown] tones' (National Geographic); 'a reddish coat and a tiger-striped tail', 'a bandit mask of pigmented feathers over its eyes' (Scientific American); 2017 Bristol study (Fiann Smithwick): 'a bandit mask-like stripe across its eyes', 'a dark back and light belly' (counter-shading), lived 130 million years ago (University of Bristol); countershading 'is a common form of camouflage in modern animals' (University of Bristol, 2016). Anchiornis: Science, Feb 2010 (Yale): 29 feather samples, 'a generally gray body, a reddish-brown, Mohawk-like crest and facial speckles', 'white feathers on its wings and legs, with bold black-spangled tips', limb patterns 'strongly resemble those sported by modern day Spangled Hamburg chickens', 'a four-winged troodontid' (Yale News); 'black-and-white striped wings and a rusty brown crest' (AMNH); long feathers on its arms and legs (Scientific American). Microraptor: 'a pigeon-sized, four-winged dinosaur', 'lived about 130 million years ago', 'hues of black and blue like a crow', 'completely black with a glossy, weakly iridescent blue sheen' (AMNH, Science 2012); 'long, sausage-shaped melanosomes arranged to bend light', 'black, with the same shiny sheen as a crow's' (Scientific American). Caihong: the name 'means \"rainbow with the big crest\" in Mandarin', 'lived in China about 161 million years ago', 'a bony crest on its snout', 'a shaggy ruff of rainbow feathers', neck feathers with 'wide, flat, pigment-containing packages, or melanosomes' that 'most closely resembled those in the iridescent, rainbow feathers of hummingbirds' (UT Austin Jackson School, 2018); 'pancake-shaped melanosomes', best matches 'hummingbirds', 'about the size of a duck' (Field Museum, Nature Communications 2018). Young Diplodocus: Royal Society Open Science, published Dec 2025 (Tess Gallagher, University of Bristol); melanosomes in fossil Diplodocus skin, 'the first ever to be found from a sauropod dinosaur', 'speckles of pigment across their hexagonal scales' (IFLScience, 11 Dec 2025); juvenile Diplodocus skin from Mother's Day Quarry, Montana; shapes 'appeared together in small clusters'; 'Spots, speckles, or patches may have covered parts of the body'; oblong ones 'suggest dark tones such as brown or black'; 'Exact colors remain unknown' (Earth.com, May 2026); 'reddish-brown and/or black', published 1 December 2025 (Fossil Guy). T. rex: 'Scientists are collecting clues about what colors Tyrannosaurus rex was, but they have a long way to go', 'Nobody really knows' (AMNH OLogy). The debate: some scientists (Mary Schweitzer, Maria McNamara) question whether melanosome shape alone shows colour; melanosomes do persist in fossils (The Scientist).",
+  "sources": [
+   {
+    "title": "AMNH: What color were extinct dinosaurs?",
+    "url": "https://www.amnh.org/explore/videos/dinosaurs-and-fossils/what-color-were-extinct-dinosaurs"
+   },
+   {
+    "title": "Scientific American: Fossil pigments reveal the true colors of dinosaurs (Jakob Vinther)",
+    "url": "https://www.scientificamerican.com/article/the-true-colors-of-dinosaurs/"
+   },
+   {
+    "title": "National Geographic: First dinosaur colors revealed - Sinosauropteryx (2010)",
+    "url": "https://www.nationalgeographic.com/animals/article/100127-dinosaur-feathers-colors-nature"
+   },
+   {
+    "title": "Yale News: Yale scientists first to reveal flamboyant colors of a dinosaur's feathers (Anchiornis, 2010)",
+    "url": "https://news.yale.edu/2010/02/04/yale-scientists-first-reveal-flamboyant-colors-dinosaur-s-feathers"
+   },
+   {
+    "title": "University of Bristol: Feathered dinosaur camouflage - Sinosauropteryx bandit mask (2017)",
+    "url": "https://bristol.ac.uk/news/2017/october/feathered-dinosaur-camouflage.html"
+   },
+   {
+    "title": "University of Bristol: Dinosaur colour patterns reveal habitat - Psittacosaurus countershading (2016)",
+    "url": "https://bristol.ac.uk/news/2016/september/dinosaur-colour-patterns.html"
+   },
+   {
+    "title": "AMNH: Four-winged dinosaur's feathers were black with iridescent sheen (Microraptor)",
+    "url": "https://www.amnh.org/explore/news-blogs/research-posts/new-finding-dinosaur-s-feathers-were-black-with-iridescent-sheen"
+   },
+   {
+    "title": "AMNH: Microraptor black iridescent feathers",
+    "url": "https://www.amnh.org/explore/news-blogs/microraptor-black-iridescent-feathers"
+   },
+   {
+    "title": "UT Austin Jackson School: Tiny dinosaur may have dazzled mates with rainbow ruff and a bony crest (Caihong, 2018)",
+    "url": "https://www.jsg.utexas.edu/news/2018/01/tiny-dinosaur-may-have-dazzled-mates-with-rainbow-ruff-and-a-bony-crest/"
+   },
+   {
+    "title": "Field Museum: Rainbow dinosaur had iridescent feathers like a hummingbird (2018)",
+    "url": "https://www.fieldmuseum.org/about/press/rainbow-dinosaur-had-iridescent-feathers-hummingbird"
+   },
+   {
+    "title": "IFLScience: What color was Diplodocus? First sauropod fossils with melanosomes (Dec 2025)",
+    "url": "https://www.iflscience.com/what-color-was-diplodocus-first-ever-sauropod-fossils-with-melanosomes-bring-us-a-step-closer-to-finding-out-81869"
+   },
+   {
+    "title": "Earth.com: Fossilized skin gives clues about Diplodocus color",
+    "url": "https://www.earth.com/news/fossilized-skin-discovery-diplodocus-sauropods-clues-about-dinosaur-color/"
+   },
+   {
+    "title": "Fossil Guy: New research reveals the first evidence of color in sauropods",
+    "url": "https://www.fossilguy.com/news/diplodocus-colors/"
+   },
+   {
+    "title": "AMNH OLogy: Dress up a T. rex",
+    "url": "https://amnh.org/explore/ology/paleontology/dress-up-a-t-rex"
+   },
+   {
+    "title": "WSU Ask Dr. Universe: What color was a T. rex?",
+    "url": "https://askdruniverse.wsu.edu/2015/08/24/what-color-was-a-t-rex/"
+   },
+   {
+    "title": "NPR: What color was the T. rex? Scientists may soon know (2015)",
+    "url": "https://www.npr.org/2015/09/30/444660099/what-color-was-the-t-rex-scientists-may-soon-know"
+   },
+   {
+    "title": "AMNH: Are dinosaurs still alive today?",
+    "url": "https://www.amnh.org/explore/videos/dinosaurs-and-fossils/are-dinosaurs-alive-today"
+   },
+   {
+    "title": "KidsHealth: Hair, skin and melanin",
+    "url": "https://kidshealth.org/en/kids/word-melanin.html"
+   },
+   {
+    "title": "The Scientist: Debate on dinosaur colors persists after 15 years",
+    "url": "https://www.the-scientist.com/debate-on-dinosaur-colors-persists-after-15-years-73747"
+   }
+  ]
+ },
+ "hooks": [
+  "Before you color your next dinosaur, stop! What color were dinosaurs, really? Scientists found color clues for some of them. Can you guess 5 of them?",
+  "What color were dinosaurs? You might never guess! Scientists found real colors for 5 of them. But which 5, and how?",
+  "What color were dinosaurs? You'll never guess them all! Scientists found the real colors of 5 dinosaurs. Which one will surprise you?",
+  "What color were dinosaurs? For years, nobody knew! But now you can guess the real colors of 5 dinosaurs, before we show you. Ready?",
+  "If you love coloring dinosaurs, this one is for you. Scientists have found the real colors of 5 dinosaurs. Can you guess all 5?"
+ ],
+ "hook": "Before you color your next dinosaur, stop! What color were dinosaurs, really? Scientists found color clues for some of them. Can you guess 5 of them?",
+ "titles": [
+  "What Color Were Dinosaurs? Guess All 5!",
+  "What Color Were Dinosaurs? 5 Real Colors for Kids",
+  "What Color Were Dinosaurs? 5 Fossil Clues",
+  "Guess the Real Colors of 5 Dinosaurs!",
+  "5 Real Dinosaur Colors Scientists Found",
+  "What Color Were 5 Dinosaurs? Kids Quiz",
+  "Dinosaurs Weren't Just Green! 5 Real Colors",
+  "Stripes, Spots, Rainbows: 5 Dinosaur Colors",
+  "What Color Was T. Rex? 5 Dinosaur Color Clues",
+  "How Do We Know Dinosaur Colors? 5 Clues for Kids"
+ ],
+ "title": "What Color Were Dinosaurs? Guess All 5!",
+ "thumbnail_text": "RAINBOW FEATHERS?",
+ "thumbnail": {
+  "svg": "thumb.svg",
+  "text_side": "left",
+  "zoom": 1.0
+ },
+ "description": "What color were dinosaurs? A dinosaur quiz for kids: guess the colors of 5 dinosaurs from real fossil clues!\nDinosaur facts for kids about how scientists find dinosaur colors with tiny color packets in fossil feathers and skin, plus a would-you-rather and the newest long-neck clue.",
+ "tags": [
+  "what color were dinosaurs",
+  "dinosaur colors",
+  "dinosaur facts for kids",
+  "dinosaur quiz for kids",
+  "dinosaurs for kids",
+  "feathered dinosaurs for kids",
+  "real dinosaur colors",
+  "melanosomes for kids",
+  "Sinosauropteryx",
+  "Microraptor",
+  "Anchiornis",
+  "Caihong",
+  "Diplodocus for kids",
+  "fossils for kids",
+  "science for kids"
+ ],
+ "search_queries": [
+  "what color were dinosaurs",
+  "dinosaur facts for kids",
+  "dinosaur quiz for kids"
+ ],
+ "palette": {
+  "bg1": "#e0782c",
+  "bg2": "#3a1206",
+  "accent": "#FFD23F"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "type": "illustration",
+   "svg": "s01.svg",
+   "motion": "zoom_out",
+   "narration": "Before you color your next dinosaur, stop! What color were dinosaurs, really? Scientists found color clues for some of them. Can you guess 5 of them? In lots of drawings, dinosaurs are green or gray. But for a long, long time, nobody knew their real colors. Today, you'll learn the clever trick scientists use. Then you get to guess the colors of five real dinosaurs! Ready? Let's go!",
+   "chapter": "What color were dinosaurs?",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s01_kid.svg",
+     "bob": 3,
+     "period": 3.4,
+     "blink": "s01_kid_blink.svg"
+    },
+    {
+     "svg": "s01_stop.svg",
+     "on_word": "stop",
+     "bob": 3
+    },
+    {
+     "svg": "s01_green.svg",
+     "on_word": "green",
+     "bob": 4
+    },
+    {
+     "svg": "s01_gray.svg",
+     "on_word": "gray",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s01_q.svg",
+     "on_word": "really",
+     "bob": 8,
+     "period": 2.6,
+     "sway": 3
+    },
+    {
+     "svg": "s01_five.svg",
+     "on_word": "five",
+     "bob": 3
+    },
+    {
+     "svg": "s01_zoomy.svg",
+     "bob": 8,
+     "period": 2.6,
+     "phase": 1,
+     "blink": "s01_zoomy_blink.svg"
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "illustration",
+   "svg": "s02.svg",
+   "motion": "pan_right",
+   "narration": "Here's the problem. Dinosaurs lived millions of years ago, and fossils don't tell us much about color. A bone that turned to stone can't show if its dinosaur was green, brown or spotty. So for a long time, people had to guess, often by looking at lizards and snakes.",
+   "chapter": "The color secret",
+   "layers": [
+    {
+     "svg": "s02_kid.svg",
+     "bob": 3,
+     "period": 3.6,
+     "blink": "s02_kid_blink.svg"
+    },
+    {
+     "svg": "s02_g.svg",
+     "on_word": "green",
+     "bob": 4
+    },
+    {
+     "svg": "s02_b.svg",
+     "on_word": "brown",
+     "bob": 4,
+     "phase": 0.6
+    },
+    {
+     "svg": "s02_s.svg",
+     "on_word": "spotty",
+     "bob": 4,
+     "phase": 1.2
+    },
+    {
+     "svg": "s02_rept.svg",
+     "on_word": "lizards",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s03",
+   "type": "illustration",
+   "svg": "s03.svg",
+   "motion": "zoom_in",
+   "narration": "Then scientists found some amazing fossils: small dinosaurs with feathers! And here's a fun fact. Birds are dinosaurs too, the only dinosaurs still around today.",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s03_slab.svg",
+     "on_word": "fossils",
+     "bob": 2
+    },
+    {
+     "svg": "s03_feath.svg",
+     "on_word": "feathers",
+     "bob": 4
+    },
+    {
+     "svg": "s03_branch.svg",
+     "on_word": "birds"
+    },
+    {
+     "svg": "s03_crow.svg",
+     "on_word": "birds",
+     "bob": 3,
+     "period": 3.2,
+     "blink": "s03_crow_blink.svg"
+    },
+    {
+     "svg": "s03_hum.svg",
+     "on_word": "birds",
+     "delay": 0.3,
+     "bob": 10,
+     "period": 1.6,
+     "blink": "s03_hum_blink.svg"
+    },
+    {
+     "svg": "s03_birds.svg",
+     "on_word": "too",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "illustration",
+   "svg": "s04.svg",
+   "motion": "zoom_in",
+   "narration": "Inside fossil feathers, super strong microscopes found tiny color packets, called melanosomes. They're so tiny that a hundred of them could fit across one hair! The packets are full of melanin. That's the same stuff that gives color to your hair and your skin.",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "layers": [
+    {
+     "svg": "s04_view.svg",
+     "on_word": "microscopes",
+     "bob": 2
+    },
+    {
+     "svg": "s04_mel.svg",
+     "on_word": "melanosomes",
+     "bob": 3
+    },
+    {
+     "svg": "s04_hair.svg",
+     "on_word": "hair",
+     "bob": 3
+    },
+    {
+     "svg": "s04_melanin.svg",
+     "on_word": "melanin",
+     "bob": 3,
+     "phase": 1
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s05",
+   "type": "illustration",
+   "svg": "s05.svg",
+   "motion": "still",
+   "narration": "Here's the clever part. The shape of a color packet is a clue! Long packets, shaped like little sausages, make black. Round packets, shaped like little meatballs, make a rusty reddish-brown. Mix them, and you get grays and browns. And where there are no packets at all, the feather was white!",
+   "chapter": "The shape trick",
+   "layers": [
+    {
+     "svg": "s05_clue.svg",
+     "on_word": "clue",
+     "bob": 3
+    },
+    {
+     "svg": "s05_saus.svg",
+     "on_word": "sausages",
+     "bob": 6,
+     "period": 2.8
+    },
+    {
+     "svg": "s05_meat.svg",
+     "on_word": "meatballs",
+     "bob": 6,
+     "period": 2.8,
+     "phase": 0.8
+    },
+    {
+     "svg": "s05_mix.svg",
+     "on_word": "mix",
+     "bob": 4,
+     "phase": 0.4
+    },
+    {
+     "svg": "s05_white.svg",
+     "on_word": "white",
+     "bob": 5,
+     "sway": 3,
+     "anchor": [
+      0.78,
+      0.6
+     ]
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "illustration",
+   "svg": "s06.svg",
+   "motion": "pan_left",
+   "narration": "To check their guesses, scientists look at birds alive today. Birds have the same kinds of packets. So if a fossil feather has packets just like a crow's black feather, that dinosaur feather was probably black too!",
+   "layers": [
+    {
+     "svg": "s06_crow.svg",
+     "bob": 3,
+     "period": 3.4,
+     "blink": "s06_crow_blink.svg"
+    },
+    {
+     "svg": "s06_birds.svg",
+     "on_word": "birds",
+     "bob": 3
+    },
+    {
+     "svg": "s06_cf.svg",
+     "on_word": "crow's",
+     "bob": 3
+    },
+    {
+     "svg": "s06_ff.svg",
+     "on_word": "fossil",
+     "bob": 3,
+     "phase": 1
+    },
+    {
+     "svg": "s06_eq.svg",
+     "on_word": "just",
+     "bob": 4
+    },
+    {
+     "svg": "s06_match.svg",
+     "on_word": "probably",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "quiz",
+   "question": "Round packets: what color?",
+   "options": [
+    "Black",
+    "Rusty red-brown",
+    "White"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "Quiz time! A fossil feather is packed with round, meatball-shaped color packets. What color was it? Black? Rusty reddish-brown? Or white? Think fast!",
+   "reveal": "Rusty reddish-brown! Round packets make that rusty color. Now you know the trick. Let's guess some real dinosaurs!",
+   "svg": "q1.svg"
+  },
+  {
+   "id": "c1",
+   "type": "card",
+   "heading": "Mystery Dino #1",
+   "subheading": "A super long tail",
+   "narration": "Mystery dinosaur number one!",
+   "icon_svg": "c1.svg",
+   "chapter": "Mystery dino 1"
+  },
+  {
+   "id": "q2",
+   "type": "quiz",
+   "question": "What did its long tail look like?",
+   "options": [
+    "All green",
+    "Rusty and white stripes",
+    "Blue spots"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "This small dinosaur had a super long tail. What did its tail look like? All green? Rusty and white stripes? Or blue spots? Think fast!",
+   "reveal": "Rusty and white stripes, like a tiger's tail!",
+   "svg": "q2.svg"
+  },
+  {
+   "id": "s07",
+   "type": "illustration",
+   "svg": "s07.svg",
+   "motion": "pan_left",
+   "narration": "Meet Sinosauropteryx! In 2010, it became one of the very first dinosaurs to have its colors figured out! Scientists found loads of round, meatball packets in its feathers. So they think its back was rusty reddish-brown, and its long tail had rusty and white stripes.",
+   "layers": [
+    {
+     "svg": "s07_sino.svg",
+     "bob": 3,
+     "period": 3.6,
+     "blink": "s07_sino_blink.svg"
+    },
+    {
+     "svg": "s07_2010.svg",
+     "on_word": "2010",
+     "bob": 3
+    },
+    {
+     "svg": "s07_meat.svg",
+     "on_word": "meatball",
+     "bob": 3
+    },
+    {
+     "svg": "s07_stripes.svg",
+     "on_word": "stripes",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "illustration",
+   "svg": "s08.svg",
+   "motion": "zoom_in",
+   "narration": "Years later, scientists looked again and found even more. It had a dark stripe across its eyes, like a bandit mask! And it was dark on its back and light on its belly. Lots of animals today have that pattern. It's a kind of camouflage that helps them blend in.",
+   "focus": [
+    0.6,
+    0.35
+   ],
+   "layers": [
+    {
+     "svg": "s08_sino.svg",
+     "bob": 3,
+     "period": 3.8,
+     "blink": "s08_sino_blink.svg"
+    },
+    {
+     "svg": "s08_ferns.svg",
+     "sway": 2,
+     "anchor": [
+      0.5,
+      1.0
+     ],
+     "period": 4.2
+    },
+    {
+     "svg": "s08_mask.svg",
+     "on_word": "mask",
+     "bob": 3
+    },
+    {
+     "svg": "s08_back.svg",
+     "on_word": "back",
+     "bob": 3
+    },
+    {
+     "svg": "s08_belly.svg",
+     "on_word": "belly",
+     "bob": 3,
+     "phase": 1
+    },
+    {
+     "svg": "s08_camo.svg",
+     "on_word": "camouflage",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "card",
+   "heading": "Mystery Dino #2",
+   "subheading": "Feathers on its legs",
+   "narration": "Mystery dinosaur number two!",
+   "icon_svg": "c2.svg",
+   "chapter": "Mystery dino 2"
+  },
+  {
+   "id": "q3",
+   "type": "quiz",
+   "question": "What did its wing feathers look like?",
+   "options": [
+    "All brown",
+    "White with black tips",
+    "Rainbow colors"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "This dinosaur had long feathers on its arms and on its legs, like four wings! What did those wing feathers look like? All brown? White with black tips? Or rainbow colors? Think fast!",
+   "reveal": "White with black tips! Like a dark spot at the end of each feather.",
+   "svg": "q3.svg"
+  },
+  {
+   "id": "s09",
+   "type": "illustration",
+   "svg": "s09.svg",
+   "motion": "pan_right",
+   "narration": "Meet Anchiornis! Scientists studied 29 tiny bits of its feathers. Its body was mostly gray. Its wings and legs had white feathers with black tips. And on its head, it had a rusty red crest, like a little mohawk, plus speckles on its face! Some fancy chickens today have wings a lot like that.",
+   "layers": [
+    {
+     "svg": "s09_anchi.svg",
+     "bob": 3,
+     "period": 3.6,
+     "blink": "s09_anchi_blink.svg"
+    },
+    {
+     "svg": "s09_29.svg",
+     "on_word": "29",
+     "bob": 3
+    },
+    {
+     "svg": "s09_gray.svg",
+     "on_word": "gray",
+     "bob": 3
+    },
+    {
+     "svg": "s09_tips.svg",
+     "on_word": "tips",
+     "bob": 3
+    },
+    {
+     "svg": "s09_crest.svg",
+     "on_word": "crest",
+     "bob": 3
+    },
+    {
+     "svg": "s09_speck.svg",
+     "on_word": "speckles",
+     "bob": 3,
+     "phase": 1
+    },
+    {
+     "svg": "s09_hen.svg",
+     "on_word": "chickens",
+     "bob": 3,
+     "period": 3.2,
+     "blink": "s09_hen_blink.svg"
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "c3",
+   "type": "card",
+   "heading": "Mystery Dino #3",
+   "subheading": "As small as a pigeon",
+   "narration": "Mystery dinosaur number three!",
+   "icon_svg": "c3.svg",
+   "chapter": "Mystery dino 3"
+  },
+  {
+   "id": "q4",
+   "type": "quiz",
+   "question": "What color was this little dinosaur?",
+   "options": [
+    "Shiny black",
+    "Bright pink",
+    "Orange and green"
+   ],
+   "answer": 0,
+   "countdown": 5,
+   "narration": "This little dinosaur was about the size of a pigeon, and it had four wings too! What color was it? Shiny black? Bright pink? Or orange and green? Think fast!",
+   "reveal": "Shiny black, like a crow!",
+   "svg": "q4.svg"
+  },
+  {
+   "id": "s10",
+   "type": "illustration",
+   "svg": "s10.svg",
+   "motion": "pan_right",
+   "narration": "Meet Microraptor! It lived more than 100 million years ago. Scientists compared its color packets with the feathers of birds alive today. The best match? Black, with a shiny blue shimmer, like a crow's feathers! Its long sausage packets were lined up in a special way that made the feathers shine.",
+   "layers": [
+    {
+     "svg": "s10_micro.svg",
+     "move": [
+      70,
+      -20
+     ],
+     "bob": 10,
+     "period": 3.0,
+     "blink": "s10_micro_blink.svg"
+    },
+    {
+     "svg": "s10_130.svg",
+     "on_word": "100",
+     "bob": 3
+    },
+    {
+     "svg": "s10_black.svg",
+     "on_word": "black",
+     "bob": 3
+    },
+    {
+     "svg": "s10_shim.svg",
+     "on_word": "shimmer",
+     "bob": 4
+    },
+    {
+     "svg": "s10_crow.svg",
+     "on_word": "crow's",
+     "bob": 3,
+     "period": 3.4,
+     "blink": "s10_crow_blink.svg"
+    },
+    {
+     "svg": "s10_rows.svg",
+     "on_word": "lined",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "c4",
+   "type": "card",
+   "heading": "Mystery Dino #4",
+   "subheading": "A crest on its nose",
+   "narration": "Mystery dinosaur number four!",
+   "icon_svg": "c4.svg",
+   "chapter": "Mystery dino 4"
+  },
+  {
+   "id": "q6",
+   "type": "quiz",
+   "question": "Its packets were wide and flat. Which bird has packets like that?",
+   "options": [
+    "An owl",
+    "A hummingbird",
+    "A penguin"
+   ],
+   "answer": 1,
+   "countdown": 5,
+   "narration": "This small dinosaur had a bony crest on its nose. Its color packets were wide and flat. Which bird today has packets most like them? An owl? A hummingbird? Or a penguin? Think fast!",
+   "reveal": "A hummingbird! Hummingbirds have shimmery rainbow feathers.",
+   "svg": "q6.svg"
+  },
+  {
+   "id": "s11",
+   "type": "illustration",
+   "svg": "s11.svg",
+   "motion": "zoom_in",
+   "narration": "Meet Caihong! Its name means rainbow with the big crest. It lived in China about 161 million years ago, and that bony crest sat on its snout. Its neck feathers had wide, flat packets, a lot like a hummingbird's rainbow feathers. So scientists think its neck shimmered with rainbow colors, like a shaggy, sparkly scarf!",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "layers": [
+    {
+     "svg": "s11_cai.svg",
+     "bob": 3,
+     "period": 3.6,
+     "blink": "s11_cai_blink.svg"
+    },
+    {
+     "svg": "s11_161.svg",
+     "on_word": "China",
+     "bob": 3
+    },
+    {
+     "svg": "s11_crest.svg",
+     "on_word": "bony",
+     "bob": 3
+    },
+    {
+     "svg": "s11_flat.svg",
+     "on_word": "flat",
+     "bob": 3
+    },
+    {
+     "svg": "s11_hum.svg",
+     "on_word": "hummingbird's",
+     "bob": 10,
+     "period": 1.6,
+     "blink": "s11_hum_blink.svg"
+    },
+    {
+     "svg": "s11_neck.svg",
+     "on_word": "shimmered",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "quiz",
+   "question": "Would you rather have...",
+   "options": [
+    "Shiny black feathers",
+    "A rainbow neck"
+   ],
+   "answer": null,
+   "countdown": 5,
+   "narration": "Would you rather have shiny black feathers, like Microraptor? Or a rainbow neck, like Caihong? Pick one!",
+   "reveal": "Great pick! Both would sparkle in the sunshine.",
+   "svg": "q5.svg"
+  },
+  {
+   "id": "c5",
+   "type": "card",
+   "heading": "Mystery Dino #5",
+   "subheading": "A super long neck",
+   "narration": "Last one! Mystery dinosaur number five!",
+   "icon_svg": "c5.svg",
+   "chapter": "Mystery dino 5"
+  },
+  {
+   "id": "q7",
+   "type": "quiz",
+   "question": "What might its skin have had?",
+   "options": [
+    "Spots or speckles",
+    "Zigzags",
+    "Checkers"
+   ],
+   "answer": 0,
+   "countdown": 5,
+   "narration": "Scientists found color packets in the skin of a young Diplodocus, a dinosaur with a super long neck. What might its skin have had? Spots or speckles? Zigzags? Or checkers? Think fast!",
+   "reveal": "Spots or speckles! At least, that's what the clues suggest.",
+   "svg": "q7.svg"
+  },
+  {
+   "id": "s12",
+   "type": "illustration",
+   "svg": "s12.svg",
+   "motion": "zoom_in",
+   "narration": "This clue is really new! Scientists shared it in December 2025. It was the first time anyone found color packets in a long-necked dinosaur. The packets seemed to sit in little groups on its scales. So scientists think it may have had spots, speckles or patches. Probably dark ones, like brown or black.",
+   "focus": [
+    0.55,
+    0.5
+   ],
+   "layers": [
+    {
+     "svg": "s12_dip.svg",
+     "bob": 2,
+     "period": 4.0,
+     "blink": "s12_dip_blink.svg"
+    },
+    {
+     "svg": "s12_dec.svg",
+     "on_word": "December",
+     "bob": 3
+    },
+    {
+     "svg": "s12_first.svg",
+     "on_word": "first",
+     "bob": 4
+    },
+    {
+     "svg": "s12_scales.svg",
+     "on_word": "groups",
+     "bob": 3
+    },
+    {
+     "svg": "s12_spots.svg",
+     "on_word": "spots",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "motes"
+   ]
+  },
+  {
+   "id": "s13",
+   "type": "illustration",
+   "svg": "s13.svg",
+   "motion": "zoom_in",
+   "narration": "So, what color was T. rex? Nobody knows yet! Scientists are still looking for its color clues. And color packets can't show every color. Bright yellow comes from other stuff that only turns up in fossils once in a while.",
+   "chapter": "Still a mystery",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "layers": [
+    {
+     "svg": "s13_trex.svg",
+     "bob": 2,
+     "period": 4.2
+    },
+    {
+     "svg": "s13_nobody.svg",
+     "on_word": "Nobody",
+     "bob": 3
+    },
+    {
+     "svg": "s13_kid.svg",
+     "bob": 3,
+     "period": 3.6,
+     "blink": "s13_kid_blink.svg"
+    },
+    {
+     "svg": "s13_yellow.svg",
+     "on_word": "yellow",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s14",
+   "type": "illustration",
+   "svg": "s14.svg",
+   "motion": "zoom_out",
+   "narration": "Not every scientist agrees about these color clues yet. So they keep checking, with new tools and new fossils. That's how science works! Every new fossil could hold another color clue.",
+   "layers": [
+    {
+     "svg": "s14_a.svg",
+     "bob": 3,
+     "period": 3.6,
+     "blink": "s14_a_blink.svg"
+    },
+    {
+     "svg": "s14_b.svg",
+     "bob": 3,
+     "period": 3.9,
+     "phase": 1,
+     "blink": "s14_b_blink.svg"
+    },
+    {
+     "svg": "s14_qa.svg",
+     "on_word": "agrees",
+     "bob": 3
+    },
+    {
+     "svg": "s14_qb.svg",
+     "on_word": "yet",
+     "bob": 3,
+     "phase": 0.5
+    },
+    {
+     "svg": "s14_new.svg",
+     "on_word": "tools",
+     "bob": 3
+    },
+    {
+     "svg": "s14_sci.svg",
+     "on_word": "science",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s15",
+   "type": "illustration",
+   "svg": "s15.svg",
+   "motion": "zoom_out",
+   "narration": "Let's remember our five mystery dinosaurs! Sinosauropteryx, with its stripy tail and bandit mask. Anchiornis, with black-tipped wings and a rusty red crest. Shiny black Microraptor. Caihong, with its rainbow neck. And the young Diplodocus, that may have been speckled!",
+   "chapter": "Recap: 5 dinosaur colors",
+   "layers": [
+    {
+     "svg": "s15_sino.svg",
+     "on_word": "Sinosauropteryx",
+     "bob": 3,
+     "period": 3.4,
+     "phase": 0.0,
+     "blink": "s15_sino_blink.svg"
+    },
+    {
+     "svg": "s15_sino_l.svg",
+     "on_word": "Sinosauropteryx",
+     "bob": 3,
+     "phase": 0.0
+    },
+    {
+     "svg": "s15_anchi.svg",
+     "on_word": "Anchiornis",
+     "bob": 3,
+     "period": 3.4,
+     "phase": 0.3,
+     "blink": "s15_anchi_blink.svg"
+    },
+    {
+     "svg": "s15_anchi_l.svg",
+     "on_word": "Anchiornis",
+     "bob": 3,
+     "phase": 0.3
+    },
+    {
+     "svg": "s15_micro.svg",
+     "on_word": "Microraptor",
+     "bob": 3,
+     "period": 3.4,
+     "phase": 0.6,
+     "blink": "s15_micro_blink.svg"
+    },
+    {
+     "svg": "s15_micro_l.svg",
+     "on_word": "Microraptor",
+     "bob": 3,
+     "phase": 0.6
+    },
+    {
+     "svg": "s15_caihong.svg",
+     "on_word": "Caihong",
+     "bob": 3,
+     "period": 3.4,
+     "phase": 0.9,
+     "blink": "s15_caihong_blink.svg"
+    },
+    {
+     "svg": "s15_caihong_l.svg",
+     "on_word": "Caihong",
+     "bob": 3
+    },
+    {
+     "svg": "s15_dip.svg",
+     "on_word": "Diplodocus",
+     "bob": 2,
+     "period": 4.0,
+     "blink": "s15_dip_blink.svg"
+    },
+    {
+     "svg": "s15_dip_l.svg",
+     "on_word": "Diplodocus",
+     "bob": 3
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s16",
+   "type": "illustration",
+   "svg": "s16.svg",
+   "motion": "zoom_in",
+   "narration": "So, what color were dinosaurs? Not just green and gray! Some were stripy, some were speckled, some had black-and-white wings, and some shimmered like a rainbow. Next time you color a dinosaur, you can use real dinosaur colors. And for T. rex, you get to choose!",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "layers": [
+    {
+     "svg": "s16_kid.svg",
+     "bob": 3,
+     "period": 3.4
+    },
+    {
+     "svg": "s16_stripy.svg",
+     "on_word": "stripy",
+     "bob": 4
+    },
+    {
+     "svg": "s16_speck.svg",
+     "on_word": "speckled",
+     "bob": 4,
+     "phase": 0.5
+    },
+    {
+     "svg": "s16_rain.svg",
+     "on_word": "rainbow",
+     "bob": 4,
+     "phase": 1
+    },
+    {
+     "svg": "s16_trex.svg",
+     "on_word": "choose",
+     "bob": 4
+    },
+    {
+     "svg": "s16_zoomy.svg",
+     "bob": 8,
+     "period": 2.6,
+     "blink": "s16_zoomy_blink.svg"
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  }
+ ],
+ "outro": {
+  "heading": "See you tomorrow!",
+  "subheading": "Stay curious!",
+  "narration": "That's all for today. Stay curious, and see you tomorrow on Zoomy Facts!"
+ },
+ "short": {
+  "title": "This dinosaur's name means RAINBOW! #shorts",
+  "description": "Caihong is a small dinosaur whose name means 'rainbow with the big crest'. Its neck feathers had wide, flat color packets like a hummingbird's rainbow feathers, so scientists think its neck shimmered! Dinosaur facts for kids.",
+  "hook_text": "A RAINBOW dinosaur?!",
+  "scenes": [
+   {
+    "from": "s11",
+    "layers": [
+     {
+      "svg": "s11_cai.svg",
+      "bob": 3,
+      "period": 3.6,
+      "blink": "s11_cai_blink.svg"
+     },
+     {
+      "svg": "s11_crest.svg",
+      "on_word": "bony",
+      "bob": 3
+     },
+     {
+      "svg": "s11_neck.svg",
+      "on_word": "shimmered",
+      "bob": 4
+     }
+    ],
+    "narration": "This little dinosaur's name means rainbow with the big crest. And scientists think it really did shimmer!",
+    "ambient": [
+     "sparkles"
+    ]
+   },
+   {
+    "from": "s04",
+    "layers": [
+     {
+      "svg": "s04_view.svg",
+      "on_word": "microscopes",
+      "bob": 2
+     },
+     {
+      "svg": "s04_hair.svg",
+      "on_word": "hair",
+      "bob": 3
+     }
+    ],
+    "narration": "In fossil feathers, they found tiny color packets. A hundred of them could fit across one hair!",
+    "ambient": [
+     "motes"
+    ]
+   },
+   {
+    "svg": "thumb.svg",
+    "motion": "zoom_in",
+    "fit": "tall",
+    "narration": "Caihong's neck packets were wide and flat, a lot like a hummingbird's rainbow feathers. So its neck may have shimmered like a rainbow, just like its name!"
+   }
+  ]
+ }
+}

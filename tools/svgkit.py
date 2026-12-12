@@ -5142,3 +5142,930 @@ def murky_river(seed=1, ground=860):
     for k in range(30):
         out += f'<ellipse cx="{rr.uniform(0, 1920):.0f}" cy="{rr.uniform(ground + 30, 1070):.0f}" rx="{rr.uniform(8, 20):.0f}" ry="{rr.uniform(5, 12):.0f}" fill="{rr.choice(("#8a7a5a", "#6a5a42", "#a89070"))}"/>'
     return out
+
+
+# ================================================================ DINOSAUR COLORS (Dec 2026, what-color-were-dinosaurs quiz video)
+# Reusable pieces: feathered_dino_pro() (four small feathered dinosaurs in their science-based colours: "sino"
+# Sinosauropteryx - rusty with a white-banded tail, bandit mask, dark back / light belly; "anchi" Anchiornis - grey body,
+# white wing and leg feathers with black tips, rusty crest, face speckles; "micro" Microraptor - four wings, black with a
+# blue shimmer, tail fan; "caihong" Caihong - dark body, rainbow-shimmer neck ruff, bony snout crest), sauropod_pro()
+# (a young long-necked dinosaur, plain or speckled), trex_pro() (a friendly T. rex, also as a coloring-book outline),
+# melanosome_pro() (cute colour packets: sausage, meatball, pancake), feather_pro(), crayon_pro(), coloring_page_pro(),
+# hummingbird_pro(), crow_pro(), chicken_pro() ("spangled" white with black tips), dino_track_pro(), bone_pro(),
+# fossil_slab_pro(), fern_pro(), cycad_pro(), easel_pro(), and places prehistoric_pro() (open / forest / dusk / morning,
+# lake, peaks), dig_site_pro(), lab_pro(), kids_room_pro(), museum_hall_pro(). Every animal takes palette "silhouette" (one flat colour, no face) for guessing games;
+# the dinosaurs also take "fossil" (a stone imprint) and "outline" (black lines on white, to colour in).
+
+DINO = {
+    "sino": dict(light="#f2a46a", base="#c8673a", dark="#8f4320", line="#4a2412", belly="#f7e6cc", band="#fff7ec",
+                 mask="#4a1f0e", leg="#d99a6a", claw="#3a2418", iris="#c8661e", wing="#c8673a", wing_light="#f2a46a",
+                 tip="#8f4320", crest="#c8673a", sheen=None),
+    "anchi": dict(light="#c9ced8", base="#8e94a2", dark="#5c6270", line="#2b2f3c", belly="#d9dde6", band="#ffffff",
+                  mask=None, leg="#9a8f86", claw="#2b2f3c", iris="#d98a2a", wing="#f6f7fa", wing_light="#ffffff",
+                  tip="#1c1d26", crest="#b8532a", sheen=None),
+    "micro": dict(light="#4a64b0", base="#1e2234", dark="#0d0f18", line="#05060c", belly="#2a3048", band="#1e2234",
+                  mask=None, leg="#3a3e50", claw="#05060c", iris="#ffc23a", wing="#1a1d2c", wing_light="#3d5aa8",
+                  tip="#0d0f18", crest="#1e2234", sheen=("#4d7dff", "#38d0ff", "#9a6bff")),
+    "caihong": dict(light="#4a4458", base="#26222f", dark="#121018", line="#08070c", belly="#3a3446", band="#26222f",
+                    mask=None, leg="#4a4250", claw="#08070c", iris="#ffd23f", wing="#221e2a", wing_light="#4a4064",
+                    tip="#121018", crest="#8a7f8f",
+                    sheen=("#ff4fb8", "#a45bff", "#3d7dff", "#2fe0d0", "#5aff7a", "#ffd23f")),
+}
+DINO_ALT = {
+    "fossil": dict(light="#cdbb98", base="#b5a07c", dark="#8f7a58", line="#6e5c42", belly="#c4b08c", band="#c4b08c",
+                   mask=None, leg="#b5a07c", claw="#6e5c42", iris="#8f7a58", wing="#bfa984", wing_light="#cdbb98",
+                   tip="#8f7a58", crest="#b5a07c", sheen=None),
+    "outline": dict(light="#ffffff", base="#ffffff", dark="#ffffff", line="#1b1d3a", belly="#ffffff", band="#ffffff",
+                    mask=None, leg="#ffffff", claw="#1b1d3a", iris="#7a7f99", wing="#ffffff", wing_light="#ffffff",
+                    tip="#ffffff", crest="#ffffff", sheen=None),
+    "green": dict(light="#a8e86a", base="#5cb83a", dark="#3a8a26", line="#1f4a16", belly="#d4f0a0", band="#5cb83a",
+                  mask=None, leg="#5cb83a", claw="#1f4a16", iris="#e0a020", wing="#5cb83a", wing_light="#a8e86a",
+                  tip="#3a8a26", crest="#5cb83a", sheen=None),
+}
+
+
+def _dino_palette(kind, palette):
+    if palette == "silhouette":
+        return dict(_sil(DINO["sino"]), sheen=None, mask=None), True
+    if palette == "true":
+        return DINO[kind], False
+    return DINO_ALT[palette], False
+
+
+def _leg_path(pts, w_out, w_in, col, line):
+    d = "M" + " L".join(f"{px:.1f} {py:.1f}" for px, py in pts)
+    return (f'<path d="{d}" stroke="{line}" stroke-width="{w_out}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" stroke="{col}" stroke-width="{w_in}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def _feather_shape(x0, y0, ang, length, width, fill, line, tip=None, tip_frac=0.32, sw=4, op=1.0, vein=None):
+    """One long feather (a leaf shape) from (x0, y0) pointing at angle ang (degrees, 0 = right, 90 = down)."""
+    a = math.radians(ang)
+    ux, uy = math.cos(a), math.sin(a)
+    nx, ny = -uy, ux
+    ex, ey = x0 + ux * length, y0 + uy * length
+    c1 = (x0 + ux * length * 0.3 + nx * width, y0 + uy * length * 0.3 + ny * width)
+    c2 = (x0 + ux * length * 0.85 + nx * width * 0.7, y0 + uy * length * 0.85 + ny * width * 0.7)
+    c3 = (x0 + ux * length * 0.85 - nx * width * 0.7, y0 + uy * length * 0.85 - ny * width * 0.7)
+    c4 = (x0 + ux * length * 0.3 - nx * width, y0 + uy * length * 0.3 - ny * width)
+    d = (f"M{x0:.1f} {y0:.1f} C {c1[0]:.1f} {c1[1]:.1f}, {c2[0]:.1f} {c2[1]:.1f}, {ex:.1f} {ey:.1f} "
+         f"C {c3[0]:.1f} {c3[1]:.1f}, {c4[0]:.1f} {c4[1]:.1f}, {x0:.1f} {y0:.1f} Z")
+    out = f'<path d="{d}" fill="{fill}" stroke="{line}" stroke-width="{sw}" stroke-linejoin="round" opacity="{op}"/>'
+    if tip:
+        cid = _id("ft")
+        tx, ty = x0 + ux * length * (1 - tip_frac), y0 + uy * length * (1 - tip_frac)
+        out += (f'<clipPath id="{cid}"><path d="{d}"/></clipPath>'
+                f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="{length * tip_frac:.1f}" fill="{tip}" clip-path="url(#{cid})"/>'
+                f'<path d="{d}" fill="none" stroke="{line}" stroke-width="{sw}" stroke-linejoin="round"/>')
+        del tx, ty
+    if vein:
+        out += (f'<path d="M{x0 + ux * length * 0.12:.1f} {y0 + uy * length * 0.12:.1f} L{x0 + ux * length * 0.8:.1f} {y0 + uy * length * 0.8:.1f}" '
+                f'stroke="{vein}" stroke-width="{max(3, width * 0.32):.1f}" stroke-linecap="round" opacity="0.75"/>')
+    return out
+
+
+def feathered_dino_pro(x, y, s=1.0, kind="sino", palette="true", face="happy", pose="stand", flip=False, look=(0, 0),
+                       shadow=True, wings="folded"):
+    """An original cute small feathered dinosaur, facing right. (x, y) = the ground between its feet; ~520 px tall and
+    ~950 px long (with the tail) at s=1. kind: sino (Sinosauropteryx: very long banded tail, short fuzzy arms, bandit
+    mask, dark back / light belly), anchi (Anchiornis: long feathers on arms AND legs = four wings, white with black
+    tips, rusty mohawk crest, speckled face), micro (Microraptor: four wings, tail fan, black with a blue shimmer),
+    caihong (Caihong: bony crest on the snout, rainbow-shimmer ruff on the neck, dark body). palette: true (the colours
+    scientists reconstructed), silhouette, fossil (a stone imprint), outline (to colour in), green (an old-style guess).
+    pose: stand, or glide (body tilted, wings raised, legs stretched back, no shadow). wings: folded or open."""
+    P, sil = _dino_palette(kind, palette)
+    plain = sil or palette in ("fossil", "outline", "green")
+    line = P["line"]
+    sw = 8
+    st = f'stroke="{line}" stroke-width="{sw}" stroke-linejoin="round"'
+    bg_, bdef = _grad3(P, cx=0.45, cy=0.25, r=0.85)
+    body = P["base"] if plain else f"url(#{bg_})"
+    g = "" if plain else bdef
+    glide = pose == "glide"
+    four = kind in ("anchi", "micro")
+    winged = kind != "sino"
+    tail_len = {"sino": 1.25, "anchi": 0.85, "micro": 0.95, "caihong": 1.0}[kind]
+    if shadow and not glide:
+        g += ground_shadow(-60, 6, 520, 40, 0.3, "#2a1a10")
+
+    # ---------------- tail (behind everything)
+    L = 520 * tail_len
+    if glide:
+        tc = bez_pts((-95, -250), (-95 - L * 0.3, -262), (-95 - L * 0.65, -250), (-95 - L, -232), 30)
+    else:
+        tc = bez_pts((-95, -245), (-95 - L * 0.3, -285), (-95 - L * 0.65, -280), (-95 - L, -245), 30)
+    tw = [max(10, 104 * (1 - i / 30) ** 0.85) for i in range(31)]
+    tpoly = ribbon(tc, tw)
+    tail_d = smooth_d(tpoly[::2] if len(tpoly) > 40 else tpoly)
+    # feather fringe along the tail (feathered kinds)
+    if winged:
+        fr = ""
+        for i in range(6, 31, 3):
+            cx_, cy_ = tc[i]
+            ax_, ay_ = tc[i - 1]
+            ang = math.degrees(math.atan2(cy_ - ay_, cx_ - ax_))
+            ln = 56 + i * 1.7
+            fill = P["wing"] if not plain else P["base"]
+            vn = P["sheen"][i % len(P["sheen"])] if (P.get("sheen") and not plain) else None
+            fr += _feather_shape(cx_, cy_ - tw[i] * 0.2, ang - 40, ln, 22, fill, line, None, sw=4, vein=vn)
+            fr += _feather_shape(cx_, cy_ + tw[i] * 0.2, ang + 40, ln, 22, fill, line, None, sw=4, vein=vn)
+        if kind == "micro" and not sil:
+            ex_, ey_ = tc[-1]
+            for k, a in enumerate((-30, -12, 6, 24)):
+                fr += _feather_shape(ex_ + 20, ey_, 180 + a, 150, 24, P["wing"], line, None, sw=4,
+                                     vein=P["sheen"][k % 3] if P.get("sheen") else None)
+        elif kind == "micro":
+            ex_, ey_ = tc[-1]
+            for a in (-30, -12, 6, 24):
+                fr += _feather_shape(ex_ + 20, ey_, 180 + a, 150, 24, P["base"], line, None, sw=4)
+        g += fr
+    g += f'<path d="{tail_d}" fill="{body}" {st}/>'
+    if not plain:
+        cid = _id("tc")
+        bands = ""
+        if kind == "sino":
+            for i in range(4, 31, 3):
+                cx_, cy_ = tc[i]
+                ax_, ay_ = tc[i - 1]
+                a = math.atan2(cy_ - ay_, cx_ - ax_)
+                nx, ny = -math.sin(a), math.cos(a)
+                bands += (f'<path d="M{cx_ - nx * 80:.1f} {cy_ - ny * 80:.1f} L{cx_ + nx * 80:.1f} {cy_ + ny * 80:.1f}" '
+                          f'stroke="{P["band"]}" stroke-width="{max(14, 34 * (1 - i / 44)):.1f}"/>')
+        # light belly underside of the tail (countershading) and a top highlight
+        under = [(px, py + tw[i] * 0.32) for i, (px, py) in enumerate(tc)]
+        bands += f'<path d="{smooth_d(under, closed=False)}" stroke="{P["belly"]}" stroke-width="26" fill="none" opacity="0.55" stroke-linecap="round"/>'
+        top = [(px, py - tw[i] * 0.3) for i, (px, py) in enumerate(tc[:20])]
+        bands += f'<path d="{smooth_d(top, closed=False)}" stroke="{P["light"]}" stroke-width="12" fill="none" opacity="0.45" stroke-linecap="round"/>'
+        g += f'<clipPath id="{cid}"><path d="{tail_d}"/></clipPath><g clip-path="url(#{cid})">{bands}</g>'
+        g += f'<path d="{tail_d}" fill="none" {st}/>'
+
+    # ---------------- legs (far leg first)
+    if glide:
+        legs = [((-30, -230), (-110, -205), (-190, -215), (-250, -205)), ((0, -215), (-80, -185), (-160, -185), (-225, -170))]
+    else:
+        legs = [((-50, -215), (-20, -140), (-50, -64), (-30, -6)), ((-10, -210), (25, -132), (0, -60), (25, -4))]
+    for k, (hip, knee, ank, foot) in enumerate(legs):
+        col = _shade(P["leg"], -0.25) if (k == 0 and not plain) else P["leg"]
+        if sil:
+            col = P["base"]
+        if four:
+            # long leg feathers sweeping back = the "hind wings"
+            for j in range(6):
+                t = j / 5
+                px = knee[0] + (ank[0] - knee[0]) * t * 0.9
+                py = knee[1] + (ank[1] - knee[1]) * t * 0.9
+                ang = 160 - j * 6 if not glide else 175 - j * 4
+                ln = 150 - j * 8 if not glide else 190 - j * 10
+                fill = P["wing"] if not sil else P["base"]
+                if k == 0 and not plain:
+                    fill = _shade(P["wing"], -0.12)
+                vn = P["sheen"][j % len(P["sheen"])] if (P.get("sheen") and not plain) else None
+                g += _feather_shape(px, py, ang, ln, 22, fill, line, None if plain or kind == "micro" else P["tip"], 0.3, sw=4, vein=vn)
+        g += _leg_path([knee, ank, foot], 34, 20, col, line)
+        if not glide:
+            for tx, ty in ((foot[0] + 56, foot[1] + 2), (foot[0] + 34, foot[1] + 10), (foot[0] - 22, foot[1] + 2)):
+                g += _leg_path([foot, (tx, ty)], 20, 9, col, line)
+                g += f'<circle cx="{tx}" cy="{ty}" r="5" fill="{P["claw"]}"/>'
+        else:
+            for tx, ty in ((foot[0] - 50, foot[1] - 8), (foot[0] - 46, foot[1] + 14), (foot[0] - 30, foot[1] + 26)):
+                g += _leg_path([foot, (tx, ty)], 18, 8, col, line)
+        thigh = [(hip[0] - 62, hip[1] - 10), (hip[0], hip[1] - 52), (hip[0] + 58, hip[1] - 6), (knee[0] + 22, knee[1] + 4), (knee[0] - 22, knee[1] + 8)]
+        tfill = body if k == 1 else (P["dark"] if not plain else P["base"])
+        if palette == "outline":
+            tfill = "#ffffff"
+        g += f'<path d="{fluffy(thigh, 0.18)}" fill="{tfill}" {st}/>'
+
+    # ---------------- torso, neck and head
+    rot = -8 if glide else 0
+    torso = [(-115, -250), (-90, -312), (-10, -340), (80, -326), (128, -282), (118, -214), (52, -176), (-40, -178), (-98, -204)]
+    neck_c = bez_pts((70, -300), (120, -330), (150, -380), (170, -432), 10)
+    neck_w = [124, 118, 112, 106, 100, 96, 92, 90, 88, 86, 86]
+    neck_poly = ribbon(neck_c, neck_w)
+    head = [(146, -470), (164, -510), (212, -522), (258, -500), (294, -476), (300, -454), (282, -434), (236, -420), (180, -418), (146, -440)]
+    tb = f'<path d="{fluffy(torso, 0.10)}" fill="{body}" {st}/>'
+    nb = f'<path d="{smooth_d(neck_poly[::1])}" fill="{body}" {st}/>'
+    hb = f'<path d="{smooth_d(head)}" fill="{body}" {st}/>'
+    front = tb + nb
+    if not plain:
+        # countershading: a light belly from chin to tail base
+        cid = _id("bc")
+        bel = smooth_d([(-100, -205), (-40, -196), (50, -194), (112, -236), (150, -330), (176, -420), (210, -424), (196, -360), (150, -250), (60, -170), (-40, -170)])
+        front += (f'<clipPath id="{cid}"><path d="{fluffy(torso, 0.10)}"/><path d="{smooth_d(neck_poly)}"/></clipPath>'
+                  f'<path d="{bel}" fill="{P["belly"]}" clip-path="url(#{cid})" opacity="0.9"/>'
+                  f'<path d="M-80 -300 C -30 -330, 40 -335, 90 -318" stroke="{P["light"]}" stroke-width="12" fill="none" opacity="0.4" stroke-linecap="round"/>')
+        front += nb.replace(f'fill="{body}"', 'fill="none"')
+        front += tb.replace(f'fill="{body}"', 'fill="none"')
+    if kind == "caihong" and not plain:
+        # the shaggy rainbow ruff around the neck and the back of the head
+        cols = P["sheen"]
+        rg, rdef = linear([(k / (len(cols) - 1), c, 1) for k, c in enumerate(cols)], x1=0, y1=1, x2=1, y2=0)
+        ruff = [(40, -276), (62, -334), (94, -392), (122, -446), (158, -486), (198, -496), (222, -472), (218, -428), (204, -376), (184, -318), (160, -266), (104, -240)]
+        dense = []
+        for k in range(len(ruff)):
+            (ax_, ay_), (bx_, by_) = ruff[k], ruff[(k + 1) % len(ruff)]
+            dense += [(ax_, ay_), ((ax_ + bx_) / 2, (ay_ + by_) / 2)]
+        front += rdef + f'<path d="{fluffy(dense, 0.45)}" fill="url(#{rg})" stroke="{line}" stroke-width="6" stroke-linejoin="round" opacity="0.95"/>'
+        for k in range(9):
+            fx_, fy_ = 90 + k * 14, -300 - k * 18
+            front += f'<path d="M{fx_} {fy_} q 18 10 30 -4" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.55" stroke-linecap="round"/>'
+    # wings (arm feathers), drawn over the torso
+    wing = ""
+    if winged:
+        if wings == "open" or glide:
+            arm = [(40, -300), (-20, -390), (-80, -450)]
+            angs = [(178 + j * 8) for j in range(8)]
+        else:
+            arm = [(70, -282), (118, -238), (168, -246)]
+            angs = [(120 + j * 7) for j in range(8)]
+        for j in range(8):
+            t = j / 7
+            seg = 0 if t < 0.5 else 1
+            tt = t * 2 if seg == 0 else (t - 0.5) * 2
+            ax_ = arm[seg][0] + (arm[seg + 1][0] - arm[seg][0]) * tt
+            ay_ = arm[seg][1] + (arm[seg + 1][1] - arm[seg][1]) * tt
+            ln = 150 + j * 14 if kind != "caihong" else 110 + j * 10
+            if wings == "open" or glide:
+                ln = 130 + j * 22
+            if wings != "open" and not glide:
+                ang = angs[7 - j]
+            else:
+                ang = angs[j]
+            fill = P["wing"] if not sil else P["base"]
+            vn = P["sheen"][j % len(P["sheen"])] if (P.get("sheen") and not plain) else None
+            wing += _feather_shape(ax_, ay_, ang, ln, 24, fill, line, None if plain or kind in ("caihong", "micro") else P["tip"], 0.3, sw=4, vein=vn)
+        wing += _leg_path(arm, 30, 18, body if not plain else P["base"], line)
+        if palette == "outline":
+            wing = wing
+        for cx_, cy_ in (arm[2],):
+            for a in (-30, 0, 30):
+                ex_ = cx_ + 22 * math.cos(math.radians(a - 20))
+                ey_ = cy_ + 22 * math.sin(math.radians(a - 20))
+                wing += f'<path d="M{cx_} {cy_} L{ex_:.1f} {ey_:.1f}" stroke="{P["claw"]}" stroke-width="6" stroke-linecap="round"/>'
+    else:
+        # short fuzzy arms with three tiny claws
+        arm = [(80, -268), (120, -226), (160, -232)]
+        wing += _leg_path(arm, 30, 18, body if not plain else P["base"], line)
+        for a in (-40, -5, 30):
+            ex_ = 160 + 20 * math.cos(math.radians(a))
+            ey_ = -232 + 20 * math.sin(math.radians(a))
+            wing += f'<path d="M160 -232 L{ex_:.1f} {ey_:.1f}" stroke="{P["claw"]}" stroke-width="6" stroke-linecap="round"/>'
+    hd = hb
+    if not plain:
+        cid = _id("hc")
+        hd += f'<clipPath id="{cid}"><path d="{smooth_d(head)}"/></clipPath><g clip-path="url(#{cid})">'
+        hd += f'<path d="M150 -436 C 200 -420, 260 -424, 316 -446 L316 -400 L140 -400 Z" fill="{P["belly"]}" opacity="0.85"/>'
+        if P.get("mask"):
+            hd += f'<path d="M150 -500 C 190 -486, 240 -486, 300 -472 L300 -446 C 240 -456, 190 -456, 150 -462 Z" fill="{P["mask"]}" opacity="0.92"/>'
+        hd += f'<ellipse cx="220" cy="-498" rx="70" ry="16" fill="{P["light"]}" opacity="0.45"/></g>'
+        hd += hb.replace(f'fill="{body}"', 'fill="none"')
+    if kind == "anchi":
+        cr = P["crest"] if not sil else P["base"]
+        for k, (cx_, cy_, a, ln) in enumerate(((160, -496, -140, 70), (180, -510, -125, 82), (200, -516, -110, 86), (222, -514, -98, 74), (240, -506, -86, 58))):
+            hd += _feather_shape(cx_, cy_, a, ln, 15, cr, line, None, sw=4)
+        if not plain:
+            for k, (dx_, dy_) in enumerate(((262, -446), (276, -458), (250, -458), (288, -446), (238, -444), (268, -470))):
+                hd += f'<circle cx="{dx_}" cy="{dy_}" r="{5 if k % 2 else 6}" fill="{"#7a3a1a" if k % 2 else "#2b2f3c"}" opacity="0.8"/>'
+    if kind == "caihong":
+        cr = P["crest"] if not sil else P["base"]
+        hd += f'<path d="M246 -500 C 258 -540, 288 -532, 297 -472 C 282 -478, 262 -488, 246 -500 Z" fill="{cr}" stroke="{line}" stroke-width="6" stroke-linejoin="round"/>'
+        if not plain:
+            hd += f'<path d="M256 -504 C 264 -524, 278 -522, 286 -494" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.45" stroke-linecap="round"/>'
+    if kind == "micro" and not plain:
+        sh = P["sheen"]
+        for k, (d, c) in enumerate((("M-60 -318 C -10 -338, 50 -336, 96 -314", sh[0]), ("M128 -352 C 138 -376, 146 -392, 156 -410", sh[1]),
+                                    ("M176 -506 C 210 -518, 250 -510, 286 -486", sh[2]))):
+            hd += f'<path d="{d}" stroke="{c}" stroke-width="14" fill="none" opacity="0.75" stroke-linecap="round"/>'
+    if not sil:
+        if palette == "fossil":
+            hd += f'<circle cx="218" cy="-468" r="12" fill="none" stroke="{line}" stroke-width="5"/>'
+        else:
+            hd += cute_face(214, -468, 0.62, face if palette != "fossil" else "calm", line=line if palette != "micro" else "#05060c",
+                            iris=P["iris"], look=look, eye_gap=30, eye_r=26, mouth=False, blush="#ff9f9f")
+            hd += f'<path d="M252 -440 C 266 -430, 282 -432, 293 -446" stroke="{line}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+            hd += f'<ellipse cx="286" cy="-468" rx="5" ry="3.5" fill="{line}"/>'
+    hd = f'<g transform="translate(172 -432) scale(1.34) translate(-172 432)">{hd}</g>'
+    g += front + wing + hd if not glide else front + hd + wing
+    if glide:
+        g = f'<g transform="rotate({rot} 0 -260)">{g}</g>'
+    if kind == "micro" and not plain:
+        g += ""
+    return _g(x, y, s, flip, g)
+
+
+SAURO = {
+    "speckled": dict(light="#b9b4a6", base="#8a8577", dark="#5e5a50", line="#2e2b26", belly="#cfc9b8", spot="#3a2a22",
+                     spot2="#7a4a2a", iris="#c98a2c"),
+    "gray": dict(light="#c4c8d0", base="#9aa0aa", dark="#6a707c", line="#343844", belly="#d8dbe2", spot=None, spot2=None,
+                 iris="#c98a2c"),
+    "green": DINO_ALT["green"] | dict(spot=None, spot2=None),
+    "outline": dict(DINO_ALT["outline"], spot=None, spot2=None),
+}
+
+
+def sauropod_pro(x, y, s=1.0, palette="speckled", face="happy", flip=False, look=(0, 0), shadow=True, neck=0.0, seed=3):
+    """An original cute young long-necked dinosaur (a young Diplodocus-like sauropod), facing right: long neck up,
+    small head, four pillar legs, a long whip tail. (x, y) = the ground under its middle; ~620 px tall and ~1300 px long
+    at s=1. palette: speckled (clusters of dark spots and patches on its scales - the 2025 colour-clue look), gray (the
+    old plain-grey guess), green, outline, silhouette. neck: 0 = up, 1 = reaching forward and down. The long whip tail
+    reaches about 1000 px behind (x, y) at s=1."""
+    sil = palette == "silhouette"
+    P = dict(_sil(SAURO["gray"]), spot=None, spot2=None) if sil else SAURO[palette]
+    plain = sil or palette in ("outline", "green")
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    gid, gdef = _grad3(P, cx=0.45, cy=0.25, r=0.9)
+    body = P["base"] if plain else f"url(#{gid})"
+    g = "" if plain else gdef
+    if shadow:
+        g += ground_shadow(0, 6, 760, 46, 0.3, "#2a1a10")
+    far = _shade(P["base"], -0.22) if not plain else P["base"]
+    if palette == "outline":
+        far = "#ffffff"
+    # far legs
+    for lx in (-150, 140):
+        g += (f'<path d="M{lx - 44} -230 C {lx - 52} -160, {lx - 48} -80, {lx - 44} -22 Q {lx - 42} 4 {lx} 4 Q {lx + 42} 4 {lx + 44} -22 '
+              f'C {lx + 48} -80, {lx + 52} -160, {lx + 44} -230 Z" fill="{far}" {st}/>')
+    # tail
+    tc = bez_pts((-230, -290), (-520, -300), (-760, -200), (-1000, -120), 30)
+    tw = [max(6, 150 * (1 - i / 30) ** 1.25) for i in range(31)]
+    tail_d = smooth_d(ribbon(tc, tw)[::2])
+    g += f'<path d="{tail_d}" fill="{body}" {st}/>'
+    # neck
+    nx_ = 200 + 220 * neck
+    ny_ = -620 + 360 * neck
+    nc = bez_pts((150, -320), (230, -400), (nx_ - 60, ny_ + 120), (nx_, ny_), 16)
+    nw = [170 - i * 6.5 for i in range(17)]
+    neck_d = smooth_d(ribbon(nc, nw)[::2])
+    # body
+    torso = [(-260, -300), (-200, -400), (-40, -440), (120, -420), (230, -360), (240, -260), (150, -200), (-80, -190), (-230, -220)]
+    # near legs
+    for lx in (-110, 180):
+        g += (f'<path d="M{lx - 54} -270 C {lx - 62} -180, {lx - 58} -90, {lx - 52} -24 Q {lx - 50} 6 {lx} 6 Q {lx + 50} 6 {lx + 52} -24 '
+              f'C {lx + 58} -90, {lx + 62} -180, {lx + 54} -270 Z" fill="{body}" {st}/>')
+        if not sil:
+            g += "".join(f'<path d="M{lx + dx} 2 q 8 -20 16 0" stroke="{line}" stroke-width="5" fill="#f1e6d0"/>' for dx in (-38, -8, 22))
+            if not plain:
+                g += f'<path d="M{lx - 30} -230 C {lx - 36} -160, {lx - 34} -100, {lx - 30} -50" stroke="{P["light"]}" stroke-width="10" fill="none" opacity="0.45" stroke-linecap="round"/>'
+    g += f'<path d="{neck_d}" fill="{body}" {st}/>'
+    g += f'<path d="{smooth_d(torso)}" fill="{body}" {st}/>'
+    if not plain:
+        cid = _id("sc")
+        inner = (f'<path d="M-260 -230 C -100 -200, 120 -200, 240 -250 L240 -170 L-260 -170 Z" fill="{P["belly"]}" opacity="0.8"/>'
+                 f'<path d="M-180 -390 C -80 -430, 60 -436, 180 -400" stroke="{P["light"]}" stroke-width="16" fill="none" opacity="0.5" stroke-linecap="round"/>')
+        # hexagon scale hints
+        rr = random.Random(seed)
+        for k in range(26):
+            hx, hy = rr.uniform(-230, 220), rr.uniform(-420, -230)
+            inner += f'<path d="{smooth_d(_hex_pts(14, 0, hx, hy))}" fill="none" stroke="{P["dark"]}" stroke-width="3" opacity="0.35"/>'
+        if P.get("spot"):
+            for k in range(11):
+                cx_, cy_ = rr.uniform(-220, 200), rr.uniform(-420, -260)
+                for j in range(rr.randint(3, 6)):
+                    inner += (f'<circle cx="{cx_ + rr.uniform(-26, 26):.0f}" cy="{cy_ + rr.uniform(-18, 18):.0f}" r="{rr.uniform(6, 13):.0f}" '
+                              f'fill="{P["spot"] if j % 3 else P["spot2"]}" opacity="0.85"/>')
+        g += f'<clipPath id="{cid}"><path d="{smooth_d(torso)}"/></clipPath><g clip-path="url(#{cid})">{inner}</g>'
+        g += f'<path d="{smooth_d(torso)}" fill="none" {st}/>'
+        # spots on neck and tail too
+        cid2 = _id("sn")
+        inner2 = ""
+        for i in range(2, 15, 2):
+            px, py = nc[i]
+            for j in range(3):
+                inner2 += f'<circle cx="{px + rr.uniform(-30, 30):.0f}" cy="{py + rr.uniform(-20, 20):.0f}" r="{rr.uniform(5, 10):.0f}" fill="{P["spot"] or P["dark"]}" opacity="{0.8 if P.get("spot") else 0}"/>'
+        for i in range(2, 26, 3):
+            px, py = tc[i]
+            for j in range(3):
+                inner2 += f'<circle cx="{px + rr.uniform(-25, 25):.0f}" cy="{py + rr.uniform(-18, 18):.0f}" r="{rr.uniform(5, 10):.0f}" fill="{P["spot"] or P["dark"]}" opacity="{0.8 if P.get("spot") else 0}"/>'
+        inner2 += f'<path d="{smooth_d([(px + 30, py) for px, py in nc], closed=False)}" stroke="{P["belly"]}" stroke-width="40" fill="none" opacity="0.5"/>'
+        g += f'<clipPath id="{cid2}"><path d="{neck_d}"/><path d="{tail_d}"/></clipPath><g clip-path="url(#{cid2})">{inner2}</g>'
+        g += f'<path d="{neck_d}" fill="none" {st}/><path d="{tail_d}" fill="none" {st}/>'
+    # head
+    hx, hy = nx_ + 30, ny_ - 20
+    hsc = f'translate({hx} {hy}) scale(1.25) translate({-hx} {-hy})'
+    g += f'<g transform="{hsc}">'
+    hd = [(hx - 70, hy + 10), (hx - 56, hy - 40), (hx, hy - 58), (hx + 70, hy - 40), (hx + 110, hy - 6), (hx + 104, hy + 26), (hx + 40, hy + 40), (hx - 40, hy + 40)]
+    g += f'<path d="{smooth_d(hd)}" fill="{body}" {st}/>'
+    if not sil:
+        if not plain:
+            g += f'<ellipse cx="{hx + 10}" cy="{hy - 38}" rx="50" ry="10" fill="{P["light"]}" opacity="0.5"/>'
+        g += cute_face(hx + 18, hy - 8, 0.7, face, line=line, iris=P["iris"], look=look, eye_gap=30, eye_r=24, mouth=False, blush="#ff9f9f")
+        g += f'<path d="M{hx + 56} {hy + 20} q 22 10 44 -6" stroke="{line}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+        g += f'<ellipse cx="{hx + 96}" cy="{hy - 14}" rx="5" ry="4" fill="{line}"/>'
+    g += '</g>'
+    return _g(x, y, s, flip, g)
+
+
+def trex_pro(x, y, s=1.0, palette="outline", face="happy", flip=False, look=(0, 0), shadow=True, qmarks=False):
+    """An original, friendly (not scary) T. rex standing, facing right: big round head with a closed smiling mouth (no
+    teeth showing), tiny arms, strong legs, long tail. (x, y) = the ground under it; ~700 px tall at s=1. palette:
+    outline (black lines on white, a coloring-book page), green, silhouette, or "crayon" (outline with soft crayon
+    scribbles in many colours). qmarks=True sprinkles little question marks on the body (colours unknown)."""
+    sil = palette == "silhouette"
+    if sil:
+        P = dict(_sil(DINO_ALT["green"]))
+    elif palette == "crayon":
+        P = DINO_ALT["outline"]
+    else:
+        P = DINO_ALT[palette]
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="9" stroke-linejoin="round"'
+    body = P["base"]
+    g = ""
+    if shadow:
+        g += ground_shadow(-40, 6, 520, 44, 0.28, "#2a1a10")
+    far = _shade(P["base"], -0.2) if palette == "green" else P["base"]
+    # far leg
+    g += f'<path d="M-90 -300 C -140 -220, -120 -120, -70 -60 L-90 -8 L-10 -8 L-20 -70 C -40 -160, -20 -230, 0 -280 Z" fill="{far}" {st}/>'
+    # tail
+    tc = bez_pts((-150, -330), (-320, -340), (-470, -290), (-600, -200), 24)
+    tw = [max(10, 170 * (1 - i / 24) ** 0.9) for i in range(25)]
+    tail_d = smooth_d(ribbon(tc, tw)[::2])
+    g += f'<path d="{tail_d}" fill="{body}" {st}/>'
+    torso = [(-170, -330), (-120, -440), (20, -500), (150, -470), (200, -380), (170, -270), (60, -210), (-80, -220), (-160, -260)]
+    g += f'<path d="{smooth_d(torso)}" fill="{body}" {st}/>'
+    # near leg (big thigh)
+    g += (f'<path d="M-60 -360 C 40 -380, 90 -280, 60 -200 C 50 -150, 40 -100, 50 -60 L80 -8 L-10 -8 L0 -70 '
+          f'C -20 -140, -90 -200, -110 -280 C -116 -330, -96 -356, -60 -360 Z" fill="{body}" {st}/>')
+    if not sil:
+        g += "".join(f'<path d="M{dx} -8 q 8 -18 16 0" stroke="{line}" stroke-width="5" fill="#ffffff"/>' for dx in (-4, 26, 56))
+    # tiny arm
+    g += f'<path d="M150 -360 Q 196 -340 210 -300" stroke="{line}" stroke-width="30" fill="none" stroke-linecap="round"/>'
+    g += f'<path d="M150 -360 Q 196 -340 210 -300" stroke="{body}" stroke-width="16" fill="none" stroke-linecap="round"/>'
+    g += f'<path d="M210 -300 l 14 6 M210 -300 l 6 14" stroke="{line}" stroke-width="7" stroke-linecap="round"/>'
+    # head
+    head = [(110, -560), (150, -660), (260, -690), (380, -650), (420, -580), (400, -520), (300, -500), (190, -490), (120, -510)]
+    g += f'<path d="M110 -500 C 120 -560, 170 -560, 190 -480 L150 -440 Z" fill="{body}" {st}/>'
+    g += f'<path d="{smooth_d(head)}" fill="{body}" {st}/>'
+    if not sil:
+        g += f'<path d="M250 -540 C 300 -520, 360 -524, 404 -556" stroke="{line}" stroke-width="7" fill="none" stroke-linecap="round"/>'
+        g += f'<ellipse cx="392" cy="-628" rx="7" ry="5" fill="{line}"/>'
+        g += cute_face(276, -604, 0.95, face, line=line, iris=P["iris"], look=look, eye_gap=34, eye_r=26, mouth=False, blush="#ff9fb8")
+        if palette == "green":
+            g += f'<path d="M-100 -440 C -20 -490, 100 -500, 180 -460" stroke="{P["light"]}" stroke-width="16" fill="none" opacity="0.5" stroke-linecap="round"/>'
+    if palette == "crayon":
+        rr = random.Random(7)
+        cols = ("#ff5a6e", "#ffd23f", "#4dc96a", "#4d9dff", "#b98cff", "#ff9a3d")
+        sc = ""
+        for k in range(16):
+            cx_, cy_ = rr.uniform(-140, 160), rr.uniform(-460, -260)
+            c = rr.choice(cols)
+            sc += (f'<path d="M{cx_:.0f} {cy_:.0f} l 40 -14 l -34 26 l 44 -12 l -36 24" stroke="{c}" stroke-width="9" fill="none" '
+                   f'opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/>')
+        cid = _id("tr")
+        g += f'<clipPath id="{cid}"><path d="{smooth_d(torso)}"/></clipPath><g clip-path="url(#{cid})">{sc}</g>'
+    if qmarks:
+        for k, (qx, qy, qs) in enumerate(((-60, -380, 60), (60, -420, 70), (-300, -300, 50), (40, -290, 54), (-150, -440, 46))):
+            g += (f'<text x="{qx}" y="{qy}" font-family="Luckiest Guy" font-size="{qs}" fill="#ffffff" stroke="{line}" stroke-width="6" '
+                  f'paint-order="stroke" text-anchor="middle" transform="rotate({(-12, 10, -6, 14, 8)[k]} {qx} {qy})">?</text>')
+    return _g(x, y, s, flip, g)
+
+
+MELANO = {"sausage": ("#2a2a36", "#5a5a70", "#0e0e16"), "meatball": ("#c0582a", "#ef8a52", "#7a2e12"),
+          "pancake": ("#3a2a5a", "#7a6ad0", "#1a1030"), "plain": ("#b8bccb", "#e4e7f0", "#7a7f94")}
+
+
+def melanosome_pro(x, y, kind="sausage", s=1.0, rot=0, color=None, face=None, look=(0, 0), shimmer=False):
+    """A cute colour packet (melanosome), drawn huge: kind sausage (long - black), meatball (round - rusty red-brown),
+    pancake (wide and flat - shimmering). color: one of MELANO's keys or None for the kind's own colour ("plain" = a
+    grey packet whose colour is hidden, for quizzes). face: a cute_face mood or None. ~200 px long at s=1."""
+    base, light, dark = MELANO[color or kind]
+    line = _shade(dark, -0.3)
+    gid, gdef = radial([(0, light, 1), (0.6, base, 1), (1, dark, 1)], cx=0.38, cy=0.3, r=0.8)
+    if kind == "sausage":
+        shape = f'<rect x="-100" y="-34" width="200" height="68" rx="34" fill="url(#{gid})" stroke="{line}" stroke-width="7"/>'
+        hl = '<path d="M-70 -18 H60" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.4"/>'
+        fs = 0.55
+    elif kind == "meatball":
+        shape = f'<circle cx="0" cy="0" r="62" fill="url(#{gid})" stroke="{line}" stroke-width="7"/>'
+        hl = '<path d="M-38 -30 Q -20 -48 6 -50" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.45"/>'
+        fs = 0.6
+    else:
+        shape = f'<ellipse cx="0" cy="0" rx="110" ry="30" fill="url(#{gid})" stroke="{line}" stroke-width="7"/>'
+        hl = '<path d="M-80 -12 H70" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.45"/>'
+        fs = 0.5
+    out = gdef + shape + hl
+    if shimmer:
+        sg, sdef = linear([(0, "#ff4fb8", 0.7), (0.35, "#3d7dff", 0.7), (0.7, "#2fe0d0", 0.7), (1, "#ffd23f", 0.7)], x1=0, y1=0, x2=1, y2=0)
+        out += sdef + f'<ellipse cx="0" cy="-4" rx="96" ry="14" fill="url(#{sg})"/>'
+    if face:
+        out += cute_face(0, -4, fs, face, line="#ffffff" if (color or kind) in ("sausage", "pancake") else line,
+                         iris="#ffd23f" if (color or kind) in ("sausage", "pancake") else "#2f7bff", look=look, eye_gap=34, eye_r=20, mouth_y=26)
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{out}</g>'
+
+
+def feather_pro(x, y, s=1.0, rot=0, color="#c8673a", tip=None, sheen=None, line=None, bands=None):
+    """A single big feather (quill at the bottom, ~420 px tall at s=1, pointing up before rot). tip: a colour for the
+    tip; sheen: a list of colours for a rainbow shimmer; bands: a colour for stripes across the vane."""
+    line = line or _shade(color, -0.55)
+    gid, gdef = linear([(0, _shade(color, 0.35), 1), (1, _shade(color, -0.15), 1)], x1=0, y1=0, x2=1, y2=0)
+    vane = "M0 -420 C 70 -380, 90 -240, 60 -80 C 40 -40, 14 -20, 0 -10 C -14 -20, -40 -40, -60 -80 C -90 -240, -70 -380, 0 -420 Z"
+    out = gdef + f'<path d="{vane}" fill="url(#{gid})" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+    cid = _id("fv")
+    inner = ""
+    if bands:
+        for k in range(4):
+            yy = -360 + k * 80
+            inner += f'<path d="M-90 {yy} Q 0 {yy - 30} 90 {yy}" stroke="{bands}" stroke-width="30" fill="none"/>'
+    if tip:
+        inner += f'<circle cx="0" cy="-420" r="110" fill="{tip}"/>'
+    if sheen:
+        sg, sdef = linear([(k / (len(sheen) - 1), c, 0.85) for k, c in enumerate(sheen)], x1=0, y1=0, x2=1, y2=1)
+        inner += sdef + f'<path d="{vane}" fill="url(#{sg})"/>'
+    for k in range(9):
+        yy = -380 + k * 40
+        inner += (f'<path d="M0 {yy + 30} L-70 {yy}" stroke="{line}" stroke-width="3" opacity="0.35"/>'
+                  f'<path d="M0 {yy + 30} L70 {yy}" stroke="{line}" stroke-width="3" opacity="0.35"/>')
+    out += f'<clipPath id="{cid}"><path d="{vane}"/></clipPath><g clip-path="url(#{cid})">{inner}</g>'
+    out += f'<path d="{vane}" fill="none" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+    out += f'<path d="M0 -400 L0 70" stroke="{line}" stroke-width="12" stroke-linecap="round"/><path d="M0 -380 L0 60" stroke="#fff6e0" stroke-width="5" stroke-linecap="round"/>'
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{out}</g>'
+
+
+def crayon_pro(x, y, s=1.0, color="#ff5a6e", rot=0, label=True):
+    """A chunky wax crayon, ~360 px long at s=1, lying along +x before rot ((x, y) = its middle)."""
+    line = _shade(color, -0.55)
+    gid, gdef = linear([(0, _shade(color, 0.4), 1), (0.5, color, 1), (1, _shade(color, -0.3), 1)])
+    out = (gdef + f'<path d="M-180 -34 H130 L190 -6 Q 200 0 190 6 L130 34 H-180 Q -192 0 -180 -34 Z" fill="url(#{gid})" stroke="{line}" stroke-width="6" stroke-linejoin="round"/>'
+           f'<path d="M130 -34 L130 34" stroke="{line}" stroke-width="5"/>')
+    if label:
+        out += (f'<rect x="-120" y="-34" width="200" height="68" fill="#ffffff" opacity="0.9" stroke="{line}" stroke-width="5"/>'
+                f'<path d="M-100 -12 H60 M-100 12 H40" stroke="{color}" stroke-width="8" stroke-linecap="round"/>')
+    out += '<path d="M-170 -20 H120" stroke="#ffffff" stroke-width="6" opacity="0.35" stroke-linecap="round"/>'
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{out}</g>'
+
+
+def coloring_page_pro(x, y, w=760, h=560, inside="", rot=0):
+    """A sheet of white paper with a soft shadow; `inside` is drawn in page coordinates ((0, 0) = page centre)."""
+    sid, sdef = shadow_filter(0, 12, 12, 0.3)
+    out = (sdef + f'<g filter="url(#{sid})"><rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="10" fill="#ffffff" stroke="#c9cfe0" stroke-width="5"/></g>'
+           f'<path d="M{w / 2 - 70} {-h / 2} L{w / 2} {-h / 2 + 70} L{w / 2 - 70} {-h / 2 + 70} Z" fill="#e8ecf6" stroke="#c9cfe0" stroke-width="4"/>')
+    cid = _id("pg")
+    out += f'<clipPath id="{cid}"><rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}"/></clipPath><g clip-path="url(#{cid})">{inside}</g>'
+    return f'<g transform="translate({x} {y}) rotate({rot})">{out}</g>'
+
+
+BIRDS = {
+    "crow": dict(light="#3d4a72", base="#1c2030", dark="#0b0d16", line="#04050a", beak="#2a2c38", iris="#ffd23f", leg="#2a2c38",
+                 sheen=("#4d7dff", "#9a6bff", "#38d0ff")),
+    "humming": dict(light="#8affc0", base="#1fb07a", dark="#0d6a4a", line="#063a28", beak="#2a2c38", iris="#2f2a40", leg="#2a2c38",
+                    throat=("#ff4fb8", "#ff7a3d", "#ffd23f"), belly="#e8f4ec"),
+}
+
+
+def crow_pro(x, y, s=1.0, palette="crow", face="happy", flip=False, look=(0, 0), shadow=True):
+    """An original cute crow standing, facing right, glossy black with a blue-violet shimmer. (x, y) = under its feet;
+    ~360 px tall at s=1. palette: crow, silhouette."""
+    sil = palette == "silhouette"
+    P = dict(_sil(BIRDS["crow"]), sheen=None) if sil else BIRDS["crow"]
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="7" stroke-linejoin="round"'
+    gid, gdef = _grad3(P, cx=0.4, cy=0.25, r=0.85)
+    body = P["base"] if sil else f"url(#{gid})"
+    g = "" if sil else gdef
+    if shadow:
+        g += ground_shadow(0, 4, 220, 26, 0.3, "#1a1a2a")
+    g += f'<path d="M-60 -150 L-190 -110 L-180 -80 L-60 -110 Z" fill="{body}" {st}/>'
+    for lx in (-14, 22):
+        g += _leg_path([(lx, -80), (lx - 4, -10), (lx + 30, -2)], 16, 8, P["leg"], line)
+        g += _leg_path([(lx - 4, -10), (lx - 30, -2)], 14, 7, P["leg"], line)
+    g += f'<path d="{smooth_d([(-80, -150), (-40, -230), (40, -250), (90, -200), (80, -110), (20, -76), (-50, -90)])}" fill="{body}" {st}/>'
+    g += f'<path d="{smooth_d([(-60, -170), (-10, -220), (50, -200), (40, -140), (-20, -110), (-80, -120)])}" fill="{P["dark"] if not sil else body}" {st}/>'
+    g += f'<circle cx="70" cy="-270" r="62" fill="{body}" {st}/>'
+    g += f'<path d="M118 -290 L190 -262 L120 -244 Z" fill="{P["beak"]}" {st}/>'
+    if not sil:
+        for k, (d, c) in enumerate((("M-50 -200 C -10 -226, 30 -230, 60 -214", P["sheen"][0]), ("M30 -312 C 60 -330, 96 -322, 112 -300", P["sheen"][1]),
+                                    ("M-120 -118 L-60 -132", P["sheen"][2]))):
+            g += f'<path d="{d}" stroke="{c}" stroke-width="10" fill="none" opacity="0.7" stroke-linecap="round"/>'
+        g += cute_face(76, -276, 0.6, face, line="#000000", iris=P["iris"], look=look, eye_gap=30, eye_r=24, mouth=False, blush="#ff9f9f")
+    return _g(x, y, s, flip, g)
+
+
+def hummingbird_pro(x, y, s=1.0, palette="humming", face="happy", flip=False, look=(0, 0), wings=0.0):
+    """An original cute hummingbird hovering, facing right: green back, a rainbow-shimmer throat, long thin beak, blurred
+    wings. (x, y) = body centre; ~300 px wide at s=1. wings 0..1 changes the wing angle (for flapping layers).
+    palette: humming, silhouette."""
+    sil = palette == "silhouette"
+    P = dict(_sil(BIRDS["humming"]), throat=None) if sil else BIRDS["humming"]
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="6" stroke-linejoin="round"'
+    gid, gdef = _grad3(P, cx=0.4, cy=0.25, r=0.85)
+    body = P["base"] if sil else f"url(#{gid})"
+    g = "" if sil else gdef
+    wa = -60 + wings * 50
+    g += f'<g transform="rotate({wa} -10 -30)"><path d="M-10 -30 C -60 -160, -10 -230, 40 -200 C 50 -140, 30 -80, -10 -30 Z" fill="{"#d8fff0" if not sil else body}" opacity="{0.75 if not sil else 1}" {st}/></g>'
+    g += f'<path d="M-60 10 L-150 40 L-140 70 L-50 40 Z" fill="{body}" {st}/>'
+    g += f'<path d="{smooth_d([(-70, 20), (-20, -50), (60, -60), (100, -20), (80, 40), (0, 60), (-60, 50)])}" fill="{body}" {st}/>'
+    if not sil:
+        g += f'<path d="{smooth_d([(-40, 40), (20, 20), (80, 30), (60, 56), (0, 62)])}" fill="{P["belly"]}" opacity="0.9"/>'
+        tg, tdef = linear([(0, P["throat"][0], 1), (0.5, P["throat"][1], 1), (1, P["throat"][2], 1)], x1=0, y1=0, x2=1, y2=1)
+        g += tdef + f'<path d="M70 -20 C 110 -10, 120 20, 96 40 C 80 30, 66 10, 70 -20 Z" fill="url(#{tg})" stroke="{line}" stroke-width="4"/>'
+    g += f'<circle cx="96" cy="-56" r="44" fill="{body}" {st}/>'
+    g += f'<path d="M134 -60 L250 -50 L134 -44 Z" fill="{P["beak"]}" stroke="{line}" stroke-width="4" stroke-linejoin="round"/>'
+    g += f'<g transform="rotate({wa + 20} 0 -20)"><path d="M0 -20 C -40 -170, 20 -240, 70 -200 C 80 -140, 50 -70, 0 -20 Z" fill="{"#eafff6" if not sil else body}" opacity="{0.85 if not sil else 1}" {st}/></g>'
+    if not sil:
+        g += cute_face(100, -62, 0.48, face, line=line, iris=P["iris"], look=look, eye_gap=30, eye_r=24, mouth=False, blush="#ff9fb8")
+    return _g(x, y, s, flip, g)
+
+
+def chicken_pro(x, y, s=1.0, palette="spangled", face="happy", flip=False, look=(0, 0), shadow=True):
+    """An original cute chicken standing, facing right. palette spangled: white feathers each with a black spot at the
+    tip (like some fancy chicken breeds), red comb; also silhouette. (x, y) = under its feet; ~420 px tall at s=1."""
+    sil = palette == "silhouette"
+    line = SIL if sil else "#2b2f3c"
+    white = SIL if sil else "#f6f7fa"
+    st = f'stroke="{line}" stroke-width="7" stroke-linejoin="round"'
+    g = ground_shadow(0, 4, 260, 30, 0.3, "#2a1a10") if shadow else ""
+    for lx in (-20, 26):
+        g += _leg_path([(lx, -110), (lx, -14), (lx + 40, -4)], 18, 9, "#f2b63a" if not sil else SIL, line)
+        g += _leg_path([(lx, -14), (lx - 30, -4)], 16, 8, "#f2b63a" if not sil else SIL, line)
+    for k in range(7):
+        g += _feather_shape(-70, -220, 200 + k * 13, 170 - abs(k - 3) * 10, 26, white, line, None if sil else "#1c1d26", 0.3, sw=5)
+    g += f'<path d="{smooth_d([(-110, -190), (-70, -280), (40, -300), (120, -250), (110, -150), (30, -100), (-80, -120)])}" fill="{white}" {st}/>'
+    if not sil:
+        rr = random.Random(5)
+        for k in range(26):
+            px, py = rr.uniform(-90, 100), rr.uniform(-280, -130)
+            g += f'<path d="M{px:.0f} {py:.0f} q 10 18 22 4 q -10 10 -22 -4 Z" fill="#1c1d26"/>'
+    for k in range(5):
+        g += _feather_shape(30 - k * 6, -230 + k * 8, 165 - k * 7, 120 - k * 6, 24, white, line, None if sil else "#1c1d26", 0.34, sw=5)
+    g += f'<circle cx="90" cy="-300" r="62" fill="{white}" {st}/>'
+    if not sil:
+        g += (f'<path d="M50 -350 q 10 -40 30 -10 q 14 -40 32 -6 q 18 -30 28 10 Z" fill="#ff4a4a" {st}/>'
+              f'<path d="M150 -300 L196 -286 L150 -270 Z" fill="#f2b63a" {st}/>'
+              f'<path d="M144 -266 q 16 30 -4 40 q -16 -10 4 -40 Z" fill="#ff4a4a" stroke="{line}" stroke-width="5"/>')
+        g += cute_face(104, -306, 0.6, face, line=line, iris="#c86a1e", look=look, eye_gap=30, eye_r=22, mouth=False, blush="#ff9fb8")
+    return _g(x, y, s, flip, g)
+
+
+def dino_track_pro(x, y, s=1.0, rot=0, color="#8a6a4a", depth=True, kind="three"):
+    """A dinosaur footprint pressed in the ground (~220 px long at s=1, toes pointing up before rot). kind three: a small
+    pointed heel and three long toes with claw tips, like a giant bird track (meat-eaters and feathered dinosaurs);
+    round: the big round print of a long-necked dinosaur with stubby toe marks along the front."""
+    line = _shade(color, -0.35)
+    out = ""
+    if kind == "round":
+        out += f'<ellipse cx="0" cy="0" rx="92" ry="80" fill="{color}" stroke="{line}" stroke-width="7"/>'
+        for a in (-50, -20, 10, 40):
+            r = math.radians(a - 90)
+            out += f'<ellipse cx="{math.cos(r) * 96:.0f}" cy="{math.sin(r) * 84:.0f}" rx="20" ry="16" fill="{color}" stroke="{line}" stroke-width="6"/>'
+        if depth:
+            out += f'<path d="M-50 -30 Q 0 -56 50 -30" stroke="#ffffff" stroke-width="6" fill="none" opacity="0.3" stroke-linecap="round"/>'
+        return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{out}</g>'
+    toes = ((-30, 130), (0, 160), (30, 130))
+    for a, ln in toes:
+        r = math.radians(a - 90)
+        ux, uy = math.cos(r), math.sin(r)
+        nx, ny = -uy, ux
+        bx, by = ux * 20, uy * 20
+        ex, ey = ux * ln, uy * ln
+        w0, w1 = 30, 14
+        d = (f"M{bx + nx * w0:.0f} {by + ny * w0:.0f} L{ex + nx * w1:.0f} {ey + ny * w1:.0f} L{ex + ux * 34:.0f} {ey + uy * 34:.0f} "
+             f"L{ex - nx * w1:.0f} {ey - ny * w1:.0f} L{bx - nx * w0:.0f} {by - ny * w0:.0f} Z")
+        out += f'<path d="{d}" fill="{color}" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+    out += f'<path d="M-44 0 C -44 -40, 44 -40, 44 0 C 44 30, 10 66, 0 76 C -10 66, -44 30, -44 0 Z" fill="{color}" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+    if depth:
+        out += f'<path d="M-26 -10 Q 0 -26 26 -10" stroke="#ffffff" stroke-width="6" fill="none" opacity="0.3" stroke-linecap="round"/>'
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{out}</g>'
+
+
+def bone_pro(x, y, s=1.0, rot=0, color="#efe2c4", kind="long"):
+    """A fossil bone (~300 px long at s=1): kind long (a leg bone) or claw."""
+    line = _shade(color, -0.55)
+    gid, gdef = linear([(0, _shade(color, 0.3), 1), (1, _shade(color, -0.2), 1)])
+    if kind == "claw":
+        d = "M-60 40 C -60 -40, 0 -110, 90 -120 C 40 -80, 20 -20, 30 50 Z"
+    else:
+        d = ("M-150 -20 C -190 -60, -130 -90, -110 -50 C -100 -30, 100 -30, 110 -50 C 130 -90, 190 -60, 150 -20 "
+             "C 190 20, 130 50, 110 20 C 100 0, -100 0, -110 20 C -130 50, -190 20, -150 -20 Z")
+    out = gdef + f'<path d="{d}" fill="url(#{gid})" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+    out += f'<path d="M-100 -36 H100" stroke="#ffffff" stroke-width="7" opacity="0.4" stroke-linecap="round"/>' if kind == "long" else ""
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{out}</g>'
+
+
+def fossil_slab_pro(x, y, w=760, h=520, inside="", rot=0, color="#d8c8a6"):
+    """A flat slab of stone with chipped edges; `inside` is drawn in slab coordinates ((0, 0) = slab centre)
+    - put a palette="fossil" dinosaur or feather on it."""
+    line = _shade(color, -0.55)
+    gid, gdef = linear([(0, _shade(color, 0.2), 1), (1, _shade(color, -0.18), 1)], x1=0, y1=0, x2=1, y2=1)
+    pts = [(-w / 2, -h / 2 + 30), (-w / 2 + 60, -h / 2), (-w / 6, -h / 2 + 14), (w / 5, -h / 2 - 6), (w / 2 - 30, -h / 2 + 20),
+           (w / 2, -h / 6), (w / 2 - 14, h / 4), (w / 2 - 40, h / 2), (w / 8, h / 2 - 10), (-w / 4, h / 2 + 4), (-w / 2 + 20, h / 2 - 20), (-w / 2 - 6, h / 8)]
+    d = "M" + " L".join(f"{px:.0f} {py:.0f}" for px, py in pts) + " Z"
+    sid, sdef = shadow_filter(0, 14, 10, 0.35)
+    out = gdef + sdef + f'<g filter="url(#{sid})"><path d="{d}" fill="url(#{gid})" stroke="{line}" stroke-width="8" stroke-linejoin="round"/></g>'
+    cid = _id("sl")
+    rr = random.Random(int(w + h))
+    tex = "".join(f'<circle cx="{rr.uniform(-w / 2, w / 2):.0f}" cy="{rr.uniform(-h / 2, h / 2):.0f}" r="{rr.uniform(2, 6):.0f}" fill="{line}" opacity="0.18"/>' for _ in range(50))
+    tex += "".join(f'<path d="M{-w / 2} {-h / 3 + k * h / 4} C {-w / 4} {-h / 3 + k * h / 4 - 14}, {w / 4} {-h / 3 + k * h / 4 + 14}, {w / 2} {-h / 3 + k * h / 4}" stroke="{line}" stroke-width="3" fill="none" opacity="0.15"/>' for k in range(4))
+    out += f'<clipPath id="{cid}"><path d="{d}"/></clipPath><g clip-path="url(#{cid})">{tex}{inside}</g>'
+    return f'<g transform="translate({x} {y}) rotate({rot})">{out}</g>'
+
+
+def fern_pro(x, y, s=1.0, color="#3f9a4a", n=7, seed=1, spread=1.0):
+    """A clump of prehistoric fern fronds (~360 px tall at s=1)."""
+    rr = random.Random(seed)
+    out = ""
+    for k in range(n):
+        a = math.radians(-90 + (k - (n - 1) / 2) * 22 * spread + rr.uniform(-6, 6))
+        ln = rr.uniform(260, 360)
+        ex, ey = math.cos(a) * ln, math.sin(a) * ln
+        cx_, cy_ = ex * 0.5 - math.sin(a) * 40, ey * 0.5 + math.cos(a) * 40 - 30
+        c = _shade(color, rr.uniform(-0.2, 0.15))
+        out += f'<path d="M0 0 Q {cx_:.0f} {cy_:.0f} {ex:.0f} {ey:.0f}" stroke="{_shade(c, -0.45)}" stroke-width="8" fill="none" stroke-linecap="round"/>'
+        for j in range(1, 12):
+            t = j / 12
+            px = (1 - t) ** 2 * 0 + 2 * (1 - t) * t * cx_ + t * t * ex
+            py = (1 - t) ** 2 * 0 + 2 * (1 - t) * t * cy_ + t * t * ey
+            lf = 46 * (1 - t * 0.7)
+            for sd in (-1, 1):
+                aa = a + sd * 1.0
+                out += f'<path d="M{px:.0f} {py:.0f} q {math.cos(aa) * lf * 0.6:.0f} {math.sin(aa) * lf * 0.6 - 10:.0f} {math.cos(aa) * lf:.0f} {math.sin(aa) * lf:.0f}" stroke="{c}" stroke-width="{12 * (1 - t * 0.5):.0f}" fill="none" stroke-linecap="round"/>'
+    return f'<g transform="translate({x} {y}) scale({s})">{out}</g>'
+
+
+def cycad_pro(x, y, s=1.0, color="#4aa84a", trunk="#8a6a44"):
+    """A cycad: a stubby scaly trunk with a crown of stiff palm-like leaves (~420 px tall at s=1)."""
+    line = _shade(trunk, -0.5)
+    tg, tdef = linear([(0, _shade(trunk, 0.25), 1), (1, _shade(trunk, -0.25), 1)], x1=0, y1=0, x2=1, y2=0)
+    out = tdef
+    for k in range(9):
+        a = math.radians(-90 + (k - 4) * 26)
+        ln = 230 - abs(k - 4) * 14
+        ex, ey = math.cos(a) * ln, -170 + math.sin(a) * ln * 0.8 + abs(k - 4) * 18
+        c = _shade(color, -0.15 if k % 2 else 0.05)
+        out += f'<path d="M0 -170 Q {ex * 0.5:.0f} {ey - 50:.0f} {ex:.0f} {ey:.0f}" stroke="{_shade(c, -0.45)}" stroke-width="30" fill="none" stroke-linecap="round"/>'
+        out += f'<path d="M0 -170 Q {ex * 0.5:.0f} {ey - 50:.0f} {ex:.0f} {ey:.0f}" stroke="{c}" stroke-width="20" fill="none" stroke-linecap="round" stroke-dasharray="14 6"/>'
+    out += f'<path d="M-50 0 C -56 -80, -44 -150, -30 -180 H30 C 44 -150, 56 -80, 50 0 Z" fill="url(#{tg})" stroke="{line}" stroke-width="7"/>'
+    for k in range(6):
+        yy = -20 - k * 28
+        out += f'<path d="M-46 {yy} q 23 -14 46 0 q 23 -14 46 0" stroke="{line}" stroke-width="4" fill="none" opacity="0.6"/>'
+    return f'<g transform="translate({x} {y}) scale({s})">{out}</g>'
+
+
+def prehistoric_pro(seed=1, ground=820, tone="open", lake=False, peaks=False):
+    """A sunny prehistoric landscape. tone: open (wide plain, bright sun, a few ferns), forest (tall conifers and tree
+    ferns, soft light through the trees), dusk (warm evening), morning (pink-gold sunrise, golden grass). lake=True adds
+    a calm lake in the middle distance; peaks=True adds hazy blue mountains on the horizon."""
+    rr = random.Random(seed)
+    sky = {"open": ("#7fd4ff", "#e6f8ff"), "forest": ("#9fe0d0", "#effff4"), "dusk": ("#ff9a7a", "#ffe6b8"),
+           "morning": ("#ffb3a8", "#fff1c4")}[tone]
+    gid, gdef = linear([(0, sky[0], 1), (1, sky[1], 1)])
+    out = gdef + f'<rect width="1920" height="1080" fill="url(#{gid})"/>'
+    if tone != "forest":
+        out += sun_pro(1560, 190, 90)
+        out += cloud_pro(420, 200, 380, seed=seed, tone="day") if "cloud_pro" in globals() else ""
+    bid, bdef = blur_filter(5)
+    far = {"open": "#9ac8a8", "forest": "#7ab8a0", "dusk": "#c89a8a", "morning": "#d8b08a"}[tone]
+    if peaks:
+        for li, (col, base) in enumerate((("#b8c8ec", ground - 470), ("#94aede", ground - 360))):
+            pts = [(-50, ground)]
+            xx = -120
+            while xx < 2050:
+                pk = base + rr.uniform(-50, 70)
+                pts += [(xx + rr.uniform(120, 180), pk), (xx + rr.uniform(260, 340), base + 140)]
+                xx += 300
+            pts += [(1970, ground)]
+            out += f'<path d="{"M" + " L".join(f"{a:.0f} {b:.0f}" for a, b in pts)} Z" fill="{col}" opacity="0.9"/>'
+            if li == 0:
+                for (a, b) in pts[1:-1:2]:
+                    out += f'<path d="M{a - 50:.0f} {b + 56:.0f} L{a:.0f} {b:.0f} L{a + 50:.0f} {b + 56:.0f} Q {a:.0f} {b + 36:.0f} {a - 50:.0f} {b + 56:.0f} Z" fill="#ffffff" opacity="0.8"/>'
+    out += bdef + f'<g filter="url(#{bid})" opacity="0.85">'
+    pts = [(0, ground - 160)] + [(k * 160, ground - 150 - rr.uniform(0, 110)) for k in range(1, 12)] + [(1920, ground - 170)]
+    out += f'<path d="{smooth_d(pts, closed=False)} L1920 {ground + 20} L0 {ground + 20} Z" fill="{far}"/>'
+    if tone == "forest":
+        for k in range(14):
+            tx = rr.uniform(0, 1920)
+            th = rr.uniform(340, 560)
+            out += f'<path d="M{tx:.0f} {ground - th:.0f} L{tx - 70:.0f} {ground:.0f} L{tx + 70:.0f} {ground:.0f} Z" fill="{_shade(far, -0.15)}"/>'
+    out += '</g>'
+    if lake:
+        lg, ldef = linear([(0, "#8ae0ff", 1), (1, "#3aa0d8", 1)])
+        out += ldef + f'<ellipse cx="960" cy="{ground - 40}" rx="760" ry="70" fill="url(#{lg})"/>'
+        out += "".join(f'<path d="M{rr.uniform(300, 1600):.0f} {ground - 40 + rr.uniform(-30, 30):.0f} h 80" stroke="#ffffff" stroke-width="5" opacity="0.5" stroke-linecap="round"/>' for _ in range(8))
+    grd = {"open": ("#b8d86a", "#7aa83a"), "forest": ("#7ac06a", "#3f8a3a"), "dusk": ("#c8b06a", "#8a7a3a"),
+           "morning": ("#e2d070", "#a8a83a")}[tone]
+    gg, ggdef = linear([(0, grd[0], 1), (1, grd[1], 1)])
+    out += ggdef + f'<path d="M0 {ground} C 500 {ground - 30}, 1300 {ground + 20}, 1920 {ground - 16} V1080 H0 Z" fill="url(#{gg})"/>'
+    for k in range(40):
+        px, py = rr.uniform(0, 1920), rr.uniform(ground + 10, 1070)
+        out += f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="{rr.uniform(10, 26):.0f}" ry="{rr.uniform(4, 9):.0f}" fill="{_shade(grd[1], -0.15)}" opacity="0.5"/>'
+    if tone == "forest":
+        for tx in (60, 1860, 1500, 380):
+            out += pine_pro(tx, ground + 30, rr.uniform(1.2, 1.6), "#2f7a4a", snow=False)
+    return out
+
+
+def dig_site_pro(seed=1, surface=430):
+    """A sunny fossil dig: sky, a far ridge, and a cut-away of striped rock layers (strata) with a sandy work area.
+    The sandy floor is around y=820."""
+    rr = random.Random(seed)
+    gid, gdef = linear([(0, "#8fdcff", 1), (1, "#fff1d6", 1)])
+    out = gdef + f'<rect width="1920" height="1080" fill="url(#{gid})"/>' + sun_pro(1640, 150, 80)
+    cols = ("#e8b878", "#d89a5a", "#f0c890", "#c8804a", "#e6a868", "#d0905a")
+    y0 = surface
+    for k, c in enumerate(cols):
+        h = 70 + rr.uniform(-10, 20)
+        pts = [(0, y0)] + [(j * 240, y0 + rr.uniform(-14, 14)) for j in range(1, 8)] + [(1920, y0)]
+        out += f'<path d="{smooth_d(pts, closed=False)} L1920 1080 L0 1080 Z" fill="{c}"/>'
+        y0 += h
+    out += f'<path d="M0 {surface} C 600 {surface - 30}, 1300 {surface + 10}, 1920 {surface - 20}" stroke="#a8683a" stroke-width="8" fill="none"/>'
+    for k in range(18):
+        out += _tuft(rr.uniform(0, 1920), surface - 4, rr.uniform(20, 40), "#8ab84a", seed * 50 + k)
+    sg, sdef = linear([(0, "#ffe2b0", 1), (1, "#f2c888", 1)])
+    out += sdef + f'<path d="M0 760 C 500 730, 1400 750, 1920 740 V1080 H0 Z" fill="url(#{sg})"/>'
+    for k in range(30):
+        out += f'<ellipse cx="{rr.uniform(0, 1920):.0f}" cy="{rr.uniform(780, 1070):.0f}" rx="{rr.uniform(6, 16):.0f}" ry="{rr.uniform(4, 9):.0f}" fill="#d8a868" opacity="0.7"/>'
+    # a grid string marking the dig
+    for k in range(5):
+        out += f'<path d="M{300 + k * 330} 760 L{260 + k * 360} 1080" stroke="#ffffff" stroke-width="4" opacity="0.6"/>'
+    out += '<path d="M0 900 H1920" stroke="#ffffff" stroke-width="4" opacity="0.6"/>'
+    return out
+
+
+def lab_pro(seed=1, wall="#d8ecff", desk_y=760):
+    """A bright science lab: pale wall with shelves of jars and a window, and a long desk top at desk_y."""
+    rr = random.Random(seed)
+    gid, gdef = linear([(0, wall, 1), (1, _shade(wall, -0.08), 1)])
+    out = gdef + f'<rect width="1920" height="1080" fill="url(#{gid})"/>'
+    out += '<rect x="1360" y="120" width="420" height="320" rx="16" fill="#bff0ff" stroke="#7a8ab0" stroke-width="10"/>'
+    out += '<path d="M1570 120 V440 M1360 280 H1780" stroke="#7a8ab0" stroke-width="8"/>'
+    out += cloud_pro(1480, 210, 160, seed=2, tone="day", shadow=False) if "cloud_pro" in globals() else ""
+    for sy in (230, 420):
+        out += f'<rect x="120" y="{sy}" width="560" height="20" rx="6" fill="#b8865a" stroke="#6a4a2a" stroke-width="5"/>'
+        for k in range(6):
+            jx = 150 + k * 90
+            jh = rr.uniform(60, 110)
+            c = rr.choice(("#ff9ab8", "#9ae0ff", "#b8ff9a", "#ffe08a", "#c8a8ff"))
+            out += (f'<rect x="{jx}" y="{sy - jh}" width="60" height="{jh}" rx="10" fill="{c}" stroke="#4a5a7a" stroke-width="5" opacity="0.9"/>'
+                    f'<rect x="{jx + 8}" y="{sy - jh + 8}" width="10" height="{jh - 20}" rx="5" fill="#ffffff" opacity="0.6"/>')
+    dg, ddef = linear([(0, "#f4f6ff", 1), (1, "#c9d2e8", 1)])
+    out += ddef + f'<rect x="0" y="{desk_y}" width="1920" height="{1080 - desk_y}" fill="url(#{dg})"/>'
+    out += f'<rect x="0" y="{desk_y}" width="1920" height="24" fill="#9aa6c8"/>'
+    return out
+
+
+def kids_room_pro(seed=1, wall="#ffe8c8", table_y=760):
+    """A cosy kid's room: a warm wall with a window (blue sky), a little dinosaur poster frame and a wooden table top at
+    table_y."""
+    gid, gdef = linear([(0, wall, 1), (1, _shade(wall, -0.06), 1)])
+    out = gdef + f'<rect width="1920" height="1080" fill="url(#{gid})"/>'
+    out += "".join(f'<circle cx="{80 + (k % 12) * 160}" cy="{60 + (k // 12) * 160}" r="10" fill="#ffffff" opacity="0.35"/>' for k in range(48))
+    out += '<rect x="1300" y="110" width="460" height="360" rx="20" fill="#9fe2ff" stroke="#b07a4a" stroke-width="16"/>'
+    out += '<path d="M1530 110 V470 M1300 290 H1760" stroke="#b07a4a" stroke-width="12"/>'
+    out += sun_pro(1660, 190, 46)
+    tg, tdef = linear([(0, "#d9a066", 1), (1, "#a8703e", 1)])
+    out += tdef + f'<rect x="0" y="{table_y}" width="1920" height="{1080 - table_y}" fill="url(#{tg})"/>'
+    out += f'<rect x="0" y="{table_y}" width="1920" height="22" fill="#e8b47a"/>'
+    out += "".join(f'<path d="M0 {table_y + 70 + k * 80} C 600 {table_y + 60 + k * 80}, 1300 {table_y + 80 + k * 80}, 1920 {table_y + 66 + k * 80}" stroke="#8a5a30" stroke-width="4" fill="none" opacity="0.35"/>' for k in range(4))
+    return out
+
+
+def easel_pro(x, y, s=1.0, inside="", wood="#c0844a", w=640, h=480):
+    """A wooden art easel standing on the ground with a big sheet of paper clipped on it. (x, y) = the ground under
+    the easel's middle; the paper is w x h and `inside` is drawn in paper coordinates ((0, 0) = paper centre).
+    About 900 px tall at s=1."""
+    line = _shade(wood, -0.55)
+    lg, ldef = linear([(0, _shade(wood, 0.25), 1), (1, _shade(wood, -0.2), 1)], x1=0, y1=0, x2=1, y2=0)
+    py = -900 + h / 2 + 40
+    g = ldef + ground_shadow(0, 6, 420, 36, 0.28, "#2a1a10")
+    g += f'<path d="M-30 -880 L-230 0 L-196 0 L4 -860 Z" fill="url(#{lg})" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+    g += f'<path d="M30 -880 L230 0 L196 0 L-4 -860 Z" fill="url(#{lg})" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+    g += f'<path d="M0 -860 L40 0" stroke="{line}" stroke-width="18" stroke-linecap="round"/><path d="M0 -860 L40 0" stroke="{wood}" stroke-width="10" stroke-linecap="round"/>'
+    g += f'<rect x="{-w / 2 - 30}" y="{py + h / 2 + 4}" width="{w + 60}" height="30" rx="10" fill="url(#{lg})" stroke="{line}" stroke-width="7"/>'
+    sid, sdef = shadow_filter(0, 10, 10, 0.3)
+    g += sdef + f'<g filter="url(#{sid})"><rect x="{-w / 2}" y="{py - h / 2}" width="{w}" height="{h}" rx="8" fill="#ffffff" stroke="#c9cfe0" stroke-width="5"/></g>'
+    cid = _id("ez")
+    g += f'<clipPath id="{cid}"><rect x="{-w / 2}" y="{py - h / 2}" width="{w}" height="{h}"/></clipPath><g clip-path="url(#{cid})"><g transform="translate(0 {py})">{inside}</g></g>'
+    g += f'<rect x="-50" y="{py - h / 2 - 22}" width="100" height="36" rx="8" fill="#9aa3c0" stroke="{line}" stroke-width="6"/>'
+    return f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def museum_hall_pro(seed=1, floor=800, wall="#efe4d2"):
+    """A bright museum hall: warm wall with tall arched windows and columns, soft spotlights from the ceiling, a
+    polished floor from y=floor, a low display platform in the middle (top at floor-40) and a velvet rope in front."""
+    rr = random.Random(seed)
+    gid, gdef = linear([(0, wall, 1), (1, _shade(wall, -0.1), 1)])
+    out = gdef + f'<rect width="1920" height="1080" fill="url(#{gid})"/>'
+    for k, ax in enumerate((260, 960, 1660)):
+        out += (f'<path d="M{ax - 150} {floor - 60} V260 A150 150 0 0 1 {ax + 150} 260 V{floor - 60} Z" fill="#bfe8ff" stroke="#b8a488" stroke-width="12"/>'
+                f'<path d="M{ax} 120 V{floor - 60} M{ax - 150} 420 H{ax + 150}" stroke="#b8a488" stroke-width="8"/>')
+    for cx in (610, 1310):
+        cg, cdef = linear([(0, "#fffaf0", 1), (0.5, "#e6d8c0", 1), (1, "#c8b898", 1)], x1=0, y1=0, x2=1, y2=0)
+        out += cdef + (f'<rect x="{cx - 50}" y="80" width="100" height="{floor - 80}" fill="url(#{cg})" stroke="#a8946e" stroke-width="6"/>'
+                       f'<rect x="{cx - 70}" y="60" width="140" height="34" rx="6" fill="#e6d8c0" stroke="#a8946e" stroke-width="6"/>'
+                       f'<rect x="{cx - 70}" y="{floor - 40}" width="140" height="40" rx="6" fill="#e6d8c0" stroke="#a8946e" stroke-width="6"/>')
+        out += "".join(f'<path d="M{cx - 30 + j * 20} 110 V{floor - 50}" stroke="#c8b898" stroke-width="4" opacity="0.7"/>' for j in range(4))
+    fg, fdef = linear([(0, "#c89a6a", 1), (1, "#8a5a34", 1)])
+    out += fdef + f'<rect y="{floor}" width="1920" height="{1080 - floor}" fill="url(#{fg})"/>'
+    out += "".join(f'<path d="M{k * 160 - 400} 1080 L{k * 160 + 80} {floor}" stroke="#7a4a28" stroke-width="3" opacity="0.4"/>' for k in range(16))
+    out += f'<path d="M0 {floor + 60} H1920 M0 {floor + 150} H1920" stroke="#7a4a28" stroke-width="3" opacity="0.35"/>'
+    for sx in (560, 960, 1360):
+        sg, sdef = linear([(0, "#fff8d8", 0.55), (1, "#fff8d8", 0)])
+        out += sdef + f'<path d="M{sx - 30} 0 L{sx + 30} 0 L{sx + 230} {floor} L{sx - 230} {floor} Z" fill="url(#{sg})"/>'
+    pg, pdef = linear([(0, "#6a7aa0", 1), (1, "#3a4466", 1)])
+    out += pdef + f'<path d="M560 {floor - 40} H1360 L1420 {floor + 30} H500 Z" fill="url(#{pg})" stroke="#262c48" stroke-width="7" stroke-linejoin="round"/>'
+    out += f'<path d="M580 {floor - 32} H1340" stroke="#ffffff" stroke-width="6" opacity="0.3"/>'
+    for px in (420, 1500):
+        out += (f'<rect x="{px - 10}" y="{floor - 30}" width="20" height="150" rx="8" fill="#e8c46a" stroke="#6a4a1a" stroke-width="5"/>'
+                f'<circle cx="{px}" cy="{floor - 36}" r="18" fill="#e8c46a" stroke="#6a4a1a" stroke-width="5"/>')
+    out += f'<path d="M420 {floor - 20} Q 960 {floor + 90} 1500 {floor - 20}" stroke="#b02a4a" stroke-width="18" fill="none" stroke-linecap="round"/>'
+    return out

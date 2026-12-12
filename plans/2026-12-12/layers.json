@@ -1,0 +1,651 @@
+{
+ "s01": {
+  "layers": [
+   {
+    "svg": "s01_kid.svg",
+    "bob": 3,
+    "period": 3.4,
+    "blink": "s01_kid_blink.svg"
+   },
+   {
+    "svg": "s01_stop.svg",
+    "on_word": "stop",
+    "bob": 3
+   },
+   {
+    "svg": "s01_green.svg",
+    "on_word": "green",
+    "bob": 4
+   },
+   {
+    "svg": "s01_gray.svg",
+    "on_word": "gray",
+    "bob": 4,
+    "phase": 1
+   },
+   {
+    "svg": "s01_q.svg",
+    "on_word": "really",
+    "bob": 8,
+    "period": 2.6,
+    "sway": 3
+   },
+   {
+    "svg": "s01_five.svg",
+    "on_word": "five",
+    "bob": 3
+   },
+   {
+    "svg": "s01_zoomy.svg",
+    "bob": 8,
+    "period": 2.6,
+    "phase": 1,
+    "blink": "s01_zoomy_blink.svg"
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s02": {
+  "layers": [
+   {
+    "svg": "s02_kid.svg",
+    "bob": 3,
+    "period": 3.6,
+    "blink": "s02_kid_blink.svg"
+   },
+   {
+    "svg": "s02_g.svg",
+    "on_word": "green",
+    "bob": 4
+   },
+   {
+    "svg": "s02_b.svg",
+    "on_word": "brown",
+    "bob": 4,
+    "phase": 0.6
+   },
+   {
+    "svg": "s02_s.svg",
+    "on_word": "spotty",
+    "bob": 4,
+    "phase": 1.2
+   },
+   {
+    "svg": "s02_rept.svg",
+    "on_word": "lizards",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s03": {
+  "layers": [
+   {
+    "svg": "s03_slab.svg",
+    "on_word": "fossils",
+    "bob": 2
+   },
+   {
+    "svg": "s03_feath.svg",
+    "on_word": "feathers",
+    "bob": 4
+   },
+   {
+    "svg": "s03_branch.svg",
+    "on_word": "birds"
+   },
+   {
+    "svg": "s03_crow.svg",
+    "on_word": "birds",
+    "bob": 3,
+    "period": 3.2,
+    "blink": "s03_crow_blink.svg"
+   },
+   {
+    "svg": "s03_hum.svg",
+    "on_word": "birds",
+    "delay": 0.3,
+    "bob": 10,
+    "period": 1.6,
+    "blink": "s03_hum_blink.svg"
+   },
+   {
+    "svg": "s03_birds.svg",
+    "on_word": "too",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s04": {
+  "layers": [
+   {
+    "svg": "s04_view.svg",
+    "on_word": "microscopes",
+    "bob": 2
+   },
+   {
+    "svg": "s04_mel.svg",
+    "on_word": "melanosomes",
+    "bob": 3
+   },
+   {
+    "svg": "s04_hair.svg",
+    "on_word": "hair",
+    "bob": 3
+   },
+   {
+    "svg": "s04_melanin.svg",
+    "on_word": "melanin",
+    "bob": 3,
+    "phase": 1
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s05": {
+  "layers": [
+   {
+    "svg": "s05_clue.svg",
+    "on_word": "clue",
+    "bob": 3
+   },
+   {
+    "svg": "s05_saus.svg",
+    "on_word": "sausages",
+    "bob": 6,
+    "period": 2.8
+   },
+   {
+    "svg": "s05_meat.svg",
+    "on_word": "meatballs",
+    "bob": 6,
+    "period": 2.8,
+    "phase": 0.8
+   },
+   {
+    "svg": "s05_mix.svg",
+    "on_word": "mix",
+    "bob": 4,
+    "phase": 0.4
+   },
+   {
+    "svg": "s05_white.svg",
+    "on_word": "white",
+    "bob": 5,
+    "sway": 3,
+    "anchor": [
+     0.78,
+     0.6
+    ]
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s06": {
+  "layers": [
+   {
+    "svg": "s06_crow.svg",
+    "bob": 3,
+    "period": 3.4,
+    "blink": "s06_crow_blink.svg"
+   },
+   {
+    "svg": "s06_birds.svg",
+    "on_word": "birds",
+    "bob": 3
+   },
+   {
+    "svg": "s06_cf.svg",
+    "on_word": "crow's",
+    "bob": 3
+   },
+   {
+    "svg": "s06_ff.svg",
+    "on_word": "fossil",
+    "bob": 3,
+    "phase": 1
+   },
+   {
+    "svg": "s06_eq.svg",
+    "on_word": "just",
+    "bob": 4
+   },
+   {
+    "svg": "s06_match.svg",
+    "on_word": "probably",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s07": {
+  "layers": [
+   {
+    "svg": "s07_sino.svg",
+    "bob": 3,
+    "period": 3.6,
+    "blink": "s07_sino_blink.svg"
+   },
+   {
+    "svg": "s07_2010.svg",
+    "on_word": "2010",
+    "bob": 3
+   },
+   {
+    "svg": "s07_meat.svg",
+    "on_word": "meatball",
+    "bob": 3
+   },
+   {
+    "svg": "s07_stripes.svg",
+    "on_word": "stripes",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s08": {
+  "layers": [
+   {
+    "svg": "s08_sino.svg",
+    "bob": 3,
+    "period": 3.8,
+    "blink": "s08_sino_blink.svg"
+   },
+   {
+    "svg": "s08_ferns.svg",
+    "sway": 2,
+    "anchor": [
+     0.5,
+     1.0
+    ],
+    "period": 4.2
+   },
+   {
+    "svg": "s08_mask.svg",
+    "on_word": "mask",
+    "bob": 3
+   },
+   {
+    "svg": "s08_back.svg",
+    "on_word": "back",
+    "bob": 3
+   },
+   {
+    "svg": "s08_belly.svg",
+    "on_word": "belly",
+    "bob": 3,
+    "phase": 1
+   },
+   {
+    "svg": "s08_camo.svg",
+    "on_word": "camouflage",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s09": {
+  "layers": [
+   {
+    "svg": "s09_anchi.svg",
+    "bob": 3,
+    "period": 3.6,
+    "blink": "s09_anchi_blink.svg"
+   },
+   {
+    "svg": "s09_29.svg",
+    "on_word": "29",
+    "bob": 3
+   },
+   {
+    "svg": "s09_gray.svg",
+    "on_word": "gray",
+    "bob": 3
+   },
+   {
+    "svg": "s09_tips.svg",
+    "on_word": "tips",
+    "bob": 3
+   },
+   {
+    "svg": "s09_crest.svg",
+    "on_word": "crest",
+    "bob": 3
+   },
+   {
+    "svg": "s09_speck.svg",
+    "on_word": "speckles",
+    "bob": 3,
+    "phase": 1
+   },
+   {
+    "svg": "s09_hen.svg",
+    "on_word": "chickens",
+    "bob": 3,
+    "period": 3.2,
+    "blink": "s09_hen_blink.svg"
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s10": {
+  "layers": [
+   {
+    "svg": "s10_micro.svg",
+    "move": [
+     70,
+     -20
+    ],
+    "bob": 10,
+    "period": 3.0,
+    "blink": "s10_micro_blink.svg"
+   },
+   {
+    "svg": "s10_130.svg",
+    "on_word": "100",
+    "bob": 3
+   },
+   {
+    "svg": "s10_black.svg",
+    "on_word": "black",
+    "bob": 3
+   },
+   {
+    "svg": "s10_shim.svg",
+    "on_word": "shimmer",
+    "bob": 4
+   },
+   {
+    "svg": "s10_crow.svg",
+    "on_word": "crow's",
+    "bob": 3,
+    "period": 3.4,
+    "blink": "s10_crow_blink.svg"
+   },
+   {
+    "svg": "s10_rows.svg",
+    "on_word": "lined",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s11": {
+  "layers": [
+   {
+    "svg": "s11_cai.svg",
+    "bob": 3,
+    "period": 3.6,
+    "blink": "s11_cai_blink.svg"
+   },
+   {
+    "svg": "s11_161.svg",
+    "on_word": "China",
+    "bob": 3
+   },
+   {
+    "svg": "s11_crest.svg",
+    "on_word": "bony",
+    "bob": 3
+   },
+   {
+    "svg": "s11_flat.svg",
+    "on_word": "flat",
+    "bob": 3
+   },
+   {
+    "svg": "s11_hum.svg",
+    "on_word": "hummingbird's",
+    "bob": 10,
+    "period": 1.6,
+    "blink": "s11_hum_blink.svg"
+   },
+   {
+    "svg": "s11_neck.svg",
+    "on_word": "shimmered",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s12": {
+  "layers": [
+   {
+    "svg": "s12_dip.svg",
+    "bob": 2,
+    "period": 4.0,
+    "blink": "s12_dip_blink.svg"
+   },
+   {
+    "svg": "s12_dec.svg",
+    "on_word": "December",
+    "bob": 3
+   },
+   {
+    "svg": "s12_first.svg",
+    "on_word": "first",
+    "bob": 4
+   },
+   {
+    "svg": "s12_scales.svg",
+    "on_word": "groups",
+    "bob": 3
+   },
+   {
+    "svg": "s12_spots.svg",
+    "on_word": "spots",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "motes"
+  ]
+ },
+ "s13": {
+  "layers": [
+   {
+    "svg": "s13_trex.svg",
+    "bob": 2,
+    "period": 4.2
+   },
+   {
+    "svg": "s13_nobody.svg",
+    "on_word": "Nobody",
+    "bob": 3
+   },
+   {
+    "svg": "s13_kid.svg",
+    "bob": 3,
+    "period": 3.6,
+    "blink": "s13_kid_blink.svg"
+   },
+   {
+    "svg": "s13_yellow.svg",
+    "on_word": "yellow",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s14": {
+  "layers": [
+   {
+    "svg": "s14_a.svg",
+    "bob": 3,
+    "period": 3.6,
+    "blink": "s14_a_blink.svg"
+   },
+   {
+    "svg": "s14_b.svg",
+    "bob": 3,
+    "period": 3.9,
+    "phase": 1,
+    "blink": "s14_b_blink.svg"
+   },
+   {
+    "svg": "s14_qa.svg",
+    "on_word": "agrees",
+    "bob": 3
+   },
+   {
+    "svg": "s14_qb.svg",
+    "on_word": "yet",
+    "bob": 3,
+    "phase": 0.5
+   },
+   {
+    "svg": "s14_new.svg",
+    "on_word": "tools",
+    "bob": 3
+   },
+   {
+    "svg": "s14_sci.svg",
+    "on_word": "science",
+    "bob": 4
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s15": {
+  "layers": [
+   {
+    "svg": "s15_sino.svg",
+    "on_word": "Sinosauropteryx",
+    "bob": 3,
+    "period": 3.4,
+    "phase": 0.0,
+    "blink": "s15_sino_blink.svg"
+   },
+   {
+    "svg": "s15_sino_l.svg",
+    "on_word": "Sinosauropteryx",
+    "bob": 3,
+    "phase": 0.0
+   },
+   {
+    "svg": "s15_anchi.svg",
+    "on_word": "Anchiornis",
+    "bob": 3,
+    "period": 3.4,
+    "phase": 0.3,
+    "blink": "s15_anchi_blink.svg"
+   },
+   {
+    "svg": "s15_anchi_l.svg",
+    "on_word": "Anchiornis",
+    "bob": 3,
+    "phase": 0.3
+   },
+   {
+    "svg": "s15_micro.svg",
+    "on_word": "Microraptor",
+    "bob": 3,
+    "period": 3.4,
+    "phase": 0.6,
+    "blink": "s15_micro_blink.svg"
+   },
+   {
+    "svg": "s15_micro_l.svg",
+    "on_word": "Microraptor",
+    "bob": 3,
+    "phase": 0.6
+   },
+   {
+    "svg": "s15_caihong.svg",
+    "on_word": "Caihong",
+    "bob": 3,
+    "period": 3.4,
+    "phase": 0.9,
+    "blink": "s15_caihong_blink.svg"
+   },
+   {
+    "svg": "s15_caihong_l.svg",
+    "on_word": "Caihong",
+    "bob": 3
+   },
+   {
+    "svg": "s15_dip.svg",
+    "on_word": "Diplodocus",
+    "bob": 2,
+    "period": 4.0,
+    "blink": "s15_dip_blink.svg"
+   },
+   {
+    "svg": "s15_dip_l.svg",
+    "on_word": "Diplodocus",
+    "bob": 3
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ },
+ "s16": {
+  "layers": [
+   {
+    "svg": "s16_kid.svg",
+    "bob": 3,
+    "period": 3.4
+   },
+   {
+    "svg": "s16_stripy.svg",
+    "on_word": "stripy",
+    "bob": 4
+   },
+   {
+    "svg": "s16_speck.svg",
+    "on_word": "speckled",
+    "bob": 4,
+    "phase": 0.5
+   },
+   {
+    "svg": "s16_rain.svg",
+    "on_word": "rainbow",
+    "bob": 4,
+    "phase": 1
+   },
+   {
+    "svg": "s16_trex.svg",
+    "on_word": "choose",
+    "bob": 4
+   },
+   {
+    "svg": "s16_zoomy.svg",
+    "bob": 8,
+    "period": 2.6,
+    "blink": "s16_zoomy_blink.svg"
+   }
+  ],
+  "ambient": [
+   "sparkles"
+  ]
+ }
+}

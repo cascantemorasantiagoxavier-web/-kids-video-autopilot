@@ -150,7 +150,13 @@ for a grown-up, and (animal senses, plans/2026-12-11) `eagle_pro` (perch/fly), `
 `tongue`), `branch_pro`, `bat_pro`, `elephant_pro` (`lift` a foot, glowing touch `spots`, trunk down/up/ground), `dog_pro` (stand/sniff),
 `snake_pro` (forked tongue, `scent`), `butterfly_pro` (`feet_glow`, `drum`), `catfish_pro` (whiskers, glowing taste `buds`), `star_mole_pro`
 (22-ray star, `nose_hidden`, `bubble`), `rabbit_pro`, `moth_pro`, `sense_icon_pro` (eye, ear, nose, tongue, hand), and places `savanna_pro`
-+ `acacia_pro`, `meadow_pro` (`sky`, `rainbow`), `rainforest_pro`, `mountains_pro`, `soil_section`, `murky_river`. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
++ `acacia_pro`, `meadow_pro` (`sky`, `rainbow`), `rainforest_pro`, `mountains_pro`, `soil_section`, `murky_river`, and (dinosaur colours, plans/2026-12-12)
+`feathered_dino_pro` (kinds sino / anchi / micro / caihong in their science-based colours; palettes true, silhouette, fossil, outline, green;
+`pose="glide"`, `wings="open"`), `sauropod_pro` (young long-neck with a whip tail: speckled, gray, outline, silhouette), `trex_pro` (friendly, closed
+smile; outline / crayon / green / silhouette, `qmarks`), `melanosome_pro` (sausage, meatball, pancake colour packets, "plain" for quizzes), `feather_pro`,
+`crayon_pro`, `coloring_page_pro`, `easel_pro`, `crow_pro`, `hummingbird_pro`, `chicken_pro` (spangled), `dino_track_pro` (three-toed or round),
+`bone_pro`, `fossil_slab_pro`, `fern_pro`, `cycad_pro`, and places `prehistoric_pro` (open / forest / dusk / morning, `lake`, `peaks`), `dig_site_pro`,
+`lab_pro`, `kids_room_pro`, `museum_hall_pro`. Add at least one new reusable PRO piece every day (a new animal, object or place), built the same way.
 
 **Living pictures (engine/anim.py):** draw the background as the scene `svg` and every character,
 bubble and label as a transparent layer (`layer_doc`) listed in the scene's `layers`. Each layer

@@ -161,3 +161,25 @@ numbers decide after the first 5 published videos.
   riddles, would_you_rather): once stats exist, compare them before repeating any. Rules kept: an on_word must be the FIRST time that word
   is said in the scene (a label meant for the end of a line needs a word that only appears there); a pointer label must land on the body
   part it names. Week plan (yt-plan): winter solstice "why are days short" near Dec 21; full Moon on Dec 23-24.
+- 2026-12-12 (Saturday): still no data/stats.json (state.json: youtube_connected false; YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN
+  still missing), so no numbers and still too early for learnings; nine videos are produced and waiting. The one fix stays "connect YouTube".
+  Planned "What Color Were Dinosaurs? Guess All 5!" - the channel's first dinosaur video (an evergreen kids' search topic and a break from
+  winter and space), back to the quiz format after all nine formats were tried once: how scientists read colour from fossil "colour packets"
+  (melanosomes: sausage = black, meatball = rusty red-brown, none = white; checked against living birds), then five guess-the-colour quizzes
+  (Sinosauropteryx's rusty-and-white striped tail and bandit mask; Anchiornis's black-tipped white wings and rusty crest; Microraptor's shiny
+  black with a blue sheen like a crow; Caihong's rainbow-shimmer neck like a hummingbird; the Dec 2025 young-Diplodocus clue: maybe spots or
+  speckles), a would-you-rather, the honest beats (nobody knows T. rex's colours; scientists still debate the method) and the payoff "colour
+  your next dinosaur with real colours". Hook 78 with a new shape (The Warning: "Before you color your next dinosaur, stop!"), title 100 - a
+  search-led title with the main query first and fitting the 40-character mobile cut; thumbnail "RAINBOW FEATHERS?". 19 sources (AMNH x5,
+  Scientific American/Vinther, National Geographic, Yale, University of Bristol x2, UT Austin, Field Museum, IFLScience, Earth.com, Fossil Guy,
+  WSU Ask Dr. Universe, NPR, KidsHealth, The Scientist). ECC agent-evaluator (independent agent) graded hook/clarity/facts/art/packaging
+  4/4/3/3/4, then 4/4/5/4/5 after fixes; it caught "colour clues for 5 of them" (more dinosaurs have colour studies), "the packets sat in
+  little clusters" stated as fact (the lead author said they can't say yet), a description promising "the real colors of 5 dinosaurs" (the
+  Diplodocus colours are unknown), a quiz that said "rainbow" right before asking which bird (and the thumbnail shows a rainbow neck), and
+  three scenes sharing one room layout (s01/s13/s16). New svgkit pieces (DINOSAUR COLORS): feathered_dino_pro (sino/anchi/micro/caihong,
+  palettes true/silhouette/fossil/outline/green, glide, open wings), sauropod_pro, trex_pro, melanosome_pro, feather_pro, crayon_pro,
+  coloring_page_pro, easel_pro, crow_pro, hummingbird_pro, chicken_pro, dino_track_pro (three-toed or round), bone_pro, fossil_slab_pro,
+  fern_pro, cycad_pro, and places prehistoric_pro (open/forest/dusk/morning, lake, peaks), dig_site_pro, lab_pro, kids_room_pro,
+  museum_hall_pro. Rules kept: when sources hedge ("may have", "can't say yet"), the narration hedges too; a count in the hook must be true
+  of the world, not just of the video ("clues for some of them - can you guess 5?"); vary rooms and backdrops so no two scenes share a layout.
+  Week plan (yt-plan): winter solstice "why are days short" near Dec 21; full Moon on Dec 23-24.
