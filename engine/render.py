@@ -123,6 +123,7 @@ def build(plan, date_iso, synth, vertical=False):
         return math.ceil(x / bar - 1e-6) * bar if song else x
 
     t = 0.0
+    prev_sung = False
     for i, s in enumerate(src):
         s = dict(s)
         s["index"] = i
@@ -146,7 +147,9 @@ def build(plan, date_iso, synth, vertical=False):
             # a sung verse or chorus: one line every `bars` bars, each line starting on a downbeat, over the tune
             sg = s["sung"]
             bpl = int(sg.get("bars", 2))
-            pick = float(sg.get("pickup", 1.0 if i == 0 else 0.5))
+            # lines start on a downbeat so the tune's chords line up: one bar of music in after a spoken
+            # scene, straight in after another sung one
+            pick = float(sg.get("pickup", 0.0 if prev_sung else 1.0))
             first = t + pick * bar
             words_rel = []
             for k, line in enumerate(sg["lines"]):
@@ -199,6 +202,7 @@ def build(plan, date_iso, synth, vertical=False):
         for k in ("start", "end"):
             s[k] = round(s[k], 3)
         tl.scenes.append(s)
+        prev_sung = bool(s.get("sung") and song)
         t = s["end"]
     tl.duration = t + (0.4 if vertical else 1.2)
     if song:
