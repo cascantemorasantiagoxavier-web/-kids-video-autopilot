@@ -593,5 +593,10 @@
   "at": "2026-12-13T04:49:12Z",
   "level": "info",
   "message": "2026-12-15: building the timeline (voice for 13 scenes)"
+ },
+ {
+  "at": "2026-12-13T04:55:45Z",
+  "level": "info",
+  "message": "stats: YouTube not connected yet"
  }
 ]
