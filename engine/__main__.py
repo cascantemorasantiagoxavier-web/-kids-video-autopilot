@@ -8,6 +8,7 @@
   python -m engine retry DATE           give a failed day a fresh set of attempts
   python -m engine rerender DATE...     render ready (not yet uploaded) days again
   python -m engine status               print the state of recent days
+python -m engine voice-cache DATE...  synthesise all lines of those days and keep the voice cache (release dev-voices)
   python -m engine legacy               list channel videos the autopilot did not make (read-only)
   python -m engine delete-videos IDS    permanently delete listed legacy videos (ids from `legacy` only)
   python -m engine test-render          render the test fixture offline (tone instead of voice)
@@ -131,6 +132,29 @@ def main(argv):
             Y.delete_video(vid)
             log("warning", f"deleted old video {vid} from the channel (owner's request)")
         commit(f"deleted {len(ids)} old videos")
+        return 0
+
+    if cmd == "voice-cache":
+        # synthesise every line of the given days (narration, dialogue, sung lines, the Short) and keep the voice
+        # cache as a release asset, so audio work can be checked offline with the real voices
+        import subprocess
+        from . import render, tts
+        from .pipeline import _gh, _in_actions
+        from .plan import load
+        for date in args:
+            p = load(date)
+            render.build(p, date, tts.synth)
+            if p.get("short"):
+                render.build(p, date, tts.synth, vertical=True)
+        tar = os.path.join(BUILD, "tts_cache.tar.gz")
+        subprocess.run(["tar", "czf", tar, "-C", BUILD, "tts_cache"], check=True)
+        print(f"voice cache: {tar} ({os.path.getsize(tar) // 1024} KB)")
+        if _in_actions():
+            if _gh("release", "view", "dev-voices", check=False).returncode != 0:
+                _gh("release", "create", "dev-voices", tar, "--title", "Voice cache (dev)", "--notes",
+                    "Synthesised voice lines for offline audio checks. Not a video.", "--prerelease")
+            else:
+                _gh("release", "upload", "dev-voices", tar, "--clobber")
         return 0
 
     if cmd == "status":
