@@ -17,6 +17,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--start", type=float, default=None)
     ap.add_argument("--end", type=float, default=None)
+    ap.add_argument("--prompt", default=None, help="the expected words (lyrics), to help the recogniser")
     a = ap.parse_args()
     from faster_whisper import WhisperModel
     with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
@@ -33,7 +34,7 @@ def main():
                              capture_output=True).stdout
         audio = np.frombuffer(raw, dtype=np.float32).copy()  # decoded here: no PyAV version trouble
         model = WhisperModel("small.en", device="cpu", compute_type="int8")
-        segs, _ = model.transcribe(audio, word_timestamps=True, vad_filter=False, beam_size=5)
+        segs, _ = model.transcribe(audio, word_timestamps=True, vad_filter=False, beam_size=5, initial_prompt=a.prompt)
         off = a.start or 0.0
         words, text = [], []
         for s in segs:

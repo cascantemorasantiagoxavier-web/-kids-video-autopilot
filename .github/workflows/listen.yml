@@ -16,6 +16,9 @@ on:
       end:
         description: "to (s), optional"
         default: ""
+      prompt:
+        description: "expected words (lyrics) to help speech recognition, optional"
+        default: ""
 
 permissions:
   contents: write
@@ -58,6 +61,7 @@ jobs:
           SOURCE: ${{ github.event.inputs.source }}
           START: ${{ github.event.inputs.start }}
           END: ${{ github.event.inputs.end }}
+          PROMPT: ${{ github.event.inputs.prompt }}
         run: |
           set -x
           tag="${SOURCE%%:*}"; name="${SOURCE#*:}"
@@ -80,7 +84,7 @@ jobs:
           earshot sheet "$f" $range --detail normal --width 2400 -o "out/${stem}_sheet.png" > "out/${stem}_sheet.txt" 2>&1 || true
           earshot realness "$f" ${START:+--start $START} ${END:+--end $END} --out "out/${stem}_realness.json" > "out/${stem}_realness.txt" 2>&1 || true
           earshot measure "$f" --music ${START:+--start $START} ${END:+--end $END} > "out/${stem}_measure.txt" 2>&1 || true
-          python tools/transcribe.py "$f" "out/${stem}_words.json" ${START:+--start $START} ${END:+--end $END} || true
+          python tools/transcribe.py "$f" "out/${stem}_words.json" ${START:+--start $START} ${END:+--end $END} ${PROMPT:+--prompt "$PROMPT"} || true
           ls -la out
           if ! gh release view dev-listen > /dev/null 2>&1; then
             gh release create dev-listen out/* --title "Listening reports (dev)" --notes "earshot + speech recognition reports. Not a video." --prerelease
