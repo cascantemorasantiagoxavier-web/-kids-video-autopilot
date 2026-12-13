@@ -583,8 +583,10 @@
   },
   "2026-12-13": {
    "date": "2026-12-13",
-   "status": "planned",
-   "attempts": {},
+   "status": "producing",
+   "attempts": {
+    "produce": 1
+   },
    "errors": [
     {
      "at": "2026-12-13T14:19:33Z",
@@ -623,6 +625,10 @@
     },
     {
      "at": "2026-12-13T14:19:10Z",
+     "status": "producing"
+    },
+    {
+     "at": "2026-12-13T14:37:13Z",
      "status": "producing"
     }
    ],
@@ -793,5 +799,5 @@
   "last_tick": "2026-12-13T14:37:12Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T14:37:12Z"
+ "updated": "2026-12-13T14:37:13Z"
 }
