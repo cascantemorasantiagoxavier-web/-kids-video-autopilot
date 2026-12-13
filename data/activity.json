@@ -793,5 +793,10 @@
   "at": "2026-12-13T15:48:08Z",
   "level": "info",
   "message": "2026-12-15: video produced (240s, -14.2 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-13T22:18:12Z",
+  "level": "info",
+  "message": "stats: YouTube not connected yet"
  }
 ]
