@@ -13,6 +13,7 @@ recycled script, no third-party characters or brands, safe SVG artwork only.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
@@ -21,7 +22,7 @@ import sys
 from .core import HISTORY_PATH, PLANS, SKILLS, config, load_json
 
 FORMATS = {"fun_facts", "quiz", "would_you_rather", "riddles", "story", "how_it_works", "countdown",
-           "what_if", "spot_the_difference", "guess_the_animal"}
+           "what_if", "spot_the_difference", "guess_the_animal", "song_story"}
 MOTIONS = {"zoom_in", "zoom_out", "pan_left", "pan_right", "pan_up", "pan_down", "still"}
 SCENE_TYPES = {"illustration", "card", "quiz"}
 
@@ -305,6 +306,34 @@ def validate(date_iso, plan=None, history=None):
     script = full_script(plan)
     n_words = len(words(script))
     est = n_words / 150 * 60  # yt-script's runtime estimate, 150 wpm
+    song = plan.get("song")
+    if song:
+        # song mode: sung stanzas last exactly their bars; spoken parts as usual; every scene ends on a bar line
+        bpm = float(song.get("bpm", 0) or 0)
+        if not 70 <= bpm <= 140:
+            errors.append("song.bpm must be 70-140 (a toddler-friendly tempo)")
+            bpm = 100
+        bar = 240 / bpm
+        tunes = song.get("tunes") or {}
+        if not tunes:
+            errors.append("song.tunes needs at least one tune (chords + melody phrases)")
+        est = 2.6
+        for i, s_ in enumerate(scenes):
+            sg = s_.get("sung")
+            if sg:
+                if sg.get("tune") not in tunes:
+                    errors.append(f"scene {i + 1}: sung tune {sg.get('tune')!r} is not in song.tunes")
+                for ln in sg.get("lines") or []:
+                    if len(words(ln)) > 12:
+                        errors.append(f"scene {i + 1}: sung line over 12 words won't fit its bars: {ln[:40]!r}")
+                n = len(sg.get("lines") or [])
+                if not n:
+                    errors.append(f"scene {i + 1}: sung needs lines")
+                est += math.ceil(1.0 + n * int(sg.get("bars", 2)) + 0.5) * bar
+            else:
+                spoken = " ".join(d.get("text", "") for d in s_.get("dialogue") or []) or s_.get("narration", "")
+                est += math.ceil((len(words(spoken)) / 150 * 60 + 1.0) / bar) * bar
+        est += len(words((plan.get("outro") or {}).get("narration", ""))) / 150 * 60 + 1.5
     if est < cfg["video"]["min_seconds"] * 0.7:
         errors.append(f"script is ~{est:.0f}s of narration; the channel minimum is {cfg['video']['min_seconds']}s")
     if est > cfg["video"]["max_seconds"]:

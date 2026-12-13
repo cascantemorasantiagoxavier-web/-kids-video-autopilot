@@ -1,0 +1,1218 @@
+{
+ "date": "2026-12-13",
+ "format": "song_story",
+ "series": "Baby Leo",
+ "hold_for_review": true,
+ "topic": "Baby Leo goes to the farm: a sing-along story with an original song - a cow (moo; a baby cow is a calf), a pig (oink; pigs roll in mud to cool off; piglets), a sheep (baa; a baby sheep is a lamb) and three ducklings that follow their mama (quack; counting to three)",
+ "topic_key": "baby-leo-farm-song",
+ "research": {
+  "summary": "A calf is 'the young of the domestic cow' (Merriam-Webster, calf). Pigs: 'rolling in mud to cool off'; 'Sows give birth to a litter of young called piglets' (National Geographic Kids, Pig). Sheep: baby sheep are called lambs; most people know sheep as farm animals that say 'Baa' (Live Science, Sheep facts). Ducklings: 'When ducklings are hatched, the first moving object they see is usually their mother... They proceed to follow her' (Scientific American, Imprinting in animals). Animal sounds (moo, oink, baa, quack) are the standard English words for these calls. Lyrics and melodies are original; no traditional song is quoted.",
+  "sources": [
+   {
+    "title": "National Geographic Kids: Pig",
+    "url": "https://kids.nationalgeographic.com/animals/mammals/pig/"
+   },
+   {
+    "title": "Live Science: Facts about sheep",
+    "url": "https://www.livescience.com/52755-sheep-facts.html"
+   },
+   {
+    "title": "Scientific American: Imprinting in animals",
+    "url": "https://www.scientificamerican.com/article/imprinting-in-animals/"
+   },
+   {
+    "title": "Merriam-Webster: calf",
+    "url": "https://www.merriam-webster.com/dictionary/calf"
+   }
+  ]
+ },
+ "hooks": [
+  "Moo! Before you meet 4 farm friends, guess who says moo!",
+  "Before you go to the farm with Baby Leo, listen! Can you guess which 4 animals say hi?",
+  "Can you moo like a cow? Today you'll meet 4 farm animals with Baby Leo. Who is in the barn?",
+  "Moo, oink, baa, quack! Can you guess which 4 animals say hi to Baby Leo today?",
+  "Before Baby Leo opens the barn door, listen! Who do you think says moo?"
+ ],
+ "hook": "Moo! Before you meet 4 farm friends, guess who says moo!",
+ "titles": [
+  "Farm Animal Sounds Song for Kids | Baby Leo",
+  "Baby Leo Goes to the Farm | 4 Animal Sounds",
+  "4 Farm Animals Song for Toddlers | Baby Leo",
+  "Farm Song for Kids: 4 Animal Sounds",
+  "Let's Go to the Farm! 4 Animals Song",
+  "Baby Leo at the Farm | Kids Song",
+  "Farm Animals Song for Toddlers",
+  "4 Farm Animal Sounds for Toddlers",
+  "Animal Sounds Song: 4 Farm Friends",
+  "Baby Leo Farm Song | Learn 4 Animals"
+ ],
+ "title": "Farm Song for Kids: 4 Animal Sounds",
+ "thumbnail_text": "MOO!",
+ "thumbnail": {
+  "svg": "thumb.svg",
+  "text_side": "left",
+  "zoom": 1.0
+ },
+ "description": "A farm song for kids with Baby Leo! Sing along and learn 4 farm animal sounds: moo, oink, baa and quack.\nAn animal sounds song for toddlers and preschoolers: meet a cow, a pig, a sheep and three little ducklings, learn baby animal names (calf, piglets, lamb, ducklings) and count to three.",
+ "tags": [
+  "farm song for kids",
+  "animal sounds song",
+  "farm animals for kids",
+  "animal sounds for toddlers",
+  "baby leo",
+  "kids songs",
+  "toddler songs",
+  "nursery songs",
+  "farm animal sounds",
+  "songs for preschoolers",
+  "cow says moo",
+  "learn animals for kids",
+  "counting song for kids",
+  "baby animal names",
+  "sing along songs for kids"
+ ],
+ "search_queries": [
+  "farm song for kids",
+  "animal sounds song",
+  "farm animals for kids"
+ ],
+ "palette": {
+  "bg1": "#4dc96a",
+  "bg2": "#1f6a3a",
+  "accent": "#FFD23F"
+ },
+ "song": {
+  "bpm": 104,
+  "root": 60,
+  "progression": [
+   0,
+   5,
+   7,
+   0
+  ],
+  "tunes": {
+   "chorus": {
+    "chords": [
+     0,
+     0,
+     5,
+     7,
+     0,
+     0,
+     7,
+     0
+    ],
+    "phrases": [
+     [
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     [
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     [
+      [
+       9,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    ]
+   },
+   "verse": {
+    "chords": [
+     0,
+     0,
+     5,
+     7,
+     0,
+     0,
+     7,
+     0
+    ],
+    "phrases": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     [
+      [
+       9,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     [
+      [
+       12,
+       1
+      ],
+      [
+       12,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     [
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       null,
+       1
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "type": "illustration",
+   "svg": "s01.svg",
+   "motion": "zoom_out",
+   "narration": "Moo! Before you meet 4 farm friends, guess who says moo! Today, Baby Leo is going to the farm! Hello, farm!",
+   "dialogue": [
+    {
+     "voice": null,
+     "text": "Moo! Before you meet 4 farm friends, guess who says moo! Today, Baby Leo is going to the farm!"
+    },
+    {
+     "voice": "leo",
+     "text": "Hello, farm!"
+    }
+   ],
+   "chapter": "Let's go to the farm!",
+   "layers": [
+    {
+     "svg": "s01_leo.svg",
+     "bob": 6,
+     "period": 1.6,
+     "blink": "s01_leo_blink.svg"
+    },
+    {
+     "svg": "s01_moo.svg",
+     "on_word": "moo",
+     "bob": 5
+    },
+    {
+     "svg": "s01_four.svg",
+     "on_word": "friends",
+     "bob": 3
+    },
+    {
+     "svg": "s01_hi.svg",
+     "on_word": "hello",
+     "bob": 4
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "illustration",
+   "svg": "s02.svg",
+   "motion": "pan_right",
+   "narration": "Let's go, let's go, to the farm we go! Hello, hello, to the friends we know! Stomp your feet and clap, clap, clap! Baby Leo says hooray, let's go!",
+   "sung": {
+    "tune": "chorus",
+    "lines": [
+     "Let's go, let's go, to the farm we go!",
+     "Hello, hello, to the friends we know!",
+     "Stomp your feet and clap, clap, clap!",
+     "Baby Leo says hooray, let's go!"
+    ],
+    "voice": "singer",
+    "bars": 2
+   },
+   "layers": [
+    {
+     "svg": "s02_leo.svg",
+     "bob": 10,
+     "period": 1.154,
+     "move": [
+      240,
+      0
+     ],
+     "blink": "s02_leo_blink.svg"
+    },
+    {
+     "svg": "s02_notes.svg",
+     "bob": 12,
+     "period": 1.154,
+     "sway": 6,
+     "anchor": [
+      0.5,
+      0.4
+     ]
+    },
+    {
+     "svg": "s02_clap.svg",
+     "on_word": "clap",
+     "bob": 6,
+     "period": 1.154
+    },
+    {
+     "svg": "s02_hooray.svg",
+     "on_word": "hooray",
+     "bob": 6,
+     "period": 1.154
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s03",
+   "type": "illustration",
+   "svg": "s03.svg",
+   "motion": "zoom_in",
+   "narration": "Look, Leo! A big red barn! Who is inside? Who? Who? Shh, listen...",
+   "dialogue": [
+    {
+     "voice": null,
+     "text": "Look, Leo! A big red barn! Who is inside?"
+    },
+    {
+     "voice": "leo",
+     "text": "Who? Who?"
+    },
+    {
+     "voice": null,
+     "text": "Shh, listen..."
+    }
+   ],
+   "focus": [
+    0.58,
+    0.55
+   ],
+   "layers": [
+    {
+     "svg": "s03_leo.svg",
+     "bob": 5,
+     "period": 1.8,
+     "blink": "s03_leo_blink.svg"
+    },
+    {
+     "svg": "s03_q.svg",
+     "on_word": "who",
+     "bob": 8,
+     "period": 2.4,
+     "sway": 4
+    },
+    {
+     "svg": "s03_moo.svg",
+     "on_word": "listen",
+     "delay": 1.2,
+     "bob": 4
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "illustration",
+   "svg": "s04.svg",
+   "motion": "zoom_in",
+   "narration": "Who is in the barn? Moo, moo, moo! A happy cow says hi to you! Swish, swish, swish goes her tail so long, Baby Leo sings a mooing song!",
+   "sung": {
+    "tune": "verse",
+    "lines": [
+     "Who is in the barn? Moo, moo, moo!",
+     "A happy cow says hi to you!",
+     "Swish, swish, swish goes her tail so long,",
+     "Baby Leo sings a mooing song!"
+    ],
+    "voice": "singer",
+    "bars": 2
+   },
+   "chapter": "Moo! The cow",
+   "layers": [
+    {
+     "svg": "s04_cow.svg",
+     "bob": 8,
+     "period": 1.154,
+     "blink": "s04_cow_blink.svg"
+    },
+    {
+     "svg": "s04_leo.svg",
+     "bob": 10,
+     "period": 1.154,
+     "phase": 0.577,
+     "blink": "s04_leo_blink.svg"
+    },
+    {
+     "svg": "s04_moo.svg",
+     "on_word": "moo",
+     "bob": 6,
+     "period": 1.154
+    },
+    {
+     "svg": "s04_notes.svg",
+     "bob": 12,
+     "period": 1.154,
+     "sway": 6
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s05",
+   "type": "illustration",
+   "svg": "s05.svg",
+   "motion": "pan_right",
+   "narration": "A baby cow is called a calf. Can you say calf? Calf! Moo!",
+   "dialogue": [
+    {
+     "voice": null,
+     "text": "A baby cow is called a calf. Can you say calf?"
+    },
+    {
+     "voice": "leo",
+     "text": "Calf!"
+    },
+    {
+     "voice": null,
+     "text": "Moo!"
+    }
+   ],
+   "layers": [
+    {
+     "svg": "s05_cow.svg",
+     "bob": 3,
+     "period": 3.4,
+     "blink": "s05_cow_blink.svg"
+    },
+    {
+     "svg": "s05_calf.svg",
+     "bob": 5,
+     "period": 2.6,
+     "blink": "s05_calf_blink.svg"
+    },
+    {
+     "svg": "s05_leo.svg",
+     "bob": 5,
+     "period": 2.4
+    },
+    {
+     "svg": "s05_calf_l.svg",
+     "on_word": "calf",
+     "bob": 4
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "illustration",
+   "svg": "s06.svg",
+   "motion": "zoom_in",
+   "narration": "Who is in the mud? Oink, oink, oink! A happy pig says hi to you! Splish, splash, splish in the mud so brown, Baby Leo oinks and jumps around!",
+   "sung": {
+    "tune": "verse",
+    "lines": [
+     "Who is in the mud? Oink, oink, oink!",
+     "A happy pig says hi to you!",
+     "Splish, splash, splish in the mud so brown,",
+     "Baby Leo oinks and jumps around!"
+    ],
+    "voice": "singer",
+    "bars": 2
+   },
+   "chapter": "Oink! The pig",
+   "layers": [
+    {
+     "svg": "s06_pig.svg",
+     "bob": 8,
+     "period": 1.154,
+     "blink": "s06_pig_blink.svg"
+    },
+    {
+     "svg": "s06_leo.svg",
+     "bob": 14,
+     "period": 1.154,
+     "phase": 0.577
+    },
+    {
+     "svg": "s06_oink.svg",
+     "on_word": "oink",
+     "bob": 6,
+     "period": 1.154
+    },
+    {
+     "svg": "s06_splash.svg",
+     "on_word": "splish",
+     "bob": 10,
+     "period": 1.154
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "type": "illustration",
+   "svg": "s07.svg",
+   "motion": "pan_left",
+   "narration": "Pigs roll in the mud to cool off. And baby pigs are called piglets! Piglets!",
+   "dialogue": [
+    {
+     "voice": null,
+     "text": "Pigs roll in the mud to cool off. And baby pigs are called piglets!"
+    },
+    {
+     "voice": "leo",
+     "text": "Piglets!"
+    }
+   ],
+   "layers": [
+    {
+     "svg": "s07_mama.svg",
+     "bob": 3,
+     "period": 3.2,
+     "blink": "s07_mama_blink.svg"
+    },
+    {
+     "svg": "s07_piglet0.svg",
+     "on_word": "piglets",
+     "delay": 0.0,
+     "bob": 6,
+     "period": 2.0,
+     "phase": 0.0,
+     "blink": "s07_piglet0_blink.svg"
+    },
+    {
+     "svg": "s07_piglet1.svg",
+     "on_word": "piglets",
+     "delay": 0.2,
+     "bob": 6,
+     "period": 2.0,
+     "phase": 0.3,
+     "blink": "s07_piglet1_blink.svg"
+    },
+    {
+     "svg": "s07_piglet2.svg",
+     "on_word": "piglets",
+     "delay": 0.4,
+     "bob": 6,
+     "period": 2.0,
+     "phase": 0.6,
+     "blink": "s07_piglet2_blink.svg"
+    },
+    {
+     "svg": "s07_cool.svg",
+     "on_word": "cool",
+     "bob": 4
+    },
+    {
+     "svg": "s07_leo.svg",
+     "bob": 5,
+     "period": 2.2
+    },
+    {
+     "svg": "s07_piglets_l.svg",
+     "on_word": "piglets",
+     "bob": 4
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "illustration",
+   "svg": "s08.svg",
+   "motion": "zoom_out",
+   "narration": "Let's go, let's go, to the farm we go! Hello, hello, to the friends we know! Stomp your feet and clap, clap, clap! Baby Leo says hooray, let's go!",
+   "sung": {
+    "tune": "chorus",
+    "lines": [
+     "Let's go, let's go, to the farm we go!",
+     "Hello, hello, to the friends we know!",
+     "Stomp your feet and clap, clap, clap!",
+     "Baby Leo says hooray, let's go!"
+    ],
+    "voice": "singer",
+    "bars": 2
+   },
+   "layers": [
+    {
+     "svg": "s08_cow.svg",
+     "bob": 10,
+     "period": 1.154,
+     "blink": "s08_cow_blink.svg"
+    },
+    {
+     "svg": "s08_pig.svg",
+     "bob": 10,
+     "period": 1.154,
+     "phase": 0.577,
+     "blink": "s08_pig_blink.svg"
+    },
+    {
+     "svg": "s08_leo.svg",
+     "bob": 16,
+     "period": 1.154
+    },
+    {
+     "svg": "s08_notes.svg",
+     "bob": 12,
+     "period": 1.154,
+     "sway": 6
+    },
+    {
+     "svg": "s08_stomp.svg",
+     "on_word": "stomp",
+     "bob": 6,
+     "period": 1.154
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s09",
+   "type": "illustration",
+   "svg": "s09.svg",
+   "motion": "pan_right",
+   "narration": "Who is on the hill? Baa, baa, baa! A fluffy sheep says hi to you! Soft, soft wool, like a fluffy cloud, Baby Leo baas so very loud!",
+   "sung": {
+    "tune": "verse",
+    "lines": [
+     "Who is on the hill? Baa, baa, baa!",
+     "A fluffy sheep says hi to you!",
+     "Soft, soft wool, like a fluffy cloud,",
+     "Baby Leo baas so very loud!"
+    ],
+    "voice": "singer",
+    "bars": 2
+   },
+   "chapter": "Baa! The sheep",
+   "layers": [
+    {
+     "svg": "s09_sheep.svg",
+     "bob": 8,
+     "period": 1.154,
+     "blink": "s09_sheep_blink.svg"
+    },
+    {
+     "svg": "s09_leo.svg",
+     "bob": 10,
+     "period": 1.154,
+     "phase": 0.577,
+     "blink": "s09_leo_blink.svg"
+    },
+    {
+     "svg": "s09_baa.svg",
+     "on_word": "baa",
+     "bob": 6,
+     "period": 1.154
+    },
+    {
+     "svg": "s09_cloud.svg",
+     "on_word": "cloud",
+     "bob": 6
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "illustration",
+   "svg": "s10.svg",
+   "motion": "zoom_in",
+   "narration": "A baby sheep is called a lamb. Baa! Lamb! Baa!",
+   "dialogue": [
+    {
+     "voice": null,
+     "text": "A baby sheep is called a lamb. Baa!"
+    },
+    {
+     "voice": "leo",
+     "text": "Lamb! Baa!"
+    }
+   ],
+   "focus": [
+    0.6,
+    0.6
+   ],
+   "layers": [
+    {
+     "svg": "s10_sheep.svg",
+     "bob": 3,
+     "period": 3.4,
+     "blink": "s10_sheep_blink.svg"
+    },
+    {
+     "svg": "s10_lamb.svg",
+     "bob": 6,
+     "period": 2.2,
+     "blink": "s10_lamb_blink.svg"
+    },
+    {
+     "svg": "s10_leo.svg",
+     "bob": 5,
+     "period": 2.4
+    },
+    {
+     "svg": "s10_lamb_l.svg",
+     "on_word": "lamb",
+     "bob": 4
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "type": "illustration",
+   "svg": "s11.svg",
+   "motion": "pan_left",
+   "narration": "Who is in the pond? Quack, quack, quack! Three little ducks say hi to you! Waddle, waddle, one, two, three, Baby Leo waddles, follow me!",
+   "sung": {
+    "tune": "verse",
+    "lines": [
+     "Who is in the pond? Quack, quack, quack!",
+     "Three little ducks say hi to you!",
+     "Waddle, waddle, one, two, three,",
+     "Baby Leo waddles, follow me!"
+    ],
+    "voice": "singer",
+    "bars": 2
+   },
+   "chapter": "Quack! The ducks",
+   "layers": [
+    {
+     "svg": "s11_mama.svg",
+     "bob": 6,
+     "period": 1.154,
+     "blink": "s11_mama_blink.svg"
+    },
+    {
+     "svg": "s11_duck0.svg",
+     "bob": 8,
+     "period": 1.154,
+     "phase": 0.0,
+     "blink": "s11_duck0_blink.svg"
+    },
+    {
+     "svg": "s11_duck1.svg",
+     "bob": 8,
+     "period": 1.154,
+     "phase": 0.15,
+     "blink": "s11_duck1_blink.svg"
+    },
+    {
+     "svg": "s11_duck2.svg",
+     "bob": 8,
+     "period": 1.154,
+     "phase": 0.3,
+     "blink": "s11_duck2_blink.svg"
+    },
+    {
+     "svg": "s11_leo.svg",
+     "bob": 10,
+     "period": 1.154,
+     "blink": "s11_leo_blink.svg"
+    },
+    {
+     "svg": "s11_quack.svg",
+     "on_word": "quack",
+     "bob": 6,
+     "period": 1.154
+    },
+    {
+     "svg": "s11_n0.svg",
+     "on_word": "one",
+     "bob": 4
+    },
+    {
+     "svg": "s11_n1.svg",
+     "on_word": "two",
+     "bob": 4
+    },
+    {
+     "svg": "s11_n2.svg",
+     "on_word": "three",
+     "bob": 4
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "type": "illustration",
+   "svg": "s12.svg",
+   "motion": "zoom_out",
+   "narration": "Baby ducks are called ducklings. They follow their mama! Let's count them. One, two, three! Three ducklings!",
+   "dialogue": [
+    {
+     "voice": null,
+     "text": "Baby ducks are called ducklings. They follow their mama! Let's count them. One, two, three!"
+    },
+    {
+     "voice": "leo",
+     "text": "Three ducklings!"
+    }
+   ],
+   "layers": [
+    {
+     "svg": "s12_mama.svg",
+     "bob": 4,
+     "period": 2.4,
+     "blink": "s12_mama_blink.svg"
+    },
+    {
+     "svg": "s12_leo.svg",
+     "bob": 5,
+     "period": 2.2
+    },
+    {
+     "svg": "s12_duck0.svg",
+     "bob": 6,
+     "period": 1.8,
+     "phase": 0.0,
+     "blink": "s12_duck0_blink.svg"
+    },
+    {
+     "svg": "s12_duck1.svg",
+     "bob": 6,
+     "period": 1.8,
+     "phase": 0.25,
+     "blink": "s12_duck1_blink.svg"
+    },
+    {
+     "svg": "s12_duck2.svg",
+     "bob": 6,
+     "period": 1.8,
+     "phase": 0.5,
+     "blink": "s12_duck2_blink.svg"
+    },
+    {
+     "svg": "s12_n0.svg",
+     "on_word": "one",
+     "bob": 4
+    },
+    {
+     "svg": "s12_n1.svg",
+     "on_word": "two",
+     "bob": 4
+    },
+    {
+     "svg": "s12_n2.svg",
+     "on_word": "three",
+     "bob": 4
+    },
+    {
+     "svg": "s12_follow.svg",
+     "on_word": "follow",
+     "bob": 4
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "type": "illustration",
+   "svg": "s13.svg",
+   "motion": "zoom_in",
+   "narration": "Let's go, let's go, to the farm we go! Hello, hello, to the friends we know! Stomp your feet and clap, clap, clap! Baby Leo says hooray, let's go!",
+   "sung": {
+    "tune": "chorus",
+    "lines": [
+     "Let's go, let's go, to the farm we go!",
+     "Hello, hello, to the friends we know!",
+     "Stomp your feet and clap, clap, clap!",
+     "Baby Leo says hooray, let's go!"
+    ],
+    "voice": "singer",
+    "bars": 2
+   },
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "chapter": "Sing along!",
+   "layers": [
+    {
+     "svg": "s13_cow.svg",
+     "bob": 10,
+     "period": 1.154,
+     "blink": "s13_cow_blink.svg"
+    },
+    {
+     "svg": "s13_sheep.svg",
+     "bob": 10,
+     "period": 1.154,
+     "phase": 0.577,
+     "blink": "s13_sheep_blink.svg"
+    },
+    {
+     "svg": "s13_pig.svg",
+     "bob": 10,
+     "period": 1.154,
+     "blink": "s13_pig_blink.svg"
+    },
+    {
+     "svg": "s13_ducks.svg",
+     "bob": 10,
+     "period": 1.154,
+     "phase": 0.577,
+     "blink": "s13_ducks_blink.svg"
+    },
+    {
+     "svg": "s13_leo.svg",
+     "bob": 16,
+     "period": 1.154
+    },
+    {
+     "svg": "s13_notes.svg",
+     "bob": 12,
+     "period": 1.154,
+     "sway": 6
+    },
+    {
+     "svg": "s13_hooray.svg",
+     "on_word": "hooray",
+     "bob": 6,
+     "period": 1.154
+    }
+   ],
+   "ambient": [
+    "sparkles"
+   ]
+  },
+  {
+   "id": "s14",
+   "type": "illustration",
+   "svg": "s14.svg",
+   "motion": "zoom_out",
+   "narration": "What a fun day at the farm! Bye-bye, cow! Bye-bye, pig! Bye-bye, sheep! Bye-bye, ducks! Bye-bye, farm!",
+   "dialogue": [
+    {
+     "voice": null,
+     "text": "What a fun day at the farm! Bye-bye, cow! Bye-bye, pig! Bye-bye, sheep! Bye-bye, ducks!"
+    },
+    {
+     "voice": "leo",
+     "text": "Bye-bye, farm!"
+    }
+   ],
+   "layers": [
+    {
+     "svg": "s14_leo.svg",
+     "bob": 5,
+     "period": 2.4
+    },
+    {
+     "svg": "s14_cow.svg",
+     "on_word": "cow",
+     "bob": 4,
+     "period": 2.6,
+     "blink": "s14_cow_blink.svg"
+    },
+    {
+     "svg": "s14_pig.svg",
+     "on_word": "pig",
+     "bob": 4,
+     "period": 2.6,
+     "blink": "s14_pig_blink.svg"
+    },
+    {
+     "svg": "s14_sheep.svg",
+     "on_word": "sheep",
+     "bob": 4,
+     "period": 2.6,
+     "blink": "s14_sheep_blink.svg"
+    },
+    {
+     "svg": "s14_ducks.svg",
+     "on_word": "ducks",
+     "bob": 5,
+     "period": 2.2,
+     "blink": "s14_ducks_blink.svg"
+    },
+    {
+     "svg": "s14_bye.svg",
+     "on_word": "bye",
+     "bob": 5
+    }
+   ]
+  }
+ ],
+ "outro": {
+  "heading": "Bye-bye!",
+  "subheading": "See you soon with Baby Leo!",
+  "narration": "That's all for today. See you next time with Baby Leo!"
+ },
+ "short": {
+  "title": "Who says MOO and OINK? Baby Leo farm song #shorts",
+  "description": "Who is in the barn? Sing along with Baby Leo: a happy cow says moo and a pig says oink! A farm song for kids.",
+  "hook_text": "Who says MOO and OINK?",
+  "scenes": [
+   {
+    "from": "s04",
+    "fit": "tall",
+    "narration": "Who is in the barn? Moo, moo, moo! A happy cow says hi to you! Swish, swish, swish goes her tail so long, Baby Leo sings a mooing song!",
+    "sung": {
+     "tune": "verse",
+     "lines": [
+      "Who is in the barn? Moo, moo, moo!",
+      "A happy cow says hi to you!",
+      "Swish, swish, swish goes her tail so long,",
+      "Baby Leo sings a mooing song!"
+     ],
+     "voice": "singer",
+     "bars": 2
+    },
+    "layers": [
+     {
+      "svg": "s04_cow.svg",
+      "bob": 8,
+      "period": 1.154,
+      "blink": "s04_cow_blink.svg"
+     },
+     {
+      "svg": "s04_leo.svg",
+      "bob": 10,
+      "period": 1.154,
+      "phase": 0.577,
+      "blink": "s04_leo_blink.svg"
+     },
+     {
+      "svg": "s04_moo.svg",
+      "on_word": "moo",
+      "bob": 6,
+      "period": 1.154
+     }
+    ],
+    "ambient": [
+     "sparkles"
+    ]
+   },
+   {
+    "from": "s06",
+    "fit": "tall",
+    "narration": "Who is in the mud? Oink, oink, oink! A happy pig says hi to you! Who is in the barn? Moo, moo, moo!",
+    "sung": {
+     "tune": "verse",
+     "lines": [
+      "Who is in the mud? Oink, oink, oink!",
+      "A happy pig says hi to you!",
+      "Who is in the barn? Moo, moo, moo!"
+     ],
+     "voice": "singer",
+     "bars": 2
+    },
+    "layers": [
+     {
+      "svg": "s06_pig.svg",
+      "bob": 8,
+      "period": 1.154,
+      "blink": "s06_pig_blink.svg"
+     },
+     {
+      "svg": "s06_leo.svg",
+      "bob": 14,
+      "period": 1.154,
+      "phase": 0.577
+     },
+     {
+      "svg": "s06_oink.svg",
+      "on_word": "oink",
+      "bob": 6,
+      "period": 1.154
+     }
+    ],
+    "ambient": []
+   }
+  ]
+ }
+}

@@ -1,14 +1,44 @@
 # BRAIN.md - Claude's daily playbook
 
-You are the brain of **Zoomy Facts** (@zoomyfacts), a kids' YouTube channel in English. The mascot
-is Zoomy, a cheerful little rocket with a rainbow trail (assets/brand/mascot.svg); you may put it in
-artwork as a guide character. Every morning a scheduled Claude task runs
-this playbook. Your job: study how the last videos did, research, choose the best topic of the day,
-write and draw a complete production plan, check it, and push it. GitHub Actions then voices,
-animates, edits, captions, scores, uploads and publishes it - and reports back in `data/`.
+**The channel is now Baby Leo** (@SantiagoXavierCascanteMora): sing-along story songs in English for
+ages **2 to 5**, made for kids. Baby Leo is an original toddler boy (tools/svgkit.py `baby_leo_pro`,
+assets/brand/baby_leo_mascot.svg). In every episode he goes somewhere (the farm, the zoo, the beach...)
+and meets 4 friends. The "Baby Leo format" section below **overrides** anything in this file that
+still describes the old Zoomy Facts quiz channel (ages 5-10, quizzes, the Zoomy outro, rocket mascot).
+Zoomy videos made before 2026-12-13 never upload here (config `publishing.upload_from_date`).
 
-Work calmly and completely: the video goes out without a human review, so the plan you push is the
-video people will see. Never invent a fact, a number or a source.
+Every day a scheduled Claude task runs this playbook. Your job: study how the last videos did, choose
+the best place for Leo to visit, write and draw a complete production plan, check it, and push it.
+GitHub Actions then voices, sings, animates, edits, captions, uploads and publishes it - and reports
+back in `data/`. Never invent a fact, a number or a source. No third-party characters or brands.
+Nothing scary.
+
+## Baby Leo format (song_story)
+
+- **Template:** copy plans/2026-12-13/build.py (farm), 2026-12-14 (zoo) or 2026-12-15 (beach) and
+  change the place, animals, lyrics, tunes and facts. Helpers live in tools/leo.py (`Episode`,
+  `sung`, `talk`). Run `python3 plans/DATE/build.py` from the repo root; it writes scenes/ and plan.json.
+- **Shape (about 4 minutes, 13-14 scenes):** hook (narrator + Leo) -> chorus -> a "who is there?"
+  teaser -> for each of 4 friends: a sung verse ("Who is ...? Sound, sound, sound! / A ... says hi to
+  you! / action line / Baby Leo ... line") then one short true fact spoken by the narrator with a
+  one-word answer from Leo -> chorus again in the middle -> chorus finale with everybody -> goodbye
+  ("Bye-bye, ...!" for every friend).
+- **Song mode:** `"format": "song_story"` and a `"song"` block (bpm 90-120, root, progression, tunes
+  with one melody phrase per sung line). Sung lines are 12 words or fewer; every scene snaps to the
+  bar grid. Voices: narrator = default, `"leo"` = child voice, `"singer"` for sung lines (config `voices`).
+- **Words for toddlers:** short sentences (10 words or fewer where possible), lots of repetition,
+  animal sounds, counting to 3 or 5, one idea per scene. Facts must be worded no stronger than the
+  quoted source ("most crabs", "some monkeys"). Note made-up play sounds ("toot", "click") as such
+  in research.summary.
+- **Art:** Leo appears in every scene where he speaks. Keep his signature outfit (red striped shirt,
+  blue star overalls); only the hat changes (straw = farm, sun cap = zoo/beach, beanie = cold places).
+  Faces and labels stay above y=900 (the caption band). Right-side labels stay within x<=1450 so the
+  tall Short crop keeps them. Run `python3 tools/cropcheck.py DATE` after every build.
+- **Short:** 2 sung verses with `"fit": "tall"`; `hook_text` names what BOTH scenes show
+  ("Who says MOO and OINK?").
+- **Review lock:** new formats or anything the owner asked to see go out with `"hold_for_review": True`;
+  they upload only after the owner approves and you add `"approved": True` **in build.py** (re-running
+  build.py rewrites plan.json).
 
 ## Take your time - quality over speed
 

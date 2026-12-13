@@ -6216,3 +6216,730 @@ def baby_leo_pro(x, y, s=1.0, pose="stand", face="happy", look=(0, 0), flip=Fals
     out += f'<g transform="translate(0 {lift})">{g}</g>'
     sx = -s if flip else s
     return f'<g transform="translate({x} {y}) scale({sx} {s})">{out}</g>'
+
+
+# ================================================================ BABY LEO'S WORLD: THE FARM (Dec 2026)
+# cow_pro(), pig_pro(), sheep_pro(), duckling_pro() (yellow duckling or white "mama" duck), barn_pro(), fence_pro(),
+# haybale_pro(), farm_pro() (a sunny farm: hills, fields, a red barn, a fence). All cute, front/three-quarter view,
+# big glossy eyes, soft gradients, outlines in each animal's own dark hue. Each animal takes face="sing" (an open
+# round mouth for its sound: moo, oink, baa, quack) and palette "silhouette".
+
+def _soft(P, cx=0.4, cy=0.3, r=0.85):
+    return radial([(0, P["light"], 1), (0.6, P["base"], 1), (1, P["dark"], 1)], cx=cx, cy=cy, r=r)
+
+
+def _sing_mouth(x, y, w, line, fill="#c2335e"):
+    return (f'<ellipse cx="{x}" cy="{y}" rx="{w * 0.55:.1f}" ry="{w * 0.7:.1f}" fill="{fill}" stroke="{line}" stroke-width="{max(4, w * 0.2):.1f}"/>'
+            f'<ellipse cx="{x}" cy="{y + w * 0.3:.1f}" rx="{w * 0.3:.1f}" ry="{w * 0.22:.1f}" fill="#ff8fab"/>')
+
+
+COW = dict(light="#ffffff", base="#f6f4f0", dark="#d8d2c8", line="#3a2e2a", patch="#3a3032", snout="#ffb3c1", snout_d="#e88a9e",
+           horn="#f2e2b8", hoof="#5a4a44", iris="#4a3a2a")
+
+
+def cow_pro(x, y, s=1.0, face="happy", flip=False, look=(0, 0), shadow=True, palette="cow", bell=True):
+    """An original cute dairy cow, standing, body to the left and head turned to the viewer on the right.
+    (x, y) = the ground under its middle; ~520 px tall and ~620 px long at s=1. face="sing" opens a round "moo" mouth."""
+    sil = palette == "silhouette"
+    P = _sil(COW) if sil else COW
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    gid, gdef = _soft(P)
+    body = P["base"] if sil else f"url(#{gid})"
+    g = "" if sil else gdef
+    if shadow:
+        g += ground_shadow(0, 6, 560, 40, 0.28, "#2a1a10")
+    # far legs, tail
+    for lx in (-170, 90):
+        g += f'<rect x="{lx}" y="-170" width="58" height="168" rx="24" fill="{_shade(P["base"], -0.12) if not sil else body}" {st}/>'
+        g += f'<rect x="{lx}" y="-34" width="58" height="34" rx="12" fill="{P["hoof"]}" {st}/>'
+    g += f'<path d="M-250 -300 C -300 -260, -300 -180, -282 -130" stroke="{line}" stroke-width="16" fill="none" stroke-linecap="round"/>'
+    g += f'<path d="M-250 -300 C -300 -260, -300 -180, -282 -130" stroke="{P["base"]}" stroke-width="8" fill="none" stroke-linecap="round"/>'
+    g += f'<path d="{smooth_d([(-282, -140), (-300, -110), (-276, -96), (-262, -120)])}" fill="{P["patch"] if not sil else body}" {st}/>'
+    torso = [(-260, -260), (-230, -350), (-80, -380), (100, -370), (210, -320), (220, -220), (150, -150), (-60, -140), (-220, -160)]
+    g += f'<path d="{smooth_d(torso)}" fill="{body}" {st}/>'
+    if not sil:
+        cid = _id("cw")
+        spots = (f'<path d="{smooth_d([(-200, -330), (-120, -360), (-60, -320), (-100, -250), (-180, -250)])}" fill="{P["patch"]}"/>'
+                 f'<path d="{smooth_d([(20, -300), (90, -320), (120, -260), (60, -210), (0, -240)])}" fill="{P["patch"]}"/>'
+                 f'<path d="{smooth_d([(-250, -220), (-200, -210), (-210, -160), (-260, -170)])}" fill="{P["patch"]}"/>'
+                 f'<ellipse cx="-20" cy="-158" rx="70" ry="26" fill="{P["snout"]}"/>')
+        g += f'<clipPath id="{cid}"><path d="{smooth_d(torso)}"/></clipPath><g clip-path="url(#{cid})">{spots}</g>'
+        g += f'<path d="{smooth_d(torso)}" fill="none" {st}/>'
+        g += '<path d="M-180 -350 C -100 -376, 20 -376, 110 -352" stroke="#ffffff" stroke-width="12" fill="none" opacity="0.6" stroke-linecap="round"/>'
+    # near legs
+    for lx in (-130, 130):
+        g += f'<rect x="{lx}" y="-180" width="62" height="178" rx="26" fill="{body}" {st}/>'
+        g += f'<rect x="{lx}" y="-36" width="62" height="36" rx="12" fill="{P["hoof"]}" {st}/>'
+    # head (turned to us)
+    hx, hy = 250, -400
+    g += f'<path d="M{hx - 120} {hy - 60} C {hx - 150} {hy - 100}, {hx - 200} {hy - 90}, {hx - 196} {hy - 60} C {hx - 190} {hy - 40}, {hx - 150} {hy - 36}, {hx - 116} {hy - 40} Z" fill="{body}" {st}/>'
+    g += f'<path d="M{hx + 120} {hy - 60} C {hx + 150} {hy - 100}, {hx + 200} {hy - 90}, {hx + 196} {hy - 60} C {hx + 190} {hy - 40}, {hx + 150} {hy - 36}, {hx + 116} {hy - 40} Z" fill="{body}" {st}/>'
+    if not sil:
+        g += f'<path d="M{hx - 150} {hy - 62} q 20 -20 40 -4" stroke="{P["snout"]}" stroke-width="12" fill="none" stroke-linecap="round"/>'
+        g += f'<path d="M{hx + 150} {hy - 62} q -20 -20 -40 -4" stroke="{P["snout"]}" stroke-width="12" fill="none" stroke-linecap="round"/>'
+    for sd in (-1, 1):
+        g += f'<path d="M{hx + sd * 50} {hy - 108} C {hx + sd * 60} {hy - 150}, {hx + sd * 84} {hy - 160}, {hx + sd * 96} {hy - 150} C {hx + sd * 86} {hy - 134}, {hx + sd * 78} {hy - 116}, {hx + sd * 80} {hy - 98} Z" fill="{P["horn"]}" {st}/>'
+    g += f'<path d="{smooth_d([(hx - 120, hy - 40), (hx - 100, hy - 110), (hx, hy - 130), (hx + 100, hy - 110), (hx + 120, hy - 40), (hx + 110, hy + 40), (hx, hy + 70), (hx - 110, hy + 40)])}" fill="{body}" {st}/>'
+    if not sil:
+        g += f'<path d="{smooth_d([(hx - 30, hy - 128), (hx + 40, hy - 124), (hx + 50, hy - 80), (hx + 10, hy - 60), (hx - 26, hy - 84)])}" fill="{P["patch"]}"/>'
+        g += cute_face(hx, hy - 30, 0.95, face if face != "sing" else "happy", line=line, iris=P["iris"], look=look, eye_gap=50, eye_r=26, mouth=False, blush="#ff9fb8")
+    sg, sdef = linear([(0, P["snout"], 1), (1, P["snout_d"], 1)])
+    g += sdef + f'<ellipse cx="{hx}" cy="{hy + 52}" rx="104" ry="58" fill="{P["snout"] if sil else f"url(#{sg})"}" {st}/>'
+    if not sil:
+        g += f'<ellipse cx="{hx - 36}" cy="{hy + 44}" rx="13" ry="17" fill="{P["snout_d"]}" stroke="{line}" stroke-width="5"/><ellipse cx="{hx + 36}" cy="{hy + 44}" rx="13" ry="17" fill="{P["snout_d"]}" stroke="{line}" stroke-width="5"/>'
+        if face == "sing":
+            g += _sing_mouth(hx, hy + 84, 30, line)
+        else:
+            g += f'<path d="M{hx - 30} {hy + 82} Q {hx} {hy + 100} {hx + 30} {hy + 82}" stroke="{line}" stroke-width="6" fill="none" stroke-linecap="round"/>'
+        g += f'<ellipse cx="{hx - 50}" cy="{hy + 22}" rx="26" ry="10" fill="#ffffff" opacity="0.5"/>'
+        if bell:
+            g += (f'<path d="M{hx - 90} {hy + 96} Q {hx} {hy + 130} {hx + 90} {hy + 96}" stroke="#d9534f" stroke-width="14" fill="none" stroke-linecap="round"/>'
+                  f'<path d="M{hx - 26} {hy + 120} Q {hx - 30} {hy + 170} {hx} {hy + 172} Q {hx + 30} {hy + 170} {hx + 26} {hy + 120} Z" fill="#ffd23f" {st}/>'
+                  f'<circle cx="{hx}" cy="{hy + 168}" r="8" fill="#a36a00"/>')
+    return _g(x, y, s, flip, g)
+
+
+PIG = dict(light="#ffe0e8", base="#ffb3c6", dark="#e8849e", line="#7a2e48", snout="#ff9ab4", snout_d="#e8708e", iris="#4a2a3a", hoof="#c8607a")
+
+
+def pig_pro(x, y, s=1.0, face="happy", flip=False, look=(0, 0), shadow=True, palette="pig", mud=False):
+    """An original cute round pink pig, body to the left, head to the viewer on the right, curly tail.
+    (x, y) = the ground under its middle; ~380 px tall at s=1. face="sing" opens an "oink" mouth; mud=True adds mud spots."""
+    sil = palette == "silhouette"
+    P = _sil(PIG) if sil else PIG
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    gid, gdef = _soft(P)
+    body = P["base"] if sil else f"url(#{gid})"
+    g = "" if sil else gdef
+    if shadow:
+        g += ground_shadow(0, 6, 440, 36, 0.28, "#2a1a10")
+    for lx in (-140, 60):
+        g += f'<rect x="{lx}" y="-110" width="52" height="108" rx="22" fill="{_shade(P["base"], -0.12) if not sil else body}" {st}/>'
+    g += f'<path d="M-200 -200 c -40 -10, -60 30, -30 40 c 30 10, 20 -40, -10 -24" stroke="{line}" stroke-width="16" fill="none" stroke-linecap="round"/>'
+    g += f'<path d="M-200 -200 c -40 -10, -60 30, -30 40 c 30 10, 20 -40, -10 -24" stroke="{P["base"]}" stroke-width="8" fill="none" stroke-linecap="round"/>'
+    torso = [(-210, -190), (-170, -290), (-20, -320), (140, -290), (190, -200), (150, -100), (-40, -90), (-190, -110)]
+    g += f'<path d="{smooth_d(torso)}" fill="{body}" {st}/>'
+    if not sil:
+        g += '<path d="M-150 -280 C -80 -306, 20 -308, 100 -286" stroke="#ffffff" stroke-width="12" fill="none" opacity="0.55" stroke-linecap="round"/>'
+        if mud:
+            g += "".join(f'<ellipse cx="{mx}" cy="{my}" rx="{r}" ry="{r * 0.7:.0f}" fill="#8a5a34" opacity="0.85"/>' for mx, my, r in ((-120, -150, 26), (-30, -130, 18), (60, -220, 22)))
+    for lx in (-100, 110):
+        g += f'<rect x="{lx}" y="-120" width="56" height="118" rx="24" fill="{body}" {st}/>'
+        g += f'<path d="M{lx} -20 H{lx + 56}" stroke="{P["hoof"]}" stroke-width="16"/><path d="M{lx + 28} -24 V0" stroke="{line}" stroke-width="5"/>'
+    hx, hy = 200, -280
+    for sd in (-1, 1):
+        g += f'<path d="M{hx + sd * 50} {hy - 80} L{hx + sd * 110} {hy - 140} L{hx + sd * 104} {hy - 60} Z" fill="{body}" {st}/>'
+        if not sil:
+            g += f'<path d="M{hx + sd * 62} {hy - 82} L{hx + sd * 100} {hy - 122} L{hx + sd * 96} {hy - 74} Z" fill="{P["dark"]}" opacity="0.6"/>'
+    g += f'<circle cx="{hx}" cy="{hy}" r="112" fill="{body}" {st}/>'
+    if not sil:
+        g += cute_face(hx, hy - 24, 0.9, face if face != "sing" else "happy", line=line, iris=P["iris"], look=look, eye_gap=46, eye_r=24, mouth=False, blush="#ff6f96")
+    sg, sdef = linear([(0, P["snout"], 1), (1, P["snout_d"], 1)])
+    g += sdef + f'<ellipse cx="{hx}" cy="{hy + 38}" rx="58" ry="40" fill="{P["snout"] if sil else f"url(#{sg})"}" {st}/>'
+    if not sil:
+        g += f'<ellipse cx="{hx - 18}" cy="{hy + 38}" rx="10" ry="14" fill="{line}"/><ellipse cx="{hx + 18}" cy="{hy + 38}" rx="10" ry="14" fill="{line}"/>'
+        g += f'<ellipse cx="{hx - 20}" cy="{hy + 22}" rx="18" ry="7" fill="#ffffff" opacity="0.55"/>'
+        if face == "sing":
+            g += _sing_mouth(hx, hy + 92, 22, line)
+        else:
+            g += f'<path d="M{hx - 26} {hy + 86} Q {hx} {hy + 102} {hx + 26} {hy + 86}" stroke="{line}" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    return _g(x, y, s, flip, g)
+
+
+SHEEP = dict(light="#ffffff", base="#f4f2ee", dark="#d6d0c6", line="#4a4250", face="#5a4a5a", face_l="#8a7a8a", iris="#3a2a3a")
+
+
+def sheep_pro(x, y, s=1.0, face="happy", flip=False, look=(0, 0), shadow=True, palette="sheep"):
+    """An original cute fluffy sheep: a cloud of wool, a dark face and legs, facing the viewer a little to the right.
+    (x, y) = the ground under its middle; ~420 px tall at s=1. face="sing" opens a "baa" mouth."""
+    sil = palette == "silhouette"
+    P = _sil(SHEEP) if sil else SHEEP
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    gid, gdef = _soft(P)
+    wool = P["base"] if sil else f"url(#{gid})"
+    g = "" if sil else gdef
+    if shadow:
+        g += ground_shadow(0, 6, 420, 34, 0.28, "#2a1a10")
+    for lx in (-120, -40, 50, 120):
+        g += f'<rect x="{lx - 18}" y="-130" width="36" height="128" rx="16" fill="{P["face"]}" {st}/>'
+    cloud = [(-200, -200), (-170, -300), (-80, -350), (40, -350), (150, -310), (200, -210), (150, -120), (20, -100), (-120, -110)]
+    g += f'<path d="{fluffy(cloud, 0.32)}" fill="{wool}" {st}/>'
+    if not sil:
+        rr = random.Random(5)
+        for k in range(14):
+            cx_, cy_ = rr.uniform(-150, 140), rr.uniform(-320, -140)
+            g += f'<path d="M{cx_:.0f} {cy_:.0f} q 14 -14 28 0" stroke="{P["dark"]}" stroke-width="5" fill="none" opacity="0.7" stroke-linecap="round"/>'
+        g += '<path d="M-130 -300 C -60 -340, 40 -340, 110 -306" stroke="#ffffff" stroke-width="14" fill="none" opacity="0.8" stroke-linecap="round"/>'
+    hx, hy = 150, -260
+    fg, fdef = linear([(0, P["face_l"], 1), (1, P["face"], 1)])
+    for sd in (-1, 1):
+        g += f'<ellipse cx="{hx + sd * 92}" cy="{hy - 10}" rx="44" ry="20" fill="{P["face"]}" {st} transform="rotate({sd * 24} {hx + sd * 92} {hy - 10})"/>'
+    g += fdef + f'<path d="{smooth_d([(hx - 70, hy - 50), (hx, hy - 90), (hx + 70, hy - 50), (hx + 60, hy + 50), (hx, hy + 84), (hx - 60, hy + 50)])}" fill="{P["face"] if sil else f"url(#{fdef and fg})"}" {st}/>'
+    g += f'<path d="{fluffy([(hx - 70, hy - 60), (hx - 40, hy - 110), (hx + 40, hy - 110), (hx + 70, hy - 60), (hx, hy - 50)], 0.4)}" fill="{wool}" {st}/>'
+    if not sil:
+        g += cute_face(hx, hy - 4, 0.75, face if face != "sing" else "happy", line="#1b1424", iris="#c88a3a", look=look, eye_gap=34, eye_r=22, mouth=False, blush="#ff8fb0")
+        if face == "sing":
+            g += _sing_mouth(hx, hy + 52, 20, "#1b1424")
+        else:
+            g += f'<path d="M{hx - 20} {hy + 46} Q {hx} {hy + 60} {hx + 20} {hy + 46}" stroke="#1b1424" stroke-width="5" fill="none" stroke-linecap="round"/>'
+        g += f'<ellipse cx="{hx}" cy="{hy + 30}" rx="10" ry="6" fill="#1b1424"/>'
+    return _g(x, y, s, flip, g)
+
+
+DUCK = {"duckling": dict(light="#fff6a8", base="#ffd93a", dark="#f2b10e", line="#8a5a00", bill="#ff9a2e", bill_d="#e8740e", iris="#3a2a1a"),
+        "mama": dict(light="#ffffff", base="#f6f6f8", dark="#d6d8e2", line="#4a4a66", bill="#ff9a2e", bill_d="#e8740e", iris="#3a2a1a")}
+
+
+def duckling_pro(x, y, s=1.0, palette="duckling", face="happy", flip=False, look=(0, 0), shadow=True, splash=False):
+    """An original cute duck facing right: palette duckling (a fluffy yellow baby, ~200 px tall at s=1) or mama (a white
+    duck, draw it at about 1.6x the duckling's size), or silhouette. face="sing" opens the bill ("quack!").
+    splash=True: it floats in a little ring of water instead of standing (no feet)."""
+    sil = palette == "silhouette"
+    P = _sil(DUCK["duckling"]) if sil else DUCK[palette]
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="7" stroke-linejoin="round"'
+    gid, gdef = _soft(P)
+    body = P["base"] if sil else f"url(#{gid})"
+    g = "" if sil else gdef
+    if shadow and not splash:
+        g += ground_shadow(0, 4, 180, 22, 0.28, "#2a1a10")
+    if not splash:
+        for lx in (-20, 20):
+            g += f'<path d="M{lx} -40 V-8 M{lx - 18} -2 L{lx} -10 L{lx + 22} -2 Z" stroke="{P["bill"]}" stroke-width="10" fill="{P["bill"]}" stroke-linejoin="round" stroke-linecap="round"/>'
+    g += f'<path d="{fluffy([(-90, -80), (-60, -130), (20, -140), (80, -110), (90, -60), (40, -30), (-50, -30), (-110, -60), (-120, -100)], 0.18)}" fill="{body}" {st}/>'
+    if not sil:
+        g += f'<path d="M-40 -110 C -10 -90, 20 -96, 40 -80" stroke="{P["dark"]}" stroke-width="6" fill="none" stroke-linecap="round"/>'
+        g += '<path d="M-60 -122 C -30 -134, 0 -136, 30 -130" stroke="#ffffff" stroke-width="8" fill="none" opacity="0.6" stroke-linecap="round"/>'
+    g += f'<circle cx="50" cy="-170" r="62" fill="{body}" {st}/>'
+    if palette == "duckling" and not sil:
+        g += f'<path d="M40 -230 q -6 -26 10 -30 q 4 16 -2 28 q 12 -18 22 -14 q -6 16 -20 20" fill="{P["base"]}" stroke="{line}" stroke-width="5"/>'
+    bg_, bdef = linear([(0, P["bill"], 1), (1, P["bill_d"], 1)])
+    bill = P["bill"] if sil else f"url(#{bg_})"
+    if face == "sing" and not sil:
+        g += bdef + (f'<path d="M96 -168 C 130 -186, 160 -180, 168 -170 C 150 -160, 120 -158, 100 -156 Z" fill="{bill}" {st}/>'
+                     f'<path d="M98 -148 C 124 -136, 150 -128, 160 -136 C 146 -150, 120 -152, 100 -152 Z" fill="{bill}" {st}/>'
+                     f'<path d="M100 -156 L160 -150 L100 -150 Z" fill="#c2335e"/>')
+    else:
+        g += bdef + f'<path d="M96 -170 C 130 -184, 168 -176, 170 -160 C 168 -146, 130 -140, 98 -150 Z" fill="{bill}" {st}/>'
+    if not sil:
+        g += cute_face(50, -176, 0.6, face if face != "sing" else "joy", line=line, iris=P["iris"], look=look, eye_gap=30, eye_r=24, mouth=False, blush="#ff9f6f")
+    if splash:
+        g += (f'<ellipse cx="0" cy="-34" rx="150" ry="30" fill="#7fd4ff" opacity="0.85" stroke="#2a8ad0" stroke-width="5"/>'
+              f'<path d="M-120 -36 q 20 -12 40 0 M40 -30 q 20 -12 40 0" stroke="#ffffff" stroke-width="6" fill="none" opacity="0.8" stroke-linecap="round"/>')
+    return _g(x, y, s, flip, g)
+
+
+def barn_pro(x, y, s=1.0, color="#d9433f"):
+    """A big friendly red barn with white trim, X doors and a round hay-loft window. (x, y) = ground under its middle;
+    ~620 px tall and ~640 px wide at s=1."""
+    line = _shade(color, -0.6)
+    wg, wdef = linear([(0, _shade(color, 0.15), 1), (1, _shade(color, -0.18), 1)])
+    st = f'stroke="{line}" stroke-width="9" stroke-linejoin="round"'
+    g = wdef + ground_shadow(0, 8, 700, 40, 0.3, "#2a1a10")
+    g += f'<path d="M-300 0 V-360 L-320 -360 L0 -620 L320 -360 L300 -360 V0 Z" fill="url(#{wg})" {st}/>'
+    g += "".join(f'<path d="M{-300 + k * 50} -330 V0" stroke="{line}" stroke-width="3" opacity="0.25"/>' for k in range(1, 12))
+    g += f'<path d="M-330 -350 L0 -640 L330 -350" stroke="#ffffff" stroke-width="28" fill="none" stroke-linejoin="round"/>'
+    g += f'<path d="M-330 -350 L0 -640 L330 -350" stroke="{line}" stroke-width="6" fill="none" stroke-linejoin="round" transform="translate(0 -14)"/>'
+    g += f'<circle cx="0" cy="-440" r="64" fill="#3a2010" stroke="#ffffff" stroke-width="18"/>'
+    g += f'<path d="M-64 -440 H64 M0 -504 V-376" stroke="#ffffff" stroke-width="10"/>'
+    g += f'<rect x="-150" y="-280" width="300" height="280" fill="#7a2a20" stroke="#ffffff" stroke-width="18"/>'
+    g += f'<path d="M-150 -280 L0 0 M0 -280 L150 0 M150 -280 L0 0 M0 -280 L-150 0 M0 -280 V0" stroke="#ffffff" stroke-width="14"/>'
+    g += f'<path d="M-280 -340 V-10" stroke="#ffffff" stroke-width="16" opacity="0.9"/><path d="M280 -340 V-10" stroke="#ffffff" stroke-width="16" opacity="0.9"/>'
+    g += '<path d="M-250 -380 L-40 -560" stroke="#ffffff" stroke-width="14" opacity="0.25" stroke-linecap="round"/>'
+    return f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def fence_pro(x1, x2, y, h=120, color="#f4e2c4"):
+    """A white-wood farm fence from x1 to x2 standing on ground y."""
+    line = _shade(color, -0.55)
+    out = ""
+    for k in range(int((x2 - x1) / 90) + 1):
+        px = x1 + k * 90
+        out += f'<path d="M{px - 16} {y} V{y - h + 14} L{px} {y - h} L{px + 16} {y - h + 14} V{y} Z" fill="{color}" stroke="{line}" stroke-width="6" stroke-linejoin="round"/>'
+    for yy in (y - h * 0.75, y - h * 0.35):
+        out = f'<rect x="{x1 - 20}" y="{yy - 10}" width="{x2 - x1 + 40}" height="20" rx="8" fill="{color}" stroke="{line}" stroke-width="6"/>' + out
+    return out
+
+
+def haybale_pro(x, y, s=1.0):
+    """A round golden hay bale lying on the ground (~220 px tall at s=1)."""
+    g = ground_shadow(0, 6, 300, 30, 0.28, "#2a1a10")
+    g += '<rect x="-150" y="-220" width="300" height="220" rx="40" fill="#f2c45a" stroke="#8a5a1a" stroke-width="8"/>'
+    g += '<ellipse cx="150" cy="-110" rx="60" ry="110" fill="#f6d27a" stroke="#8a5a1a" stroke-width="8"/>'
+    g += "".join(f'<path d="M{-130 + k * 40} -200 q 20 90 0 180" stroke="#c8963a" stroke-width="5" fill="none" opacity="0.7"/>' for k in range(7))
+    g += '<path d="M150 -180 a 40 70 0 1 0 1 0 M150 -140 a 20 30 0 1 0 1 0" stroke="#c8963a" stroke-width="5" fill="none"/>'
+    return f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def farm_pro(seed=1, ground=800, barn=True, barn_x=1500, field=True):
+    """A sunny farm: bright sky with puffy clouds, rolling green hills, golden fields, a red barn on the right and a
+    fence along the meadow. The grass starts at y=ground."""
+    rr = random.Random(seed)
+    gid, gdef = linear([(0, "#62c6ff", 1), (1, "#d8f4ff", 1)])
+    out = gdef + f'<rect width="1920" height="1080" fill="url(#{gid})"/>' + sun_pro(240, 170, 80)
+    out += cloud_pro(720, 190, 360, seed, tone="day") + cloud_pro(1260, 140, 300, seed + 1, tone="day")
+    bid, bdef = blur_filter(4)
+    out += bdef + f'<g filter="url(#{bid})">'
+    out += f'<path d="M0 {ground - 200} C 400 {ground - 300}, 800 {ground - 220}, 1100 {ground - 260} C 1400 {ground - 300}, 1700 {ground - 220}, 1920 {ground - 250} V{ground} H0 Z" fill="#9ad66a"/>'
+    if field:
+        for k in range(6):
+            out += f'<path d="M{-100 + k * 360} {ground - 120} C {k * 360 + 80} {ground - 150}, {k * 360 + 200} {ground - 140}, {k * 360 + 300} {ground - 110}" stroke="#e8c45a" stroke-width="26" fill="none" opacity="0.8"/>'
+    out += '</g>'
+    out += f'<path d="M0 {ground - 120} C 500 {ground - 170}, 1100 {ground - 110}, 1920 {ground - 150} V{ground + 10} H0 Z" fill="#7cc650"/>'
+    if barn:
+        out += barn_pro(barn_x, ground - 40, 0.62)
+    out += fence_pro(-40, 1960, ground + 20, 100)
+    gg, ggdef = linear([(0, "#8edb5c", 1), (1, "#4aa83a", 1)])
+    out += ggdef + f'<path d="M0 {ground + 10} C 600 {ground - 10}, 1300 {ground + 20}, 1920 {ground} V1080 H0 Z" fill="url(#{gg})"/>'
+    for k in range(30):
+        px, py = rr.uniform(0, 1920), rr.uniform(ground + 40, 1060)
+        out += _tuft(px, py, rr.uniform(18, 34), rr.choice(("#3f9a3a", "#5ab84a")), seed * 31 + k)
+    for k in range(22):
+        px, py = rr.uniform(0, 1920), rr.uniform(ground + 50, 1060)
+        c = rr.choice(("#ffffff", "#ffd23f", "#ff9ac8"))
+        out += f'<circle cx="{px:.0f}" cy="{py:.0f}" r="7" fill="{c}"/><circle cx="{px:.0f}" cy="{py:.0f}" r="3" fill="#ff9a3d"/>'
+    return out
+
+
+# ================================================================ BABY LEO'S WORLD: THE ZOO AND THE BEACH (Dec 2026)
+# giraffe_pro(), lion_pro() (a fluffy, smiling cub-like lion, never scary), monkey_pro() (waving or hanging), zoo_pro()
+# (a zoo path with a gate arch, trees and enclosure fences), crab_pro(), seagull_pro(), sea_turtle_pro(),
+# sandcastle_pro(), beach_ball_pro(), beach_umbrella_pro(), bucket_pro(), beach_pro() (sea, waves, sand). Animals take
+# face="sing" (open mouth) and palette "silhouette".
+
+GIRAFFE = dict(light="#ffe7a0", base="#f6c450", dark="#d89a2a", line="#6a3e10", spot="#b8642a", horn="#8a5a2a", muzzle="#ffe6c0",
+               iris="#4a2a10", hoof="#6a3e10")
+
+
+def giraffe_pro(x, y, s=1.0, face="happy", flip=False, look=(0, 0), shadow=True, palette="giraffe"):
+    """An original cute giraffe facing the viewer a little to the right: long spotted neck, little horns, big eyes.
+    (x, y) = ground under its middle; ~900 px tall at s=1. face="sing" opens its mouth."""
+    sil = palette == "silhouette"
+    P = _sil(GIRAFFE) if sil else GIRAFFE
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    gid, gdef = _soft(P)
+    body = P["base"] if sil else f"url(#{gid})"
+    g = "" if sil else gdef
+    if shadow:
+        g += ground_shadow(0, 6, 380, 34, 0.28, "#2a1a10")
+    for lx in (-110, 60):
+        g += f'<rect x="{lx}" y="-300" width="44" height="298" rx="20" fill="{_shade(P["base"], -0.12) if not sil else body}" {st}/>'
+    torso = [(-160, -330), (-120, -420), (40, -440), (150, -400), (170, -320), (120, -270), (-120, -270)]
+    g += f'<path d="{smooth_d(torso)}" fill="{body}" {st}/>'
+    neck = ribbon(bez_pts((90, -400), (120, -540), (140, -660), (150, -760), 12), [130 - k * 4 for k in range(13)])
+    g += f'<path d="{smooth_d(neck[::1])}" fill="{body}" {st}/>'
+    if not sil:
+        cid = _id("gf")
+        rr = random.Random(3)
+        spots = ""
+        for k in range(26):
+            sx_, sy_ = rr.uniform(-150, 180), rr.uniform(-780, -280)
+            r = rr.uniform(16, 30)
+            spots += f'<path d="{smooth_d(_hex_pts(r, rr.uniform(0, 1), sx_, sy_))}" fill="{P["spot"]}" opacity="0.9"/>'
+        g += f'<clipPath id="{cid}"><path d="{smooth_d(torso)}"/><path d="{smooth_d(neck)}"/></clipPath><g clip-path="url(#{cid})">{spots}</g>'
+        g += f'<path d="{smooth_d(torso)}" fill="none" {st}/><path d="{smooth_d(neck)}" fill="none" {st}/>'
+        g += "".join(f'<path d="M{60 + k * 4} {-430 - k * 60} l -26 -10" stroke="{P["horn"]}" stroke-width="16" stroke-linecap="round"/>' for k in range(5))
+    for lx in (-70, 100):
+        g += f'<rect x="{lx}" y="-300" width="46" height="300" rx="20" fill="{body}" {st}/>'
+        g += f'<rect x="{lx}" y="-30" width="46" height="30" rx="10" fill="{P["hoof"]}" {st}/>'
+    g += f'<path d="M-160 -360 C -200 -320, -200 -260, -190 -220" stroke="{line}" stroke-width="10" fill="none" stroke-linecap="round"/>'
+    hx, hy = 160, -820
+    for sd in (-1, 1):
+        g += f'<path d="M{hx + sd * 30} {hy - 70} L{hx + sd * 36} {hy - 120}" stroke="{line}" stroke-width="22" stroke-linecap="round"/><circle cx="{hx + sd * 36}" cy="{hy - 124}" r="16" fill="{P["horn"]}" {st}/>'
+        g += f'<ellipse cx="{hx + sd * 96}" cy="{hy - 40}" rx="40" ry="18" fill="{body}" {st} transform="rotate({sd * 22} {hx + sd * 96} {hy - 40})"/>'
+    g += f'<path d="{smooth_d([(hx - 70, hy - 40), (hx, hy - 90), (hx + 70, hy - 40), (hx + 80, hy + 40), (hx, hy + 90), (hx - 80, hy + 40)])}" fill="{body}" {st}/>'
+    g += f'<ellipse cx="{hx}" cy="{hy + 50}" rx="66" ry="44" fill="{P["muzzle"]}" {st}/>'
+    if not sil:
+        g += cute_face(hx, hy - 20, 0.8, face if face != "sing" else "happy", line=line, iris=P["iris"], look=look, eye_gap=40, eye_r=24, mouth=False, blush="#ff9f8f")
+        g += f'<ellipse cx="{hx - 22}" cy="{hy + 38}" rx="7" ry="9" fill="{line}"/><ellipse cx="{hx + 22}" cy="{hy + 38}" rx="7" ry="9" fill="{line}"/>'
+        g += _sing_mouth(hx, hy + 70, 18, line) if face == "sing" else f'<path d="M{hx - 24} {hy + 66} Q {hx} {hy + 80} {hx + 24} {hy + 66}" stroke="{line}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    return _g(x, y, s, flip, g)
+
+
+LION = dict(light="#ffe6a0", base="#f6c45a", dark="#d8962e", line="#6a3a10", mane="#e8843a", mane_d="#c4602a", muzzle="#fff2d6",
+            nose="#8a3a2a", iris="#6a3a10")
+
+
+def lion_pro(x, y, s=1.0, face="happy", flip=False, look=(0, 0), shadow=True, palette="lion", mane=True):
+    """An original friendly lion sitting and facing the viewer: a big round fluffy orange mane, soft muzzle, tail tuft.
+    mane=False draws a lioness or a cub (no mane, rounder ears). Cute, never scary (mouth closed or a round
+    singing "roar"). (x, y) = ground under it; ~560 px tall at s=1."""
+    sil = palette == "silhouette"
+    mane_on = mane
+    P = _sil(LION) if sil else LION
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    gid, gdef = _soft(P)
+    body = P["base"] if sil else f"url(#{gid})"
+    mg, mdef = radial([(0, P["mane"], 1), (1, P["mane_d"], 1)], cx=0.5, cy=0.45, r=0.6)
+    mane = P["mane"] if sil else f"url(#{mg})"
+    g = ("" if sil else gdef + mdef)
+    if shadow:
+        g += ground_shadow(0, 6, 380, 34, 0.28, "#2a1a10")
+    g += f'<path d="M120 -60 C 220 -60, 240 -160, 200 -220" stroke="{line}" stroke-width="18" fill="none" stroke-linecap="round"/>'
+    g += f'<path d="M120 -60 C 220 -60, 240 -160, 200 -220" stroke="{P["base"]}" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    g += f'<path d="{fluffy([(200, -220), (180, -260), (220, -270), (230, -230)], 0.4)}" fill="{mane}" {st}/>'
+    g += f'<path d="{smooth_d([(-140, -10), (-150, -160), (-80, -280), (80, -280), (150, -160), (140, -10)])}" fill="{body}" {st}/>'
+    if not sil:
+        g += f'<path d="{smooth_d([(-60, -20), (-70, -150), (0, -200), (70, -150), (60, -20)])}" fill="{P["muzzle"]}" opacity="0.7"/>'
+    for lx in (-60, 60):
+        g += f'<path d="M{lx - 36} 0 V-90 Q {lx} -110 {lx + 36} -90 V0 Z" fill="{body}" {st}/>'
+        g += "".join(f'<path d="M{lx + dx} -2 v -16" stroke="{line}" stroke-width="4"/>' for dx in (-12, 12))
+    hx, hy = 0, -360
+    ring = [(hx + 170 * math.cos(math.radians(a)), hy + 160 * math.sin(math.radians(a))) for a in range(0, 360, 24)]
+    ear_x, ear_y, ear_r = (92, 92, 34) if mane_on else (84, 96, 38)
+    if mane_on:
+        g += f'<path d="{fluffy(ring, 0.42)}" fill="{mane}" {st}/>'
+    for sd in (-1, 1):
+        g += f'<circle cx="{hx + sd * ear_x}" cy="{hy - ear_y}" r="{ear_r}" fill="{body}" {st}/>'
+        if not sil:
+            g += f'<circle cx="{hx + sd * ear_x}" cy="{hy - ear_y}" r="{ear_r // 2}" fill="{P["dark"]}" opacity="0.6"/>'
+    g += f'<circle cx="{hx}" cy="{hy}" r="118" fill="{body}" {st}/>'
+    if not sil:
+        g += cute_face(hx, hy - 24, 0.95, face if face != "sing" else "happy", line=line, iris=P["iris"], look=look, eye_gap=46, eye_r=26, mouth=False, blush="#ff9f8f")
+        g += f'<ellipse cx="{hx - 30}" cy="{hy + 46}" rx="42" ry="32" fill="{P["muzzle"]}"/><ellipse cx="{hx + 30}" cy="{hy + 46}" rx="42" ry="32" fill="{P["muzzle"]}"/>'
+        g += f'<path d="M{hx - 20} {hy + 18} Q {hx} {hy + 8} {hx + 20} {hy + 18} Q {hx} {hy + 40} {hx - 20} {hy + 18} Z" fill="{P["nose"]}" stroke="{line}" stroke-width="4"/>'
+        g += "".join(f'<circle cx="{hx + sd * dx}" cy="{hy + dy}" r="4" fill="{line}" opacity="0.6"/>' for sd in (-1, 1) for dx, dy in ((40, 44), (54, 56), (34, 62)))
+        g += _sing_mouth(hx, hy + 76, 24, line) if face == "sing" else f'<path d="M{hx} {hy + 36} V{hy + 54} M{hx - 26} {hy + 60} Q {hx - 12} {hy + 72} {hx} {hy + 56} Q {hx + 12} {hy + 72} {hx + 26} {hy + 60}" stroke="{line}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    return _g(x, y, s, flip, g)
+
+
+MONKEY = dict(light="#c89a6a", base="#9a6a3e", dark="#6a4426", line="#3a2414", face="#f6d6b0", face_d="#e0b48a", iris="#3a2414")
+
+
+def monkey_pro(x, y, s=1.0, face="happy", pose="wave", flip=False, look=(0, 0), shadow=True, palette="monkey", banana=False):
+    """An original cute little monkey facing the viewer: big ears, a heart-shaped face, a curly tail.
+    pose: wave (standing, one arm up), hang ((x, y) is the hand holding a branch above; it hangs below). ~420 px tall
+    at s=1. face="sing" opens its mouth ("ooh ooh!"); banana=True gives it a banana."""
+    sil = palette == "silhouette"
+    P = _sil(MONKEY) if sil else MONKEY
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    gid, gdef = _soft(P)
+    body = P["base"] if sil else f"url(#{gid})"
+    g = "" if sil else gdef
+    oy = 380 if pose == "hang" else 0
+    if shadow and pose != "hang":
+        g += ground_shadow(0, 6, 260, 28, 0.28, "#2a1a10")
+    inner = f'<path d="M60 -80 C 160 -80, 170 -200, 110 -220 C 80 -230, 70 -190, 100 -186" stroke="{line}" stroke-width="18" fill="none" stroke-linecap="round"/>'
+    inner += f'<path d="M60 -80 C 160 -80, 170 -200, 110 -220 C 80 -230, 70 -190, 100 -186" stroke="{P["base"]}" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    for lx in (-40, 40):
+        inner += _leo_limb([(lx, -90), (lx * 1.3, -40), (lx * 1.4, -14)], 30, P["base"], line)
+    inner += f'<path d="{smooth_d([(-80, -90), (-90, -200), (0, -240), (90, -200), (80, -90), (0, -70)])}" fill="{body}" {st}/>'
+    if not sil:
+        inner += f'<ellipse cx="0" cy="-150" rx="50" ry="60" fill="{P["face"]}" opacity="0.85"/>'
+    arms = {"wave": [[(-70, -200), (-120, -150), (-130, -110)], [(70, -200), (130, -260), (150, -320)]],
+            "hang": [[(-70, -200), (-120, -150), (-130, -110)], [(60, -210), (40, -320), (0, -380)]]}[pose if pose in ("wave", "hang") else "wave"]
+    for A in arms:
+        inner += _leo_limb(A, 30, P["base"], line)
+        inner += f'<circle cx="{A[-1][0]}" cy="{A[-1][1]}" r="18" fill="{P["face"]}" {st}/>'
+    if banana and not sil:
+        bx, by = arms[0][-1]
+        inner += f'<path d="M{bx - 10} {by - 10} C {bx - 40} {by - 70}, {bx + 10} {by - 110}, {bx + 30} {by - 110} C {bx + 10} {by - 80}, {bx}, {by - 40} {bx + 14} {by - 8} Z" fill="#ffe14a" stroke="#8a6a00" stroke-width="5"/>'
+    hx, hy = 0, -300
+    for sd in (-1, 1):
+        inner += f'<circle cx="{hx + sd * 96}" cy="{hy + 4}" r="40" fill="{body}" {st}/>'
+        inner += f'<circle cx="{hx + sd * 96}" cy="{hy + 4}" r="22" fill="{P["face"]}"/>' if not sil else ""
+    inner += f'<circle cx="{hx}" cy="{hy}" r="98" fill="{body}" {st}/>'
+    if not sil:
+        fg = (f'M{hx} {hy - 40} C {hx - 30} {hy - 80}, {hx - 90} {hy - 60}, {hx - 80} {hy} C {hx - 76} {hy + 60}, {hx - 30} {hy + 84}, {hx} {hy + 84} '
+              f'C {hx + 30} {hy + 84}, {hx + 76} {hy + 60}, {hx + 80} {hy} C {hx + 90} {hy - 60}, {hx + 30} {hy - 80}, {hx} {hy - 40} Z')
+        inner += f'<path d="{fg}" fill="{P["face"]}" stroke="{line}" stroke-width="5"/>'
+        inner += cute_face(hx, hy - 6, 0.85, face if face != "sing" else "happy", line=line, iris=P["iris"], look=look, eye_gap=34, eye_r=24, mouth=False, blush="#ff8f8f")
+        inner += f'<ellipse cx="{hx - 10}" cy="{hy + 32}" rx="5" ry="4" fill="{line}"/><ellipse cx="{hx + 10}" cy="{hy + 32}" rx="5" ry="4" fill="{line}"/>'
+        inner += _sing_mouth(hx, hy + 60, 18, line) if face == "sing" else f'<path d="M{hx - 26} {hy + 50} Q {hx} {hy + 72} {hx + 26} {hy + 50}" stroke="{line}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    g += f'<g transform="translate(0 {oy})">{inner}</g>'
+    return _g(x, y, s, flip, g)
+
+
+def zoo_pro(seed=1, ground=800, gate=True):
+    """A sunny zoo: a green path between trees and rocks, wooden enclosure fences, bushes, and a colourful entrance arch
+    (no words) on the left. The path/grass starts at y=ground."""
+    rr = random.Random(seed)
+    gid, gdef = linear([(0, "#6fd0ff", 1), (1, "#e2f8ff", 1)])
+    out = gdef + f'<rect width="1920" height="1080" fill="url(#{gid})"/>' + sun_pro(1660, 160, 80)
+    out += cloud_pro(560, 180, 340, seed, tone="day")
+    bid, bdef = blur_filter(5)
+    out += bdef + f'<g filter="url(#{bid})" opacity="0.9">'
+    for k in range(9):
+        tx = rr.uniform(0, 1920)
+        out += f'<circle cx="{tx:.0f}" cy="{ground - 200:.0f}" r="{rr.uniform(90, 150):.0f}" fill="#5ab86a"/>'
+    out += f'<rect y="{ground - 200}" width="1920" height="220" fill="#7ac870"/>'
+    out += '</g>'
+    for tx, ts in ((150, 1.1), (1780, 1.0), (980, 0.8)):
+        out += (f'<rect x="{tx - 24 * ts:.0f}" y="{ground - 330 * ts:.0f}" width="{48 * ts:.0f}" height="{330 * ts:.0f}" fill="#8a5a34" stroke="#4a2c14" stroke-width="7"/>'
+                f'<path d="{fluffy([(tx - 180 * ts, ground - 300 * ts), (tx - 120 * ts, ground - 480 * ts), (tx + 40 * ts, ground - 520 * ts), (tx + 180 * ts, ground - 400 * ts), (tx + 160 * ts, ground - 270 * ts), (tx - 40 * ts, ground - 250 * ts)], 0.35)}" fill="#3fae4a" stroke="#1f6a2a" stroke-width="7"/>')
+    for k in range(int(1920 / 120) + 1):
+        px = k * 120
+        out += f'<rect x="{px - 12}" y="{ground - 150}" width="24" height="170" rx="6" fill="#b8865a" stroke="#5a3a1a" stroke-width="5"/>'
+    out += f'<rect y="{ground - 130}" width="1920" height="18" fill="#c8966a" stroke="#5a3a1a" stroke-width="5"/><rect y="{ground - 70}" width="1920" height="18" fill="#c8966a" stroke="#5a3a1a" stroke-width="5"/>'
+    pg, pdef = linear([(0, "#f2d8a8", 1), (1, "#e2b878", 1)])
+    out += f'<rect y="{ground}" width="1920" height="{1080 - ground}" fill="#6ac05a"/>'
+    out += pdef + f'<path d="M560 {ground} C 760 {ground + 120}, 700 1000, 520 1080 H1400 C 1220 1000, 1160 {ground + 120}, 1360 {ground} Z" fill="url(#{pg})"/>'
+    for k in range(18):
+        px, py = rr.uniform(0, 1920), rr.uniform(ground + 30, 1060)
+        out += _tuft(px, py, rr.uniform(16, 30), "#3f9a3a", seed * 13 + k)
+    if gate:
+        out += (f'<rect x="200" y="{ground - 420}" width="50" height="440" fill="#ff8a3d" stroke="#6a2e10" stroke-width="7"/>'
+                f'<rect x="500" y="{ground - 420}" width="50" height="440" fill="#ff8a3d" stroke="#6a2e10" stroke-width="7"/>'
+                f'<path d="M180 {ground - 400} Q 375 {ground - 560} 570 {ground - 400} L570 {ground - 340} Q 375 {ground - 490} 180 {ground - 340} Z" fill="#ffd23f" stroke="#6a2e10" stroke-width="7"/>'
+                + "".join(f'<circle cx="{230 + k * 58}" cy="{ground - 430 - 50 * math.sin(math.pi * k / 5):.0f}" r="12" fill="{c}" stroke="#6a2e10" stroke-width="4"/>'
+                          for k, c in enumerate(("#ff5a6e", "#38c8ff", "#4dc96a", "#b98cff", "#ff9a3d", "#ff5a6e"))))
+    return out
+
+
+CRAB = dict(light="#ff9a8a", base="#ff5a4a", dark="#d8322a", line="#7a1a14", iris="#3a1414")
+
+
+def crab_pro(x, y, s=1.0, face="happy", flip=False, look=(0, 0), shadow=True, palette="crab", wave=0.0):
+    """An original cute red crab facing the viewer, eyes on little stalks, claws up. wave 0..1 lifts the right claw.
+    (x, y) = sand under it; ~260 px tall, ~420 px wide at s=1. face="sing" opens its mouth."""
+    sil = palette == "silhouette"
+    P = _sil(CRAB) if sil else CRAB
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    gid, gdef = _soft(P)
+    body = P["base"] if sil else f"url(#{gid})"
+    g = "" if sil else gdef
+    if shadow:
+        g += ground_shadow(0, 4, 300, 26, 0.28, "#6a4a1a")
+    for sd in (-1, 1):
+        for k in range(3):
+            g += _leo_limb([(sd * (60 + k * 20), -60), (sd * (120 + k * 26), -50 + k * 8), (sd * (150 + k * 24), -6)], 14, P["base"] if sil else P["dark"], line)
+    for sd in (-1, 1):
+        lift = wave * 60 if sd == 1 else 0
+        g += _leo_limb([(sd * 80, -110), (sd * 150, -170 - lift), (sd * 160, -220 - lift)], 22, P["base"] if sil else P["base"], line)
+        cx_, cy_ = sd * 170, -250 - lift
+        g += (f'<path d="M{cx_ - 40} {cy_ + 20} C {cx_ - 60} {cy_ - 40}, {cx_ + 30} {cy_ - 70}, {cx_ + 46} {cy_ - 20} L{cx_ + 4} {cy_ - 10} '
+              f'L{cx_ + 40} {cy_ + 10} C {cx_ + 30} {cy_ + 50}, {cx_ - 30} {cy_ + 50}, {cx_ - 40} {cy_ + 20} Z" fill="{body}" {st}/>')
+    for sd in (-1, 1):
+        g += f'<path d="M{sd * 34} -150 V-210" stroke="{line}" stroke-width="16" stroke-linecap="round"/><path d="M{sd * 34} -150 V-210" stroke="{P["base"]}" stroke-width="8" stroke-linecap="round"/>'
+    g += f'<path d="{smooth_d([(-120, -80), (-90, -160), (0, -180), (90, -160), (120, -80), (60, -40), (-60, -40)])}" fill="{body}" {st}/>'
+    if not sil:
+        g += '<path d="M-70 -150 C -30 -166, 30 -166, 70 -150" stroke="#ffffff" stroke-width="10" fill="none" opacity="0.45" stroke-linecap="round"/>'
+        g += cute_face(0, -226, 0.75, face if face != "sing" else "happy", line=line, iris=P["iris"], look=look, eye_gap=34, eye_r=24, mouth=False, blush="#ffb0a0")
+        g += _sing_mouth(0, -96, 18, line) if face == "sing" else '<path d="M-26 -104 Q 0 -84 26 -104" stroke="#7a1a14" stroke-width="6" fill="none" stroke-linecap="round"/>'
+        g += '<ellipse cx="-62" cy="-110" rx="18" ry="10" fill="#ff9aa8" opacity="0.7"/><ellipse cx="62" cy="-110" rx="18" ry="10" fill="#ff9aa8" opacity="0.7"/>'
+    return _g(x, y, s, flip, g)
+
+
+GULL = dict(light="#ffffff", base="#f6f8fc", dark="#d6dcea", line="#3a4466", wing="#a8b4cc", wing_d="#6a7894", beak="#ffb83a", iris="#2a2a3a")
+
+
+def seagull_pro(x, y, s=1.0, face="happy", pose="stand", flip=False, look=(0, 0), shadow=True, palette="gull"):
+    """An original cute seagull facing right: white body, grey wings, yellow beak. pose stand ((x, y) = feet) or fly
+    ((x, y) = body centre, wings out). ~300 px tall at s=1. face="sing" opens the beak."""
+    sil = palette == "silhouette"
+    P = _sil(GULL) if sil else GULL
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="7" stroke-linejoin="round"'
+    gid, gdef = _soft(P)
+    body = P["base"] if sil else f"url(#{gid})"
+    g = "" if sil else gdef
+    fly = pose == "fly"
+    if shadow and not fly:
+        g += ground_shadow(0, 4, 180, 22, 0.28, "#6a4a1a")
+    oy = 140 if fly else 0
+    inner = ""
+    if not fly:
+        for lx in (-14, 20):
+            inner += f'<path d="M{lx} -70 V-8 M{lx - 16} -2 L{lx} -10 L{lx + 20} -2" stroke="{P["beak"]}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    else:
+        for sd in (-1, 1):
+            inner += f'<path d="M{sd * 20} -150 C {sd * 90} -260, {sd * 180} -250, {sd * 240} -200 C {sd * 170} -190, {sd * 100} -150, {sd * 40} -120 Z" fill="{P["wing"]}" {st}/>'
+            inner += f'<path d="M{sd * 200} -214 C {sd * 220} -210, {sd * 236} -206, {sd * 240} -200" stroke="{P["wing_d"]}" stroke-width="14" stroke-linecap="round"/>' if not sil else ""
+    inner += f'<path d="M-60 -110 L-150 -90 L-140 -70 L-50 -80 Z" fill="{P["wing_d"] if not sil else body}" {st}/>'
+    inner += f'<path d="{smooth_d([(-80, -100), (-40, -170), (60, -180), (90, -120), (50, -66), (-40, -66)])}" fill="{body}" {st}/>'
+    if not fly:
+        inner += f'<path d="{smooth_d([(-70, -110), (-20, -150), (40, -130), (10, -90), (-60, -84)])}" fill="{P["wing"]}" {st}/>'
+    inner += f'<circle cx="60" cy="-200" r="52" fill="{body}" {st}/>'
+    if face == "sing" and not sil:
+        inner += (f'<path d="M100 -206 L160 -214 L104 -194 Z" fill="{P["beak"]}" {st}/><path d="M100 -188 L150 -176 L102 -180 Z" fill="{P["beak"]}" {st}/>'
+                  f'<path d="M102 -194 L150 -190 L102 -184 Z" fill="#c2335e"/>')
+    else:
+        inner += f'<path d="M100 -208 L166 -196 L100 -182 Z" fill="{P["beak"]}" {st}/>'
+        if not sil:
+            inner += '<circle cx="146" cy="-192" r="5" fill="#ff5a4a"/>'
+    if not sil:
+        inner += cute_face(66, -206, 0.55, face if face != "sing" else "happy", line=line, iris=P["iris"], look=look, eye_gap=30, eye_r=24, mouth=False, blush="#ff9fb8")
+    g += f'<g transform="translate(0 {oy})">{inner}</g>'
+    return _g(x, y, s, flip, g)
+
+
+TURTLE = dict(light="#b8f0a0", base="#6ccb5a", dark="#3a9a3a", line="#1f5a24", shell="#8a6a3a", shell_l="#c8a060", shell_d="#5a4020",
+              iris="#1f3a1f")
+
+
+def sea_turtle_pro(x, y, s=1.0, face="happy", flip=False, look=(0, 0), shadow=True, palette="turtle", swim=False):
+    """An original cute sea turtle crawling on the sand (or swimming), facing right: patterned shell, flippers, smile.
+    (x, y) = sand under its middle (or body centre when swim=True); ~260 px tall, ~460 px long at s=1."""
+    sil = palette == "silhouette"
+    P = _sil(TURTLE) if sil else TURTLE
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    gid, gdef = _soft(P)
+    skin = P["base"] if sil else f"url(#{gid})"
+    sg, sdef = radial([(0, P["shell_l"], 1), (0.7, P["shell"], 1), (1, P["shell_d"], 1)], cx=0.45, cy=0.3, r=0.75)
+    shell = P["shell"] if sil else f"url(#{sg})"
+    g = ("" if sil else gdef + sdef)
+    if shadow and not swim:
+        g += ground_shadow(0, 4, 400, 30, 0.28, "#6a4a1a")
+    oy = 120 if swim else 0
+    inner = ""
+    for sd, (fx, fy) in ((1, (120, -40)), (-1, (-120, -40))):
+        inner += f'<path d="M{fx * 0.6:.0f} {fy - 30} C {fx + sd * 20} {fy - 20}, {fx + sd * 70} {fy + 10}, {fx + sd * 80} {fy + 30} C {fx + sd * 30} {fy + 30}, {fx} {fy + 10}, {fx * 0.5:.0f} {fy}" fill="{skin}" {st}/>'
+    inner += f'<path d="M-150 -60 L-200 -50 L-150 -36 Z" fill="{skin}" {st}/>'
+    inner += f'<path d="{smooth_d([(-170, -50), (-130, -160), (0, -200), (130, -160), (170, -50), (0, -30)])}" fill="{shell}" {st}/>'
+    if not sil:
+        for k, (cx_, cy_) in enumerate(((0, -130), (-80, -100), (80, -100), (-40, -70), (40, -70))):
+            inner += f'<path d="{smooth_d(_hex_pts(30 if k == 0 else 24, 0.5, cx_, cy_))}" fill="{P["shell_l"]}" stroke="{P["shell_d"]}" stroke-width="5" opacity="0.9"/>'
+        inner += '<path d="M-110 -160 C -60 -186, 20 -190, 80 -170" stroke="#ffffff" stroke-width="10" fill="none" opacity="0.4" stroke-linecap="round"/>'
+        inner += f'<path d="M-170 -50 C -100 -36, 100 -36, 170 -50" stroke="{P["shell_l"]}" stroke-width="14" fill="none"/>'
+    inner += f'<path d="{smooth_d([(150, -60), (200, -130), (270, -140), (300, -90), (270, -50), (190, -40)])}" fill="{skin}" {st}/>'
+    if not sil:
+        inner += cute_face(250, -104, 0.6, face if face != "sing" else "happy", line=line, iris=P["iris"], look=look, eye_gap=28, eye_r=22, mouth=False, blush="#ff9f8f")
+        inner += _sing_mouth(266, -66, 14, line) if face == "sing" else f'<path d="M240 -70 Q 266 -56 290 -74" stroke="{line}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    g += f'<g transform="translate(0 {oy})">{inner}</g>'
+    return _g(x, y, s, flip, g)
+
+
+def sandcastle_pro(x, y, s=1.0, flag="#ff5a6e"):
+    """A sandcastle with three towers, little windows, a door and a flag. (x, y) = sand under it; ~420 px tall at s=1."""
+    line = "#8a5a1a"
+    sg, sdef = linear([(0, "#ffe2a8", 1), (1, "#e8b86a", 1)])
+    st = f'stroke="{line}" stroke-width="7" stroke-linejoin="round"'
+    g = sdef + ground_shadow(0, 6, 460, 34, 0.28, "#6a4a1a")
+    def tower(cx, w, h):
+        out = f'<rect x="{cx - w / 2}" y="{-h}" width="{w}" height="{h}" fill="url(#{sg})" {st}/>'
+        out += "".join(f'<rect x="{cx - w / 2 + k * w / 4}" y="{-h - 26}" width="{w / 8}" height="30" fill="url(#{sg})" {st}/>' for k in (0, 1.5, 3))
+        out += f'<rect x="{cx - w / 2 - 6}" y="{-h - 6}" width="{w + 12}" height="18" fill="url(#{sg})" {st}/>'
+        return out
+    g += tower(-120, 110, 220) + tower(120, 110, 220)
+    g += f'<rect x="-180" y="-150" width="360" height="150" fill="url(#{sg})" {st}/>'
+    g += tower(0, 150, 320)
+    g += f'<path d="M0 -346 V-420" stroke="{line}" stroke-width="6"/><path d="M0 -420 L60 -402 L0 -384 Z" fill="{flag}" stroke="#7a1a14" stroke-width="4"/>'
+    g += f'<path d="M-36 0 V-70 A36 36 0 0 1 36 -70 V0 Z" fill="#c8964a" {st}/>'
+    g += "".join(f'<path d="M{wx - 12} {wy} V{wy - 18} A12 12 0 0 1 {wx + 12} {wy - 18} V{wy} Z" fill="#c8964a" {st}/>' for wx, wy in ((-120, -150), (120, -150), (0, -230)))
+    g += "".join(f'<circle cx="{px}" cy="{py}" r="5" fill="{line}" opacity="0.35"/>' for px, py in ((-150, -60), (150, -90), (-60, -120), (60, -40), (30, -280)))
+    g += '<path d="M-160 -120 H-60" stroke="#ffffff" stroke-width="8" opacity="0.35" stroke-linecap="round"/>'
+    return f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def beach_ball_pro(x, y, r=90, rot=0):
+    """A glossy striped beach ball (centre x, y)."""
+    cols = ("#ff5a6e", "#ffffff", "#38c8ff", "#ffffff", "#ffd23f", "#ffffff")
+    out = ""
+    for k, c in enumerate(cols):
+        a0, a1 = math.radians(k * 60 + rot), math.radians((k + 1) * 60 + rot)
+        out += (f'<path d="M0 0 L{r * math.cos(a0):.1f} {r * math.sin(a0):.1f} A{r} {r} 0 0 1 {r * math.cos(a1):.1f} {r * math.sin(a1):.1f} Z" fill="{c}"/>')
+    out += f'<circle cx="0" cy="0" r="{r}" fill="none" stroke="#3a3058" stroke-width="7"/><circle cx="0" cy="0" r="{r * 0.16:.0f}" fill="#ffffff" stroke="#3a3058" stroke-width="5"/>'
+    out += f'<ellipse cx="{-r * 0.35:.0f}" cy="{-r * 0.42:.0f}" rx="{r * 0.28:.0f}" ry="{r * 0.14:.0f}" fill="#ffffff" opacity="0.6" transform="rotate(-30 {-r * 0.35:.0f} {-r * 0.42:.0f})"/>'
+    return f'<g transform="translate({x} {y})">{out}</g>'
+
+
+def bucket_pro(x, y, s=1.0, color="#38c8ff", spade=True):
+    """A little beach bucket (with a spade) standing on the sand; (x, y) = bottom centre; ~200 px tall at s=1."""
+    line = _shade(color, -0.6)
+    g = ground_shadow(0, 4, 180, 20, 0.28, "#6a4a1a")
+    g += f'<path d="M-70 -150 L-54 0 H54 L70 -150 Z" fill="{color}" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+    g += f'<ellipse cx="0" cy="-150" rx="70" ry="18" fill="{_shade(color, -0.3)}" stroke="{line}" stroke-width="7"/>'
+    g += f'<path d="M-66 -150 C -60 -230, 60 -230, 66 -150" stroke="{line}" stroke-width="7" fill="none"/>'
+    g += '<path d="M-50 -120 L-40 -20" stroke="#ffffff" stroke-width="10" opacity="0.4" stroke-linecap="round"/>'
+    if spade:
+        g += ('<path d="M60 -200 L120 -20" stroke="#ffd23f" stroke-width="16" stroke-linecap="round"/>'
+              '<path d="M100 -60 L150 -40 L140 20 L100 10 Z" fill="#ff5a6e" stroke="#7a1a14" stroke-width="6" stroke-linejoin="round"/>')
+    return f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def beach_umbrella_pro(x, y, s=1.0, colors=("#ff5a6e", "#ffffff")):
+    """A striped beach umbrella stuck in the sand, a dome of six panels; (x, y) = where the pole meets the sand;
+    ~600 px tall at s=1."""
+    line = "#7a1a2a"
+    g = ground_shadow(0, 6, 160, 22, 0.25, "#6a4a1a") + '<path d="M0 0 L-16 -560" stroke="#8a5a34" stroke-width="14" stroke-linecap="round"/>'
+    ax, ay = -16, -620
+    rim = [(-16 + 320 * math.cos(math.radians(180 - k * 30)), -450 + 46 * math.sin(math.radians(180 - k * 30))) for k in range(7)]
+    for k in range(6):
+        (x0, y0), (x1, y1) = rim[k], rim[k + 1]
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2 + 26
+        cx_, cy_ = (ax + mx) / 2 + (mx - ax) * 0.1, (ay + my) / 2 - 40
+        g += (f'<path d="M{ax} {ay} Q {cx_ - 30:.0f} {cy_:.0f} {x0:.0f} {y0:.0f} Q {mx:.0f} {my:.0f} {x1:.0f} {y1:.0f} Q {cx_ + 30:.0f} {cy_:.0f} {ax} {ay} Z" '
+              f'fill="{colors[k % 2]}" stroke="{line}" stroke-width="6" stroke-linejoin="round"/>')
+    g += f'<path d="M-250 -520 Q -150 -600 -60 -606" stroke="#ffffff" stroke-width="10" fill="none" opacity="0.45" stroke-linecap="round"/>'
+    g += f'<circle cx="{ax}" cy="{ay - 6}" r="13" fill="#ffd23f" stroke="{line}" stroke-width="5"/>'
+    return f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def beach_pro(seed=1, shore=640, sand_top=760):
+    """A sunny beach: sky, a turquoise sea with gentle waves and sparkles, white foam on the shore line and warm sand
+    from about y=sand_top down."""
+    rr = random.Random(seed)
+    gid, gdef = linear([(0, "#5ac8ff", 1), (1, "#d8f6ff", 1)])
+    out = gdef + f'<rect width="1920" height="1080" fill="url(#{gid})"/>' + sun_pro(1620, 150, 86)
+    out += cloud_pro(420, 160, 320, seed, tone="day") + cloud_pro(1040, 120, 240, seed + 2, tone="day")
+    sg, sdef = linear([(0, "#38c8e8", 1), (1, "#1a8ad0", 1)])
+    out += sdef + f'<rect y="{shore - 200}" width="1920" height="{sand_top - shore + 260}" fill="url(#{sg})"/>'
+    out += f'<path d="M0 {shore - 200} H1920" stroke="#bff4ff" stroke-width="6" opacity="0.8"/>'
+    for k in range(26):
+        px, py = rr.uniform(0, 1920), rr.uniform(shore - 180, sand_top - 40)
+        out += f'<path d="M{px:.0f} {py:.0f} q 20 -12 40 0 q 20 12 40 0" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.6" stroke-linecap="round"/>'
+    for k in range(10):
+        out += sparkle(rr.uniform(0, 1920), rr.uniform(shore - 180, sand_top - 60), rr.uniform(8, 16), "#ffffff")
+    wg, wdef = linear([(0, "#ffe6b0", 1), (1, "#f2c880", 1)])
+    out += wdef + f'<path d="M0 {sand_top} C 400 {sand_top - 40}, 1000 {sand_top + 20}, 1920 {sand_top - 20} V1080 H0 Z" fill="url(#{wg})"/>'
+    out += f'<path d="M0 {sand_top} C 400 {sand_top - 40}, 1000 {sand_top + 20}, 1920 {sand_top - 20}" stroke="#ffffff" stroke-width="22" fill="none" opacity="0.9"/>'
+    out += "".join(f'<circle cx="{rr.uniform(0, 1920):.0f}" cy="{sand_top + 20 + rr.uniform(0, 30):.0f}" r="{rr.uniform(6, 14):.0f}" fill="#ffffff" opacity="0.85"/>' for _ in range(30))
+    for k in range(40):
+        out += f'<circle cx="{rr.uniform(0, 1920):.0f}" cy="{rr.uniform(sand_top + 40, 1070):.0f}" r="{rr.uniform(2, 5):.0f}" fill="#d8a868" opacity="0.7"/>'
+    return out
+
+
+def music_note_pro(x, y, s=1.0, color="#ff5a6e", rot=0, kind="eighth"):
+    """A glossy cartoon music note (eighth, or two beamed notes with kind="beamed"); ~160 px tall at s=1."""
+    line = _shade(color, -0.55)
+    st = f'stroke="{line}" stroke-width="7" stroke-linejoin="round"'
+    if kind == "beamed":
+        g = (f'<ellipse cx="-40" cy="0" rx="30" ry="22" fill="{color}" {st} transform="rotate(-20 -40 0)"/>'
+             f'<ellipse cx="50" cy="-20" rx="30" ry="22" fill="{color}" {st} transform="rotate(-20 50 -20)"/>'
+             f'<path d="M-14 -6 V-150 L76 -170 V-26" stroke="{line}" stroke-width="16" fill="none" stroke-linejoin="round"/>'
+             f'<path d="M-14 -6 V-150 L76 -170 V-26" stroke="{color}" stroke-width="7" fill="none" stroke-linejoin="round"/>'
+             f'<path d="M-14 -150 L76 -170 L76 -140 L-14 -120 Z" fill="{color}" {st}/>')
+    else:
+        g = (f'<ellipse cx="0" cy="0" rx="32" ry="24" fill="{color}" {st} transform="rotate(-20 0 0)"/>'
+             f'<path d="M26 -8 V-150 C 60 -130, 80 -110, 70 -70" stroke="{line}" stroke-width="16" fill="none" stroke-linecap="round"/>'
+             f'<path d="M26 -8 V-150 C 60 -130, 80 -110, 70 -70" stroke="{color}" stroke-width="7" fill="none" stroke-linecap="round"/>')
+    g += '<ellipse cx="-10" cy="-8" rx="10" ry="6" fill="#ffffff" opacity="0.6"/>'
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{g}</g>'
+
+
+STAR = dict(light="#ffd0a0", base="#ff9a4a", dark="#e8702a", line="#8a3a10", dot="#fff0c8", iris="#3a1a0a")
+
+
+def sea_star_pro(x, y, r=160, face="happy", rot=0, look=(0, 0), palette="star", color=None, numbers=False):
+    """An original cute sea star with five soft, rounded arms and a face; (x, y) = centre, r = arm length.
+    face="sing" opens its mouth; numbers=True writes 1-5 on the arm tips (for counting); palette "silhouette"."""
+    sil = palette == "silhouette"
+    P = _sil(STAR) if sil else (dict(STAR, base=color, light=_shade(color, 0.4), dark=_shade(color, -0.2), line=_shade(color, -0.6)) if color else STAR)
+    line = P["line"]
+    gid, gdef = _soft(P, 0.45, 0.4, 0.75)
+    pts = []
+    for k in range(10):
+        a = math.radians(-90 + rot + k * 36)
+        rr = r if k % 2 == 0 else r * 0.46
+        pts.append((math.cos(a) * rr, math.sin(a) * rr))
+    out = ("" if sil else gdef) + f'<path d="{smooth_d(pts)}" fill="{P["base"] if sil else f"url(#{gid})"}" stroke="{line}" stroke-width="8" stroke-linejoin="round"/>'
+    if not sil:
+        for k in range(5):
+            a = math.radians(-90 + rot + k * 72)
+            for j in (0.45, 0.68):
+                out += f'<circle cx="{math.cos(a) * r * j:.0f}" cy="{math.sin(a) * r * j:.0f}" r="{r * 0.045:.0f}" fill="{P["dot"]}"/>'
+            if numbers:
+                out += (f'<text x="{math.cos(a) * r * 0.8:.0f}" y="{math.sin(a) * r * 0.8 + r * 0.07:.0f}" font-family="Luckiest Guy" font-size="{r * 0.22:.0f}" '
+                        f'fill="#ffffff" stroke="{line}" stroke-width="5" paint-order="stroke" text-anchor="middle">{k + 1}</text>')
+        out += cute_face(0, -r * 0.08, r / 200, face if face != "sing" else "happy", line=line, iris=P["iris"], look=look, eye_gap=34, eye_r=24, mouth=face != "sing", mouth_y=36, blush="#ff6f8f")
+        if face == "sing":
+            out += _sing_mouth(0, r * 0.14, r * 0.1, line)
+    return f'<g transform="translate({x} {y})">{out}</g>'

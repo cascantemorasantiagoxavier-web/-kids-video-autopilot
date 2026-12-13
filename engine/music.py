@@ -125,6 +125,107 @@ def song(seconds: float, seed: int) -> np.ndarray:
     return (out / (np.max(np.abs(out)) or 1)).astype(np.float32)
 
 
+# ------------------------------------------------------------------ song mode (Baby Leo)
+
+def _clap(rng):
+    n = int(0.14 * SR)
+    t = np.arange(n) / SR
+    x = rng.uniform(-1, 1, n)
+    x = x - np.convolve(x, np.ones(6) / 6, mode="same")
+    e = np.exp(-t * 30) + 0.5 * np.exp(-np.maximum(0, t - 0.012) * 40) * (t > 0.012)
+    return x * e * 0.6
+
+
+def _xylo(freq, dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    s = (np.sin(2 * np.pi * freq * t) + 0.45 * np.exp(-t * 18) * np.sin(2 * np.pi * freq * 3 * t)
+         + 0.18 * np.exp(-t * 30) * np.sin(2 * np.pi * freq * 6.1 * t))
+    return s * _env(n, 0.002, 0.32)
+
+
+def _chord(root, off):
+    third = 3 if (off % 12) in (2, 4, 9) else 4
+    return [root + off, root + off + third, root + off + 7]
+
+
+def song_track(seconds: float, spec: dict, events: list, seed: int) -> np.ndarray:
+    """The music of a Baby Leo song video, mono float32, peak 1.0. Everything is synthesised here (no samples).
+    spec: {"bpm", "root" (MIDI note of the key, e.g. 60 = C), "progression" (chord offsets per bar for the story
+    parts), "tunes": {name: {"chords": [offset per bar of a stanza], "phrases": [[[note, beats], ...] per line]}}}
+    - note = semitones above the root, or null for a rest. events (from the timeline): where each sung stanza starts,
+    which tune, how many lines and how many bars per line. Bar 0 starts at t = 0, the same grid the scenes snap to."""
+    rng = np.random.default_rng(seed)
+    bpm = float(spec["bpm"])
+    beat = 60.0 / bpm
+    bar = 4 * beat
+    root = int(spec.get("root", 60)) - 12
+    prog = spec.get("progression") or [0, 5, 7, 0]
+    tunes = spec.get("tunes", {})
+    n_bars = int(np.ceil(seconds / bar)) + 1
+    out = np.zeros(int(n_bars * bar * SR) + 2 * SR)
+    cache = {}
+
+    def put(sig, at, gain):
+        i = int(at * SR)
+        if i >= len(out):
+            return
+        j = min(len(out), i + len(sig))
+        out[i:j] += sig[: j - i] * gain
+
+    def pluck(note, dur, bright):
+        key = (note, round(dur, 3), bright)
+        if key not in cache:
+            cache[key] = _pluck(_midi(note), dur, rng, bright)
+        return cache[key]
+
+    # which chord plays in each bar: the story progression, replaced by the tune's chords while a stanza is sung
+    chord_of = [prog[k % len(prog)] for k in range(n_bars)]
+    melody = []
+    for ev in events:
+        tune = tunes.get(ev["tune"]) or next(iter(tunes.values()), None)
+        if not tune:
+            continue
+        b0 = int(round(ev["start"] / bar))
+        total = ev["lines"] * ev["bars"]
+        tc = tune.get("chords") or prog
+        for k in range(total):
+            if b0 + k < n_bars:
+                chord_of[b0 + k] = tc[k % len(tc)]
+        phrases = tune.get("phrases") or []
+        for li in range(ev["lines"]):
+            if not phrases:
+                break
+            t = ev["start"] + li * ev["bars"] * bar
+            for note, beats in phrases[li % len(phrases)]:
+                if note is not None:
+                    melody.append((t, root + 24 + int(note), float(beats)))
+                t += float(beats) * beat
+    for b in range(n_bars):
+        t0 = b * bar
+        ch = _chord(root, chord_of[b])
+        put(_pad([_midi(x + 12) for x in ch], bar + 0.3), t0, 0.16)
+        for k, bb in enumerate((0, 1, 1.5, 2, 3, 3.5)):
+            for si, x in enumerate(ch):
+                put(pluck(x + 12, beat * 1.4, 0.55), t0 + bb * beat + si * 0.011, 0.2 if k in (0, 3) else 0.11)
+        put(pluck(ch[0] - 12, beat * 2, 0.8), t0, 0.34)
+        put(pluck(ch[0] - 5, beat * 2, 0.8), t0 + 2 * beat, 0.26)
+        for q in range(4):
+            put(_kick(rng), t0 + q * beat, 0.34 if q % 2 == 0 else 0.0)
+            if q % 2 == 1:
+                put(_clap(rng), t0 + q * beat, 0.32)
+            put(_shaker(rng), t0 + (q + 0.5) * beat, 0.2)
+    for t, note, beats in melody:
+        dur = max(0.18, beats * beat * 0.95)
+        put(_xylo(_midi(note), dur + 0.25), t, 0.36)
+        put(_bell(_midi(note + 12), dur + 0.2), t, 0.08)
+    out = out[: int(seconds * SR)]
+    fi, fo = int(0.6 * SR), int(2.5 * SR)
+    out[:fi] *= np.linspace(0, 1, fi)
+    out[-fo:] *= np.linspace(1, 0, fo)
+    return (out / (np.max(np.abs(out)) or 1)).astype(np.float32)
+
+
 # ------------------------------------------------------------------ sound effects
 
 def sfx(kind: str, seed: int = 0) -> np.ndarray:

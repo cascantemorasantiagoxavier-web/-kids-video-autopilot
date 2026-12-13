@@ -52,9 +52,18 @@ def _estimate_words(text, dur):
     return out
 
 
-def synth(text: str) -> tuple[np.ndarray, list[dict]]:
-    """Returns (mono float32 audio at 48 kHz, [{text,start,end}] in seconds)."""
-    v = config()["voice"]
+def voice_settings(voice=None):
+    """The default voice, or a named one from config "voices" (e.g. "leo" for Baby Leo's child voice, "singer" for
+    sung lines). Unknown names fall back to the default voice."""
+    base = dict(config()["voice"])
+    if voice:
+        base.update(config().get("voices", {}).get(voice, {}))
+    return base
+
+
+def synth(text: str, voice: str | None = None) -> tuple[np.ndarray, list[dict]]:
+    """Returns (mono float32 audio at 48 kHz, [{text,start,end}] in seconds). voice: a key of config "voices"."""
+    v = voice_settings(voice)
     if v["provider"] != "edge":
         raise RuntimeError(f"voice provider {v['provider']!r} is not implemented")
     text = re.sub(r"\s+", " ", text).strip()
@@ -100,7 +109,7 @@ def synth(text: str) -> tuple[np.ndarray, list[dict]]:
     return (audio / peak * 0.89).astype(np.float32), words
 
 
-def silent_synth(text: str) -> tuple[np.ndarray, list[dict]]:
+def silent_synth(text: str, voice: str | None = None) -> tuple[np.ndarray, list[dict]]:
     """Offline stand-in used ONLY by `python -m engine test-render`: a quiet tone with estimated
     word timings, so the renderer can be exercised where the TTS service is unreachable. The
     production path never calls this."""

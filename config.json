@@ -1,38 +1,41 @@
 {
   "channel": {
-    "name": "Zoomy Facts",
+    "name": "Baby Leo",
     "language": "en",
-    "audience": "Kids aged 5 to 10 in the US, UK, Canada, Australia and every other English-speaking country",
+    "audience": "Toddlers and preschoolers aged 2 to 5 in the US, UK, Canada, Australia and every other English-speaking country, watching with a parent",
     "made_for_kids": true,
     "category_id": "27",
     "default_tags": [
-      "kids",
-      "for kids",
-      "learning for kids",
-      "fun facts for kids"
+      "baby leo",
+      "kids songs",
+      "songs for kids",
+      "toddler songs",
+      "nursery rhymes"
     ],
-    "handle": "@zoomyfacts"
+    "handle": "@SantiagoXavierCascanteMora"
   },
   "schedule": {
     "start_date": "2026-12-03",
     "timezone": "America/Costa_Rica",
     "publish_time": "15:00",
     "plan_deadline": "11:30",
-    "min_lead_minutes": 20
+    "min_lead_minutes": 20,
+    "lookahead_days": 3
   },
   "publishing": {
     "mode": "auto",
     "privacy": "public",
     "contains_synthetic_media": false,
     "upload_captions": true,
-    "confirm_public_grace_minutes": 90
+    "confirm_public_grace_minutes": 90,
+    "upload_from_date": "2026-12-13"
   },
   "video": {
     "width": 1920,
     "height": 1080,
     "fps": 30,
     "crf": 20,
-    "min_seconds": 240,
+    "min_seconds": 150,
     "max_seconds": 900,
     "intro_bumper": true,
     "transition_seconds": 0.45
@@ -46,7 +49,9 @@
   "music": {
     "enabled": true,
     "bed_db_under_voice": -14,
-    "bed_db_alone": -6
+    "bed_db_alone": -6,
+    "song_db_under_voice": -9,
+    "song_db_alone": -5
   },
   "shorts": {
     "enabled": true,
@@ -66,5 +71,17 @@
     "max_attempts_per_stage": 3,
     "youtube_daily_quota": 10000,
     "max_tts_chars_per_day": 40000
+  },
+  "voices": {
+    "singer": {
+      "voice": "en-US-EmmaMultilingualNeural",
+      "rate": "+2%",
+      "pitch": "+6Hz"
+    },
+    "leo": {
+      "voice": "en-US-AnaNeural",
+      "rate": "-4%",
+      "pitch": "-6Hz"
+    }
   }
 }

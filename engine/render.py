@@ -51,10 +51,24 @@ class Timeline:
         self.scenes, self.voice, self.sfx, self.phrases = [], [], [], []
         self.T = config()["video"]["transition_seconds"] if not vertical else 0.35
         self.duration = 0.0
+        self.song_spec, self.song_events, self.bar = None, [], None  # song mode (plan["song"])
 
     def add_voice(self, at, audio, words):
         self.voice.append((at, audio))
         self.phrases += _phrases(words, at, 22 if self.vertical else 34, 5 if self.vertical else 7)
+
+
+def _fit(audio, words, seconds):
+    """Speed a sung line up (pitch kept, at most 1.35x) so it fits its slot on the bar grid."""
+    dur = len(audio) / SR
+    if dur <= seconds or dur <= 0:
+        return audio, words
+    f = min(1.35, dur / seconds)
+    pcm = audio.astype(np.float32).tobytes()
+    out = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                          "-filter:a", f"atempo={f:.4f}", "-f", "f32le", "-"], input=pcm, capture_output=True, check=True).stdout
+    a = np.frombuffer(out, dtype=np.float32).copy()
+    return a, [dict(w, start=w["start"] / f, end=w["end"] / f) for w in words]
 
 
 def _sync_layers(s, words, lead, vertical=False):
@@ -89,7 +103,8 @@ def build(plan, date_iso, synth, vertical=False):
             src.append({"type": "illustration", "svg": svg, "narration": s["narration"],
                         "motion": s.get("motion") or m.get("motion") or "zoom_in",
                         "layers": s.get("layers") or m.get("layers"), "ambient": s.get("ambient") or m.get("ambient"),
-                        "focus": s.get("focus") or m.get("focus"), "fit": s.get("fit")})
+                        "focus": s.get("focus") or m.get("focus"), "fit": s.get("fit"),
+                        "sung": s.get("sung"), "dialogue": s.get("dialogue")})
     else:
         tl = Timeline(cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"])
         src = [dict(s) for s in plan["scenes"]]
@@ -100,6 +115,13 @@ def build(plan, date_iso, synth, vertical=False):
                     "subheading": o.get("subheading", "Keep wondering!"),
                     "narration": o.get("narration", "That's all for today. See you tomorrow for another adventure!"),
                     "outro": True})
+    song = plan.get("song")
+    bar = 240.0 / float(song["bpm"]) if song else None
+    tl.song_spec, tl.bar = song, bar
+
+    def snap(x):  # song mode: every scene starts on a bar line, so the music and the sung lines stay in time
+        return math.ceil(x / bar - 1e-6) * bar if song else x
+
     t = 0.0
     for i, s in enumerate(src):
         s = dict(s)
@@ -120,6 +142,35 @@ def build(plan, date_iso, synth, vertical=False):
         if s["type"] == "intro":
             s["end"] = t + 2.6
             tl.sfx.append((t + 0.05, "sparkle", 0.3))
+        elif s.get("sung") and song:
+            # a sung verse or chorus: one line every `bars` bars, each line starting on a downbeat, over the tune
+            sg = s["sung"]
+            bpl = int(sg.get("bars", 2))
+            pick = float(sg.get("pickup", 1.0 if i == 0 else 0.5))
+            first = t + pick * bar
+            words_rel = []
+            for k, line in enumerate(sg["lines"]):
+                at = first + k * bpl * bar + 0.04
+                a, w = synth(line, sg.get("voice", "singer"))
+                a, w = _fit(a, w, bpl * bar - 0.25)
+                tl.add_voice(at, a, w)
+                words_rel += [dict(x, start=x["start"] + at - t, end=x["end"] + at - t) for x in w]
+            tl.song_events.append({"start": first, "tune": sg.get("tune", "chorus"), "lines": len(sg["lines"]), "bars": bpl})
+            s["end"] = first + len(sg["lines"]) * bpl * bar + 0.5 * bar
+            _sync_layers(s, words_rel, 0.0, vertical)
+        elif s.get("dialogue"):
+            # story lines in several voices (the narrator, Baby Leo...), one after another
+            at = t + lead
+            words_rel = []
+            for k, ln in enumerate(s["dialogue"]):
+                a, w = synth(ln["text"], ln.get("voice"))
+                tl.add_voice(at, a, w)
+                words_rel += [dict(x, start=x["start"] + at - t, end=x["end"] + at - t) for x in w]
+                at += len(a) / SR + float(ln.get("pause", 0.3))
+            s["end"] = at + (0.35 if vertical else 0.5)
+            _sync_layers(s, words_rel, 0.0, vertical)
+            if s.get("caption_title") or s["type"] == "card":
+                tl.sfx.append((t + 0.45, "pop", 0.22))
         elif s["type"] == "quiz":
             a, w = synth(s["narration"])
             tl.add_voice(t + lead, a, w)
@@ -143,11 +194,15 @@ def build(plan, date_iso, synth, vertical=False):
             _sync_layers(s, w, lead, vertical)
             if s.get("caption_title") or s["type"] == "card":
                 tl.sfx.append((t + 0.45, "pop", 0.22))
+        if song:
+            s["end"] = snap(s["end"])
         for k in ("start", "end"):
             s[k] = round(s[k], 3)
         tl.scenes.append(s)
         t = s["end"]
     tl.duration = t + (0.4 if vertical else 1.2)
+    if song:
+        tl.duration = snap(t) + 2 * bar
     return tl
 
 
@@ -272,7 +327,8 @@ def draw_intro(tl, s, lt, plan):
         x = -m.width + (W + 2 * m.width) * p
         D.paste_center(img, m, x, H * 0.8 - math.sin(p * math.pi) * H * 0.06)
     k = D.ease_out_back((lt - 0.15) / 0.55)
-    t = D.fit_text(plan["title"], "title", W * 0.82, H * 0.4, 130, stroke_ratio=0.07, fill=D.YELLOW)
+    title = plan["title"].replace(": ", ":\n", 1)  # "Farm Song for Kids:" / "4 Animal Sounds" - no orphaned word
+    t = D.fit_text(title, "title", W * 0.82, H * 0.4, 130, stroke_ratio=0.07, fill=D.YELLOW)
     D.paste_center(img, t, W / 2, H * 0.47, k * (1 + 0.02 * math.sin(lt * 6)))
     return img
 
@@ -555,7 +611,26 @@ def mix_audio(tl, seed):
         fx[i:i + len(s)] += s[: n - i] * g
     out = voice + fx
     mcfg = config()["music"]
-    if mcfg["enabled"]:
+    if mcfg["enabled"] and tl.song_spec:
+        # song mode: the tune itself (accompaniment all the way, melody under every sung line), louder while singing
+        bed = music.song_track(n / SR, tl.song_spec, tl.song_events, seed)
+        block = int(0.01 * SR)
+        nb = n // block
+        act = (np.sqrt(np.mean(voice[: nb * block].reshape(nb, block) ** 2, axis=1)) > 0.01).astype(float)
+        act = np.clip(np.convolve(act, np.ones(25), "same"), 0, 1)
+        sm = np.convolve(act, np.ones(30) / 30, "same")
+        sung = np.zeros(nb)
+        for ev in tl.song_events:
+            a_ = int(ev["start"] / 0.01)
+            b_ = int((ev["start"] + ev["lines"] * ev["bars"] * tl.bar) / 0.01)
+            sung[max(0, a_):min(nb, b_)] = 1.0
+        sung = np.convolve(sung, np.ones(40) / 40, "same")
+        under = mcfg.get("song_db_under_voice", -9) * sung + mcfg["bed_db_under_voice"] * (1 - sung)
+        gain_db = mcfg.get("song_db_alone", -5) + (under - mcfg.get("song_db_alone", -5)) * sm
+        g = np.repeat(10 ** (gain_db / 20), block)
+        g = np.pad(g, (0, n - len(g)), mode="edge")
+        out = out + bed * g.astype(np.float32)
+    elif mcfg["enabled"]:
         bed = music.song(n / SR, seed)
         block = int(0.01 * SR)
         nb = n // block

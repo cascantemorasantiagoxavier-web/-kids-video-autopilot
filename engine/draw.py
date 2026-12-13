@@ -94,17 +94,20 @@ def load_rgba(path):
 # ------------------------------------------------------------------ text
 
 def wrap(text, fnt, max_w):
+    """Greedy word wrap; an explicit newline in the text always starts a new line."""
     d = ImageDraw.Draw(Image.new("L", (8, 8)))
-    lines, cur = [], ""
-    for w in text.split():
-        t = (cur + " " + w).strip()
-        if d.textlength(t, font=fnt) <= max_w or not cur:
-            cur = t
-        else:
+    lines = []
+    for para in text.split("\n"):
+        cur = ""
+        for w in para.split():
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=fnt) <= max_w or not cur:
+                cur = t
+            else:
+                lines.append(cur)
+                cur = w
+        if cur:
             lines.append(cur)
-            cur = w
-    if cur:
-        lines.append(cur)
     return lines
 
 

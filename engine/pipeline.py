@@ -165,6 +165,21 @@ def stage_upload(s, d, date_iso):
     if not can_retry(d, "upload"):
         return False
     plan = P.load(date_iso)
+    first = config()["publishing"].get("upload_from_date")
+    if first and date_iso < first:
+        # an older channel's video (e.g. Zoomy Facts before the switch to Baby Leo): kept in Releases, never uploaded here
+        if not d.get("held_old_channel"):
+            d["held_old_channel"] = True
+            save_state(s)
+            log("info", f"{date_iso}: not uploading - made before {first} for the previous channel format")
+        return
+    if plan.get("hold_for_review") and not plan.get("approved"):
+        # the owner reviews these first: upload only after "approved": true is set in the plan
+        if not d.get("waiting_review"):
+            d["waiting_review"] = True
+            save_state(s)
+            log("info", f"{date_iso}: produced and waiting for the owner's approval before upload")
+        return
     files = fetch_release(date_iso, ["video.mp4", "thumb.jpg", "captions.srt", "short.mp4"])
     if "video.mp4" not in files:
         record_error(s, d, "upload", "finished video file not found in the release - it will be re-rendered")
@@ -300,7 +315,8 @@ def candidate_dates(s):
     """New plans from the last 2 days (and tomorrow, if the brain works ahead), plus any unfinished
     day from the last 14 days - a video that rendered while YouTube was disconnected is not lost."""
     today = dt.date.fromisoformat(today_local())
-    window = {(today + dt.timedelta(days=k)).isoformat() for k in range(-2, 2)}
+    ahead = int(config()["schedule"].get("lookahead_days", 1))  # how many future days of plans to produce early
+    window = {(today + dt.timedelta(days=k)).isoformat() for k in range(-2, 1 + max(1, ahead))}
     backlog = {(today - dt.timedelta(days=k)).isoformat() for k in range(0, 15)}
     on_disk = {n for n in os.listdir(PLANS) if os.path.isdir(os.path.join(PLANS, n))} if os.path.isdir(PLANS) else set()
     dates = {x for x in on_disk if x in window}
