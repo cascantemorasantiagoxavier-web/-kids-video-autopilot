@@ -693,5 +693,15 @@
   "at": "2026-12-13T14:19:56Z",
   "level": "error",
   "message": "2026-12-14: produce failed (attempt 1/3): TypeError: expected str, bytes or os.PathLike object, not int"
+ },
+ {
+  "at": "2026-12-13T14:19:59Z",
+  "level": "info",
+  "message": "2026-12-15: building the timeline (voice for 13 scenes)"
+ },
+ {
+  "at": "2026-12-13T14:20:14Z",
+  "level": "error",
+  "message": "2026-12-15: produce failed (attempt 1/3): TypeError: expected str, bytes or os.PathLike object, not int"
  }
 ]
