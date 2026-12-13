@@ -585,7 +585,7 @@
    "date": "2026-12-13",
    "status": "producing",
    "attempts": {
-    "produce": 1
+    "produce": 2
    },
    "errors": [],
    "events": [
@@ -615,6 +615,10 @@
     },
     {
      "at": "2026-12-13T13:59:07Z",
+     "status": "producing"
+    },
+    {
+     "at": "2026-12-13T14:19:10Z",
      "status": "producing"
     }
    ],
@@ -765,5 +769,5 @@
   "last_tick": "2026-12-13T14:19:09Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T14:19:09Z"
+ "updated": "2026-12-13T14:19:10Z"
 }
