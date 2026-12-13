@@ -558,5 +558,10 @@
   "at": "2026-12-13T04:33:35Z",
   "level": "info",
   "message": "2026-12-14: plan approved by QA - \"Zoo Song for Kids: 4 Animal Friends\" (~224s)"
+ },
+ {
+  "at": "2026-12-13T04:33:37Z",
+  "level": "info",
+  "message": "2026-12-14: building the timeline (voice for 14 scenes)"
  }
 ]
