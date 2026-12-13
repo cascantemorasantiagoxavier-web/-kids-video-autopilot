@@ -29,7 +29,7 @@ SR = 48000
 
 # ================================================================== timeline
 
-def _phrases(words, offset, max_chars, max_words=7):
+def _phrases(words, offset, max_chars, max_words=7, max_gap=0.35):
     out, cur = [], []
     for i, w in enumerate(words):
         cur.append({"text": w["text"], "start": w["start"] + offset, "end": w["end"] + offset})
@@ -37,7 +37,7 @@ def _phrases(words, offset, max_chars, max_words=7):
         nxt = words[i + 1] if i + 1 < len(words) else None
         gap = (nxt["start"] - w["end"]) if nxt else 9
         nxt_len = len(text) + 1 + len(nxt["text"]) if nxt else 0
-        if (not nxt or re.search(r"[.!?;:,]$", w["text"]) or gap > 0.35 or len(cur) >= max_words
+        if (not nxt or (max_gap < 5 and re.search(r"[.!?;:,]$", w["text"])) or gap > max_gap or len(cur) >= max_words
                 or nxt_len > max_chars):
             out.append({"start": cur[0]["start"], "end": cur[-1]["end"], "words": cur})
             cur = []
@@ -55,9 +55,11 @@ class Timeline:
         self.song_spec, self.song_events, self.bar = None, [], None  # song mode (plan["song"])
         self.soundtrack = None  # a finished song file (plan["soundtrack"])
 
-    def add_voice(self, at, audio, words):
+    def add_voice(self, at, audio, words, sung=False):
         self.voice.append((at, audio))
-        self.phrases += _phrases(words, at, 22 if self.vertical else 34, 5 if self.vertical else 7)
+        big = bool(self.song_spec and sung)  # sing-along: a whole sung line on screen at once
+        self.phrases += _phrases(words, at, (26 if big else 22) if self.vertical else (46 if big else 34),
+                                 (6 if big else 5) if self.vertical else (9 if big else 7), 9.0 if sung else 0.35)
 
 
 def _fit(audio, words, seconds):
@@ -248,9 +250,11 @@ def build(plan, date_iso, synth, vertical=False):
                 else:
                     at += 0.04
                     a, w = _fit(a, w, bpl * bar - 0.25)
-                tl.add_voice(at, a, w)
+                tl.add_voice(at, a, w, sung=True)
                 words_rel += [dict(x, start=x["start"] + at - t, end=x["end"] + at - t) for x in w]
             s["beat"] = bar / 4
+            if not vertical and song.get("shots", True):
+                s["line_times"] = [first - t + k * bpl * bar for k in range(len(sg["lines"]))]
             if sg.get("tune") == "chorus":
                 amb = s.get("ambient") or []
                 amb = [amb] if isinstance(amb, str) else list(amb)
@@ -336,9 +340,9 @@ def _camera(motion, p):
     }.get(motion, (1.0 + z * p, 0.5, 0.5))
 
 
-def _kenburns(src, out_w, out_h, motion, p, focus=None):
+def _kenburns(src, out_w, out_h, motion, p, focus=None, camera=None):
     sw, sh = src.size
-    scale, cx, cy = _camera(motion, p)
+    scale, cx, cy = (camera or _camera)(motion, p)
     if focus:
         cx = cx + (focus[0] - 0.5) * (1 - 1 / scale)
         cy = cy + (focus[1] - 0.5) * (1 - 1 / scale)
@@ -357,10 +361,41 @@ def _kenburns(src, out_w, out_h, motion, p, focus=None):
     return src.transform((out_w, out_h), Image.AFFINE, (a, 0, x0, 0, e, y0), Image.BICUBIC)
 
 
-def _animate(img, s, lt, dur, p, w, h):
+def _shot(s, lt, out_w):
+    """Sung scenes are cut like a music video: a new shot on every sung line (wide, then close on Baby Leo, then close
+    on the animal, then a two-shot), each with a slow push in. Returns (scale, cx, cy) or None."""
+    starts = s.get("line_times")
+    if not starts:
+        return None
+    k = 0
+    for i, t0 in enumerate(starts):
+        if lt >= t0 - 0.05:
+            k = i
+    t_in = lt - (starts[k] if lt >= starts[k] - 0.05 else 0)
+    chars = []
+    for L in s.get("layers") or []:
+        if L.get("blink") or "_leo" in L["svg"]:
+            li = A.layer_image(L["svg_path"], A.layer_width(out_w))
+            if li:
+                src, ox, oy, kk = li
+                chars.append(("leo" in L["svg"], (ox + src.width / 2) / kk / A.DW, (oy + src.height * 0.38) / kk / A.DH))
+    leo = next((c for c in chars if c[0]), None)
+    pal = next((c for c in chars if not c[0]), None)
+    push = 0.035 * min(1.0, max(0.0, t_in) / 4.0)
+    kind = k % 4
+    if kind == 1 and leo:
+        return (1.55 + push, leo[1], leo[2])
+    if kind == 2 and pal:
+        return (1.5 + push, pal[1], pal[2])
+    if kind == 3 and leo and pal:
+        return (1.22 + push, (leo[1] + pal[1]) / 2, (leo[2] + pal[2]) / 2 + 0.04)
+    return (1.04 + push, 0.5, 0.5)
+
+
+def _animate(img, s, lt, dur, p, w, h, camera=None):
     """Light shafts, the scene's moving layers, then floating particles in front (engine/anim.py)."""
     A.draw_ambient(img, s, lt, w, h, front=False)
-    A.draw_layers(img, s, lt, dur, p, w, h, _camera)
+    A.draw_layers(img, s, lt, dur, p, w, h, camera or _camera)
     A.draw_ambient(img, s, lt, w, h, front=True)
 
 
@@ -369,8 +404,15 @@ def draw_illustration(tl, s, lt):
     dur = (s["end"] - s["start"]) + tl.T
     p = D.smooth(lt / dur)
     src = _illustration_source(s, W)
-    img = _kenburns(src, W, H, s.get("motion", "zoom_in"), p, s.get("focus")).convert("RGBA")
-    _animate(img, s, lt, dur, p, W, H)
+    shot = _shot(s, lt, W)
+    if shot:
+        cam = lambda motion, p_, shot=shot: shot  # noqa: E731
+        s_ = dict(s, focus=None)
+        img = _kenburns(src, W, H, "still", p, None, camera=cam).convert("RGBA")
+        _animate(img, s_, lt, dur, p, W, H, camera=cam)
+    else:
+        img = _kenburns(src, W, H, s.get("motion", "zoom_in"), p, s.get("focus")).convert("RGBA")
+        _animate(img, s, lt, dur, p, W, H)
     if s.get("caption_title"):
         k = D.ease_out_back((lt - 0.45) / 0.45)
         if k > 0.01:
@@ -601,14 +643,19 @@ def draw_captions(tl, img, t):
     for j, w in enumerate(ph["words"]):
         nxt = ph["words"][j + 1]["start"] if j + 1 < len(ph["words"]) else w["end"] + 0.3
         on = w["start"] <= t < nxt
-        tiles.append(D.text_image(w["text"], "bold", size, fill=D.YELLOW if on else (255, 255, 255),
-                                  stroke=max(3, size // 14), shadow=False))
+        if tl.song_spec:  # sing-along lyrics: big rounded letters, pink with a white rim, the sung word turns green
+            tiles.append(D.text_image(w["text"], "title", size * 1.3, fill=(92, 214, 110) if on else (255, 92, 168),
+                                      stroke=max(6, size // 6), stroke_fill=(255, 255, 255), shadow=True))
+        else:
+            tiles.append(D.text_image(w["text"], "bold", size, fill=D.YELLOW if on else (255, 255, 255),
+                                      stroke=max(3, size // 14), shadow=False))
     space = size * 0.18
     total = sum(x.width for x in tiles) + space * (len(tiles) - 1)
     maxw = tl.W * 0.9
     sc = min(1.0, maxw / total)
-    box = D.rounded_panel(int(total * sc + 50), int(tiles[0].height * sc + 6), 28, (10, 12, 30, 150), shadow=False)
-    D.paste_center(img, box, tl.W / 2, cy)
+    if not tl.song_spec:
+        box = D.rounded_panel(int(total * sc + 50), int(tiles[0].height * sc + 6), 28, (10, 12, 30, 150), shadow=False)
+        D.paste_center(img, box, tl.W / 2, cy)
     x = tl.W / 2 - total * sc / 2
     for tile in tiles:
         D.paste_center(img, tile, x + tile.width * sc / 2, cy, sc)

@@ -127,7 +127,7 @@ def layer_state(L, lt, dur):
 def draw_layers(img, s, lt, dur, p, out_w, out_h, camera):
     beat = s.get("beat")
     for L in s.get("layers") or []:
-        dance = bool(beat and L.get("blink") and L.get("bob"))
+        dance = bool(beat and (L.get("blink") or "_leo" in L.get("svg", "")) and L.get("bob"))
         if dance:  # characters hop on every beat of the song instead of floating
             dx, dy, ang, sc, alpha, blink = layer_state(dict(L, bob=0), lt, dur)
         else:
