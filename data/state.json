@@ -660,11 +660,17 @@
   },
   "2026-12-14": {
    "date": "2026-12-14",
-   "status": "producing",
+   "status": "planned",
    "attempts": {
     "produce": 1
    },
-   "errors": [],
+   "errors": [
+    {
+     "at": "2026-12-13T14:19:56Z",
+     "stage": "produce",
+     "message": "TypeError: expected str, bytes or os.PathLike object, not int"
+    }
+   ],
    "events": [
     {
      "at": "2026-12-13T04:33:35Z",
@@ -781,5 +787,5 @@
   "last_tick": "2026-12-13T14:19:09Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T14:19:35Z"
+ "updated": "2026-12-13T14:19:56Z"
 }
