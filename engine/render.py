@@ -187,9 +187,9 @@ def build(plan, date_iso, synth, vertical=False):
                                                     voice_hz=sing_hz[voice], center=song_center)
                         if len(w2_) == len(w):
                             m = min(len(a), len(a2))
-                            d = int(0.012 * SR)  # 12 ms apart, like two singers
+                            lag = int(0.012 * SR)  # 12 ms apart, like two singers
                             mix = a.copy()
-                            mix[d:m] += 0.6 * a2[:m - d]
+                            mix[lag:m] += 0.6 * a2[:m - lag]
                             a = (mix / (np.max(np.abs(mix)) or 1) * 0.89).astype(np.float32)
                     line_notes += [(at + nt, n, nb) for nt, n, nb in notes]
                 else:
