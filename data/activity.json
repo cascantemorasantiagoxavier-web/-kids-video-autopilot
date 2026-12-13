@@ -543,5 +543,15 @@
   "at": "2026-12-13T04:33:33Z",
   "level": "info",
   "message": "2026-12-13: video produced (228s, -14.4 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-13T04:33:34Z",
+  "level": "warning",
+  "message": "2026-12-13: video is ready but YouTube is not connected yet (add the YT_* secrets)"
+ },
+ {
+  "at": "2026-12-13T04:33:34Z",
+  "level": "notify",
+  "message": "Video ready - YouTube not connected - Farm Song for Kids: 4 Animal Sounds is rendered and waiting."
  }
 ]

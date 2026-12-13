@@ -629,12 +629,13 @@
    "render_seconds": 699,
    "has_short": true,
    "short_duration": 46.2,
-   "produced_at": "2026-12-13T04:33:33Z"
+   "produced_at": "2026-12-13T04:33:33Z",
+   "waiting_youtube": true
   }
  },
  "system": {
   "last_tick": "2026-12-13T04:17:48Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T04:33:33Z"
+ "updated": "2026-12-13T04:33:34Z"
 }
