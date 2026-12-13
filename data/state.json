@@ -583,8 +583,10 @@
   },
   "2026-12-13": {
    "date": "2026-12-13",
-   "status": "planned",
-   "attempts": {},
+   "status": "producing",
+   "attempts": {
+    "produce": 1
+   },
    "errors": [],
    "events": [
     {
@@ -610,6 +612,10 @@
     {
      "at": "2026-12-13T05:18:35Z",
      "status": "produced"
+    },
+    {
+     "at": "2026-12-13T13:59:07Z",
+     "status": "producing"
     }
    ],
    "plan_hash": "28c3fa056ad7",
@@ -759,5 +765,5 @@
   "last_tick": "2026-12-13T13:59:06Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T13:59:06Z"
+ "updated": "2026-12-13T13:59:07Z"
 }
