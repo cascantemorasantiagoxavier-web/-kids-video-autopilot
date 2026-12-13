@@ -53,6 +53,7 @@ class Timeline:
         self.T = config()["video"]["transition_seconds"] if not vertical else 0.35
         self.duration = 0.0
         self.song_spec, self.song_events, self.bar = None, [], None  # song mode (plan["song"])
+        self.soundtrack = None  # a finished song file (plan["soundtrack"])
 
     def add_voice(self, at, audio, words):
         self.voice.append((at, audio))
@@ -95,7 +96,59 @@ def _sync_layers(s, words, lead, vertical=False):
                     break
 
 
+def _build_soundtrack(plan, date_iso, vertical=False):
+    """A finished song made elsewhere (e.g. ElevenLabs Music): the plan's "soundtrack" is the whole audio, every
+    scene says when it starts and ends in it ("t0"/"t1"), and the sung words come from "lines": [[t0, t1, text]]
+    (timings from the Listen workflow's speech recogniser), spread over each line by syllables for the captions."""
+    cfg = config()
+    st = plan["soundtrack"]
+    d = plan_dir(date_iso)
+    W, H = (1080, 1920) if vertical else (cfg["video"]["width"], cfg["video"]["height"])
+    tl = Timeline(W, H, cfg["video"]["fps"], vertical=vertical)
+    tl.soundtrack = os.path.join(d, st["file"])
+    beat = 60.0 / float(st.get("bpm", 100))
+    words = []
+    for t0, t1, text in st.get("lines", []):
+        toks = text.split()
+        weights = [max(1, sing._syllables(re.sub(r"[^\w']", "", w) or "a")) for w in toks]
+        tot, acc = float(sum(weights)), 0.0
+        for w, k in zip(toks, weights):
+            a_ = t0 + (t1 - t0) * acc / tot
+            acc += k
+            words.append({"text": w, "start": round(a_, 3), "end": round(t0 + (t1 - t0) * acc / tot - 0.02, 3)})
+    tl.phrases = []
+    for t0, t1, text in st.get("lines", []):
+        lw = [w for w in words if t0 - 1e-6 <= w["start"] < t1]
+        tl.phrases += _phrases(lw, 0.0, 22 if vertical else 34, 5 if vertical else 7)
+    base_pal = D.PALETTES[len(plan.get("topic", "")) % len(D.PALETTES)]
+    for i, s in enumerate(plan["scenes"]):
+        s = dict(s)
+        s["index"] = i
+        s["palette"] = {**base_pal, **(plan.get("palette") or {})}
+        s["svg_path"] = os.path.join(d, "scenes", s["svg"])
+        if s.get("layers"):
+            s["layers"] = [dict(L, svg_path=os.path.join(d, "scenes", L["svg"]),
+                                blink_path=os.path.join(d, "scenes", L["blink"]) if L.get("blink") else None)
+                           for L in s["layers"]]
+        s["start"], s["end"] = float(s["t0"]), float(s["t1"])
+        s["beat"] = beat
+        if s.get("chorus"):
+            amb = s.get("ambient") or []
+            s["ambient"] = ([amb] if isinstance(amb, str) else list(amb)) + ["confetti"]
+        rel = [dict(w, start=w["start"] - s["start"], end=w["end"] - s["start"]) for w in words
+               if s["start"] <= w["start"] < s["end"]]
+        _sync_layers(s, rel, 0.0, vertical)
+        if i > 0:
+            tl.sfx.append((max(0.0, s["start"] - 0.12), "whoosh", 0.08))
+        tl.scenes.append(s)
+    tl.song_spec = {"soundtrack": True}
+    tl.duration = float(st.get("seconds") or tl.scenes[-1]["end"])
+    return tl
+
+
 def build(plan, date_iso, synth, vertical=False):
+    if plan.get("soundtrack"):
+        return _build_soundtrack(plan, date_iso, vertical)
     cfg = config()
     d = plan_dir(date_iso)
     pal_plan = plan.get("palette")
@@ -681,6 +734,16 @@ def _sung_reverb(voice, tl):
 
 def mix_audio(tl, seed):
     n = int(tl.duration * SR) + SR
+    if getattr(tl, "soundtrack", None):  # the finished song is the audio; only the soft transitions go on top
+        song = music._load(tl.soundtrack).astype(np.float32)
+        out = np.zeros(n, np.float32)
+        out[:min(n, len(song))] = song[:n]
+        for at, kind, g in tl.sfx:
+            x = music.sfx(kind, seed=int(at * 10))
+            i = int(at * SR)
+            out[i:i + len(x)] += x[: max(0, n - i)] * g
+        peak = float(np.max(np.abs(out))) or 1.0
+        return out / peak * 0.95 if peak > 0.97 else out
     voice = np.zeros(n, np.float32)
     for at, a in tl.voice:
         i = int(at * SR)
