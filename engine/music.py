@@ -192,6 +192,10 @@ def song_track(seconds: float, spec: dict, events: list, seed: int) -> np.ndarra
         for k in range(total):
             if b0 + k < n_bars:
                 chord_of[b0 + k] = tc[k % len(tc)]
+        if ev.get("notes"):  # the sung lines' own notes (engine/sing.py): the melody doubles the voice exactly
+            for t, note, beats in ev["notes"]:
+                melody.append((t, root + 24 + int(note), float(beats)))
+            continue
         phrases = tune.get("phrases") or []
         for li in range(ev["lines"]):
             if not phrases:
@@ -211,7 +215,7 @@ def song_track(seconds: float, spec: dict, events: list, seed: int) -> np.ndarra
         put(pluck(ch[0] - 12, beat * 2, 0.8), t0, 0.34)
         put(pluck(ch[0] - 5, beat * 2, 0.8), t0 + 2 * beat, 0.26)
         for q in range(4):
-            put(_kick(rng), t0 + q * beat, 0.34 if q % 2 == 0 else 0.0)
+            put(_kick(rng), t0 + q * beat, 0.36 if q % 2 == 0 else 0.24)  # a steady beat to clap and stomp to
             if q % 2 == 1:
                 put(_clap(rng), t0 + q * beat, 0.32)
             put(_shaker(rng), t0 + (q + 0.5) * beat, 0.2)

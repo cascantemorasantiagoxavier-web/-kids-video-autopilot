@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 from . import anim as A
+from . import sing
 from . import draw as D
 from . import music
 from .core import BUILD, config, log, progress
@@ -127,6 +128,12 @@ def build(plan, date_iso, synth, vertical=False):
     def snap(x):  # song mode: every scene starts on a bar line, so the music and the sung lines stay in time
         return math.ceil(x / bar - 1e-6) * bar if song else x
 
+    sing_hz = {}  # each singing voice's own pitch, measured once so every line is sung in the same octave
+    song_center = None
+    if song:
+        allnotes = [n for tu in (song.get("tunes") or {}).values() for ph in tu.get("phrases") or [] for n, _ in ph
+                    if n is not None]
+        song_center = float(np.mean(allnotes)) if allnotes else None
     t = 0.0
     prev_sung = False
     for i, s in enumerate(src):
@@ -156,14 +163,27 @@ def build(plan, date_iso, synth, vertical=False):
             # scene, straight in after another sung one
             pick = float(sg.get("pickup", 0.0 if prev_sung else 1.0))
             first = t + pick * bar
-            words_rel = []
+            words_rel, line_notes = [], []
+            voice = sg.get("voice", "singer")
+            phrases = ((song.get("tunes") or {}).get(sg.get("tune", "chorus")) or {}).get("phrases") or []
+            sung_mode = song.get("vocal", "sung") == "sung" and phrases
             for k, line in enumerate(sg["lines"]):
-                at = first + k * bpl * bar + 0.04
-                a, w = synth(line, sg.get("voice", "singer"))
-                a, w = _fit(a, w, bpl * bar - 0.25)
+                at = first + k * bpl * bar
+                a, w = synth(line, voice)
+                if sung_mode:
+                    # every word on the beat and on the tune's note (engine/sing.py)
+                    if voice not in sing_hz:
+                        sing_hz[voice] = sing.median_f0(a) or 220.0
+                    a, w, notes = sing.sing_line(a, w, line, phrases[k % len(phrases)], bar / 4, int(song.get("root", 60)),
+                                                 bpl * 4, voice_hz=sing_hz[voice], center=song_center)
+                    line_notes += [(at + nt, n, nb) for nt, n, nb in notes]
+                else:
+                    at += 0.04
+                    a, w = _fit(a, w, bpl * bar - 0.25)
                 tl.add_voice(at, a, w)
                 words_rel += [dict(x, start=x["start"] + at - t, end=x["end"] + at - t) for x in w]
-            tl.song_events.append({"start": first, "tune": sg.get("tune", "chorus"), "lines": len(sg["lines"]), "bars": bpl})
+            tl.song_events.append({"start": first, "tune": sg.get("tune", "chorus"), "lines": len(sg["lines"]), "bars": bpl,
+                                   "notes": line_notes})
             s["end"] = first + len(sg["lines"]) * bpl * bar + 0.5 * bar
             _sync_layers(s, words_rel, 0.0, vertical)
         elif s.get("dialogue"):
@@ -607,6 +627,29 @@ def render_video(tl, plan, out_dir, name, date_iso=None):
 
 # ================================================================== audio
 
+def _sung_reverb(voice, tl):
+    """Reverb tail for the sung stanzas only: decaying filtered noise as the room, FFT convolution per stanza."""
+    rng = np.random.default_rng(7)
+    L = int(0.9 * SR)
+    t = np.arange(L) / SR
+    ir = rng.standard_normal(L) * np.exp(-t / 0.22)
+    ir = np.convolve(ir, np.ones(6) / 6, "same")  # darker
+    ir[: int(0.012 * SR)] = 0                       # a short pre-delay keeps the words clear
+    ir /= np.sqrt(np.sum(ir ** 2)) or 1
+    wet = np.zeros_like(voice)
+    for ev in tl.song_events:
+        a = int(ev["start"] * SR)
+        b = min(len(voice), int((ev["start"] + ev["lines"] * ev["bars"] * tl.bar + 0.5) * SR))
+        if b <= a:
+            continue
+        seg = voice[a:b].astype(np.float64)
+        nfft = 1 << int(np.ceil(np.log2(len(seg) + L)))
+        y = np.fft.irfft(np.fft.rfft(seg, nfft) * np.fft.rfft(ir, nfft), nfft)[: len(seg) + L]
+        e = min(len(wet), a + len(y))
+        wet[a:e] += y[: e - a].astype(np.float32)
+    return wet
+
+
 def mix_audio(tl, seed):
     n = int(tl.duration * SR) + SR
     voice = np.zeros(n, np.float32)
@@ -620,6 +663,9 @@ def mix_audio(tl, seed):
         fx[i:i + len(s)] += s[: n - i] * g
     out = voice + fx
     mcfg = config()["music"]
+    if tl.song_spec and tl.song_events:
+        # a little room on the sung lines (not on the spoken story): a short, soft reverb, so the voice sits in the song
+        out = out + _sung_reverb(voice, tl) * float(10 ** (mcfg.get("song_reverb_db", -14) / 20))
     if mcfg["enabled"] and tl.song_spec:
         # song mode: the tune itself (accompaniment all the way, melody under every sung line), louder while singing
         bed = music.song_track(n / SR, tl.song_spec, tl.song_events, seed)
