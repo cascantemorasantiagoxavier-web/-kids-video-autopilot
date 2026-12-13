@@ -62,7 +62,11 @@ jobs:
           set -x
           tag="${SOURCE%%:*}"; name="${SOURCE#*:}"
           mkdir -p in out
-          if [ "$tag" = "mix" ]; then
+          if [ "$tag" = "git" ]; then   # git:BRANCH/PATH - a file pushed to a side branch (e.g. an owner's recording)
+            br="${name%%/*}"; path="${name#*/}"
+            git fetch -q origin "$br" && git show "origin/$br:$path" > "in/$(basename "$path")"
+            name="$(basename "$path")"
+          elif [ "$tag" = "mix" ]; then
             python -m engine mix-audio "$name" "in/mix-$name.wav"
             tag="mix"; name="mix-$name.wav"
           else
