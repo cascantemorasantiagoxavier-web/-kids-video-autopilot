@@ -6069,3 +6069,150 @@ def museum_hall_pro(seed=1, floor=800, wall="#efe4d2"):
                 f'<circle cx="{px}" cy="{floor - 36}" r="18" fill="#e8c46a" stroke="#6a4a1a" stroke-width="5"/>')
     out += f'<path d="M420 {floor - 20} Q 960 {floor + 90} 1500 {floor - 20}" stroke="#b02a4a" stroke-width="18" fill="none" stroke-linecap="round"/>'
     return out
+
+
+# ================================================================ BABY LEO (Dec 2026, the baby songs-and-stories channel)
+# baby_leo_pro(): Baby Leo, the channel's toddler hero (about two years old), front view: a big round head with a brown
+# curl on top, huge glossy eyes, rosy cheeks, a striped T-shirt under blue overalls with a yellow star patch, chunky
+# red sneakers. Poses: stand, wave, walk, jump, clap, point, sit, sing (one hand up, mouth open). Faces: any cute_face
+# mood plus "sing" (an open, round singing mouth) and "laugh". Hats: straw (farm), sun (beach), beanie (snow), none.
+
+LEO = dict(skin="light", hair="#7a4a26", shirt="#ff5a6e", stripe="#ffffff", overalls="#3f8ff0", star="#ffd23f",
+           shoe="#ff4a4a", sole="#ffffff", line="#3a3058", iris="#5a3a1e")
+
+
+def _leo_limb(pts, w, fill, line):
+    d = "M" + " L".join(f"{px:.1f} {py:.1f}" for px, py in pts)
+    return (f'<path d="{d}" stroke="{line}" stroke-width="{w + 12}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" stroke="{fill}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def baby_leo_pro(x, y, s=1.0, pose="stand", face="happy", look=(0, 0), flip=False, shadow=True, hat=None,
+                 backpack=False, skin=None, overalls=None, shirt=None):
+    """Baby Leo, the channel's toddler hero, facing the viewer. (x, y) = the ground between his shoes; ~560 px tall
+    at s=1 (jump lifts him 60 px). pose: stand, wave, walk, jump, clap, point, sit, sing. face: a cute_face mood
+    (happy, joy, blink, surprised, curious, wink, calm) or "sing" / "laugh" (open mouth). hat: None, "straw", "sun",
+    "beanie". backpack=True adds little backpack straps and a bag peeking out. flip mirrors him (point and wave go left)."""
+    P = dict(LEO)
+    if skin:
+        P["skin"] = skin
+    if overalls:
+        P["overalls"] = overalls
+    if shirt:
+        P["shirt"] = shirt
+    sk, skd = SKIN.get(P["skin"], SKIN["light"])
+    line = P["line"]
+    st = f'stroke="{line}" stroke-width="8" stroke-linejoin="round"'
+    lift = -60 if pose == "jump" else (60 if pose == "sit" else 0)
+    hg, hdef = radial([(0, _shade(sk, 0.35), 1), (0.65, sk, 1), (1, skd, 1)], cx=0.42, cy=0.35, r=0.75)
+    og, odef = linear([(0, _shade(P["overalls"], 0.25), 1), (1, _shade(P["overalls"], -0.2), 1)])
+    out = hdef + odef
+    if shadow:
+        out += f'<ellipse cx="0" cy="6" rx="{120 if pose != "jump" else 90}" ry="20" fill="#000000" opacity="{0.25 if pose != "jump" else 0.15}"/>'
+    g = ""
+    # legs and shoes
+    if pose == "sit":
+        legs = [[(-36, -110), (-60, -60), (-96, -40)], [(36, -110), (60, -60), (96, -40)]]
+    elif pose == "walk":
+        legs = [[(-34, -110), (-50, -60), (-62, -22)], [(34, -110), (40, -62), (34, -20)]]
+    elif pose == "jump":
+        legs = [[(-34, -110), (-60, -76), (-48, -40)], [(34, -110), (60, -76), (48, -40)]]
+    else:
+        legs = [[(-34, -110), (-38, -60), (-40, -22)], [(34, -110), (38, -60), (40, -22)]]
+    for k, L in enumerate(legs):
+        g += _leo_limb(L, 50, P["overalls"], line)
+        fx, fy = L[-1]
+        sd = -1 if k == 0 else 1
+        g += (f'<path d="M{fx - 34 + sd * 6} {fy + 6} C {fx - 36 + sd * 6} {fy - 26}, {fx + 30 + sd * 6} {fy - 30}, {fx + 34 + sd * 10} {fy + 2} '
+              f'C {fx + 40 + sd * 10} {fy + 18}, {fx - 30 + sd * 6} {fy + 22}, {fx - 34 + sd * 6} {fy + 6} Z" fill="{P["shoe"]}" {st}/>'
+              f'<path d="M{fx - 32 + sd * 6} {fy + 12} H{fx + 34 + sd * 10}" stroke="{P["sole"]}" stroke-width="8" stroke-linecap="round"/>'
+              f'<circle cx="{fx + sd * 4}" cy="{fy - 10}" r="5" fill="#ffffff"/>'
+              f'<ellipse cx="{fx - 10 + sd * 4}" cy="{fy - 16}" rx="12" ry="5" fill="#ffffff" opacity="0.45"/>')
+    # arms (behind the body for most poses)
+    arms = {
+        "stand": [[(-72, -225), (-98, -180), (-104, -140)], [(72, -225), (98, -180), (104, -140)]],
+        "wave": [[(-72, -225), (-98, -180), (-104, -140)], [(72, -225), (120, -270), (140, -330)]],
+        "walk": [[(-72, -225), (-110, -190), (-120, -160)], [(72, -225), (90, -175), (78, -140)]],
+        "jump": [[(-72, -225), (-130, -280), (-150, -340)], [(72, -225), (130, -280), (150, -340)]],
+        "clap": [[(-72, -225), (-70, -180), (-14, -190)], [(72, -225), (70, -180), (14, -190)]],
+        "point": [[(-72, -225), (-98, -180), (-104, -140)], [(72, -225), (140, -232), (200, -240)]],
+        "sit": [[(-72, -225), (-104, -190), (-112, -150)], [(72, -225), (104, -190), (112, -150)]],
+        "sing": [[(-72, -225), (-130, -228), (-176, -262)], [(72, -225), (130, -228), (176, -262)]],
+    }[pose]
+    arm_g = ""
+    for k, A in enumerate(arms):
+        arm_g += _leo_limb(A, 42, P["shirt"], line)
+        sx_, sy_ = A[0]
+        arm_g += f'<path d="M{sx_ + (8 if k == 0 else -8)} {sy_ - 10} q {(-1 if k == 0 else 1) * 20} 12 {(-1 if k == 0 else 1) * 22} 34" stroke="{P["stripe"]}" stroke-width="7" fill="none" opacity="0.9" stroke-linecap="round"/>'
+        hx, hy = A[-1]
+        arm_g += f'<circle cx="{hx}" cy="{hy}" r="22" fill="url(#{hg})" {st}/>'
+        arm_g += f'<path d="M{hx - 8} {hy - 12} q 6 -6 14 -2" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.5" stroke-linecap="round"/>'
+    if backpack:
+        g += f'<rect x="-92" y="-262" width="184" height="150" rx="40" fill="#ffb238" {st}/>'
+    # T-shirt (top of the torso) and overalls
+    g += (f'<path d="M-84 -238 C -86 -262, -40 -270, 0 -270 C 40 -270, 86 -262, 84 -238 L90 -150 L-90 -150 Z" fill="{P["shirt"]}" {st}/>')
+    for yy in (-246, -222, -198):
+        g += f'<path d="M-82 {yy} H82" stroke="{P["stripe"]}" stroke-width="9" opacity="0.9"/>'
+    g += (f'<path d="M-90 -190 L-60 -196 L-56 -240 L56 -240 L60 -196 L90 -190 C 100 -150, 96 -116, 80 -100 '
+          f'C 40 -88, -40 -88, -80 -100 C -96 -116, -100 -150, -90 -190 Z" fill="url(#{og})" {st}/>')
+    g += (f'<rect x="-40" y="-226" width="80" height="58" rx="14" fill="{_shade(P["overalls"], 0.18)}" stroke="{line}" stroke-width="5"/>'
+          f'<path d="{" ".join(("M" if i == 0 else "L") + f"{20 * math.cos(math.radians(-90 + i * 36)) * (1 if i % 2 == 0 else 0.45):.1f} {-197 + 20 * math.sin(math.radians(-90 + i * 36)) * (1 if i % 2 == 0 else 0.45):.1f}" for i in range(10))} Z" '
+          f'fill="{P["star"]}" stroke="{line}" stroke-width="3.5" stroke-linejoin="round"/>'
+          f'<path d="M-60 -240 L-74 -268 M60 -240 L74 -268" stroke="{P["overalls"]}" stroke-width="18" stroke-linecap="round"/>'
+          f'<circle cx="-56" cy="-232" r="8" fill="{P["star"]}" stroke="{line}" stroke-width="3"/><circle cx="56" cy="-232" r="8" fill="{P["star"]}" stroke="{line}" stroke-width="3"/>'
+          f'<path d="M-70 -170 C -70 -130, -60 -110, -40 -104" stroke="#ffffff" stroke-width="7" fill="none" opacity="0.3" stroke-linecap="round"/>')
+    if backpack:
+        g += f'<path d="M-70 -262 L-66 -150 M70 -262 L66 -150" stroke="#ff8a1e" stroke-width="16" stroke-linecap="round"/>'
+    front_arms = pose in ("clap", "sing", "point", "wave", "jump", "walk", "sit")
+    if not front_arms:
+        g = arm_g + g
+    # head
+    hdx, hdy = 0, -372
+    head = (f'<circle cx="{hdx - 122}" cy="{hdy + 8}" r="28" fill="url(#{hg})" {st}/><circle cx="{hdx + 122}" cy="{hdy + 8}" r="28" fill="url(#{hg})" {st}/>'
+            f'<circle cx="{hdx - 122}" cy="{hdy + 8}" r="12" fill="{skd}" opacity="0.5"/><circle cx="{hdx + 122}" cy="{hdy + 8}" r="12" fill="{skd}" opacity="0.5"/>'
+            f'<ellipse cx="{hdx}" cy="{hdy}" rx="128" ry="122" fill="url(#{hg})" {st}/>')
+    # hair: covers the whole crown (clipped to the head) with a soft swoopy fringe, plus the signature curl
+    hc = P["hair"]
+    cid = _id("lh")
+    fringe = [(128, -34), (96, -58), (60, -50), (26, -76), (-8, -58), (-44, -72), (-84, -54), (-128, -34)]
+    hd_ = f"M{hdx - 150} {hdy - 150} H{hdx + 150} V{hdy + fringe[0][1]} "
+    for (ax, ay), (bx, by) in zip(fringe, fringe[1:]):
+        hd_ += f"Q {hdx + (ax + bx) / 2:.0f} {hdy + min(ay, by) + 22:.0f} {hdx + bx} {hdy + by} "
+    hd_ += f"L{hdx - 150} {hdy + fringe[-1][1]} Z"
+    head += (f'<clipPath id="{cid}"><ellipse cx="{hdx}" cy="{hdy}" rx="128" ry="122"/></clipPath>'
+             f'<g clip-path="url(#{cid})"><path d="{hd_}" fill="{hc}" stroke="{line}" stroke-width="7" stroke-linejoin="round"/>'
+             f'<path d="M{hdx - 70} {hdy - 96} C {hdx - 30} {hdy - 112}, {hdx + 30} {hdy - 112}, {hdx + 70} {hdy - 96}" stroke="#ffffff" stroke-width="9" fill="none" opacity="0.25" stroke-linecap="round"/></g>'
+             f'<ellipse cx="{hdx}" cy="{hdy}" rx="128" ry="122" fill="none" {st}/>')
+    head += (f'<path d="M{hdx + 4} {hdy - 116} C {hdx - 30} {hdy - 170}, {hdx + 40} {hdy - 196}, {hdx + 46} {hdy - 150} C {hdx + 50} {hdy - 120}, {hdx + 14} {hdy - 124}, {hdx + 20} {hdy - 146}" '
+             f'stroke="{line}" stroke-width="22" fill="none" stroke-linecap="round"/>'
+             f'<path d="M{hdx + 4} {hdy - 116} C {hdx - 30} {hdy - 170}, {hdx + 40} {hdy - 196}, {hdx + 46} {hdy - 150} C {hdx + 50} {hdy - 120}, {hdx + 14} {hdy - 124}, {hdx + 20} {hdy - 146}" '
+             f'stroke="{hc}" stroke-width="12" fill="none" stroke-linecap="round"/>')
+    mood = face if face not in ("sing", "laugh") else ("happy" if face == "sing" else "joy")
+    head += cute_face(hdx, hdy + 6, 1.15, mood, line=line, iris=P["iris"], look=look, eye_gap=46, eye_r=27, mouth_y=44,
+                      mouth=face not in ("sing", "laugh"), blush="#ff8fa8")
+    if face == "sing":
+        head += (f'<ellipse cx="{hdx}" cy="{hdy + 66}" rx="20" ry="24" fill="#c2335e" stroke="{line}" stroke-width="6"/>'
+                 f'<ellipse cx="{hdx}" cy="{hdy + 76}" rx="11" ry="9" fill="#ff8fab"/>')
+    elif face == "laugh":
+        head += (f'<path d="M{hdx - 34} {hdy + 52} Q {hdx} {hdy + 112} {hdx + 34} {hdy + 52} Z" fill="#c2335e" stroke="{line}" stroke-width="6" stroke-linejoin="round"/>'
+                 f'<path d="M{hdx - 16} {hdy + 80} Q {hdx} {hdy + 96} {hdx + 16} {hdy + 80}" fill="#ff8fab"/>')
+    # hats
+    if hat == "straw":
+        head += (f'<ellipse cx="{hdx}" cy="{hdy - 92}" rx="190" ry="40" fill="#f2c45a" {st}/>'
+                 f'<path d="M{hdx - 100} {hdy - 96} C {hdx - 96} {hdy - 190}, {hdx + 96} {hdy - 190}, {hdx + 100} {hdy - 96} Z" fill="#f6d06e" {st}/>'
+                 f'<path d="M{hdx - 98} {hdy - 112} C {hdx - 40} {hdy - 96}, {hdx + 40} {hdy - 96}, {hdx + 98} {hdy - 112} L{hdx + 100} {hdy - 96} C {hdx + 40} {hdy - 82}, {hdx - 40} {hdy - 82}, {hdx - 100} {hdy - 96} Z" fill="#ff5a6e" stroke="{line}" stroke-width="5"/>'
+                 + "".join(f'<path d="M{hdx - 150 + k * 50} {hdy - 100} l 18 10" stroke="#c8963a" stroke-width="4" opacity="0.7"/>' for k in range(7)))
+    elif hat == "sun":
+        head += (f'<path d="M{hdx - 130} {hdy - 96} C {hdx - 120} {hdy - 200}, {hdx + 120} {hdy - 200}, {hdx + 130} {hdy - 96} Z" fill="#38c8ff" {st}/>'
+                 f'<path d="M{hdx + 60} {hdy - 104} C {hdx + 130} {hdy - 112}, {hdx + 200} {hdy - 96}, {hdx + 210} {hdy - 76} C {hdx + 150} {hdy - 70}, {hdx + 90} {hdy - 80}, {hdx + 50} {hdy - 88} Z" fill="#2aa8e0" {st}/>'
+                 f'<circle cx="{hdx}" cy="{hdy - 196}" r="14" fill="#ffd23f" {st}/>')
+    elif hat == "beanie":
+        head += (f'<path d="M{hdx - 124} {hdy - 60} C {hdx - 120} {hdy - 200}, {hdx + 120} {hdy - 200}, {hdx + 124} {hdy - 60} Z" fill="#4dc96a" {st}/>'
+                 f'<rect x="{hdx - 132}" y="{hdy - 80}" width="264" height="44" rx="20" fill="#ffffff" {st}/>'
+                 f'<circle cx="{hdx}" cy="{hdy - 204}" r="30" fill="#ffffff" {st}/>')
+    g += head
+    if front_arms:
+        g += arm_g
+    out += f'<g transform="translate(0 {lift})">{g}</g>'
+    sx = -s if flip else s
+    return f'<g transform="translate({x} {y}) scale({sx} {s})">{out}</g>'
