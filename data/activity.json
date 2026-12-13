@@ -553,5 +553,10 @@
   "at": "2026-12-13T04:33:34Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - Farm Song for Kids: 4 Animal Sounds is rendered and waiting."
+ },
+ {
+  "at": "2026-12-13T04:33:35Z",
+  "level": "info",
+  "message": "2026-12-14: plan approved by QA - \"Zoo Song for Kids: 4 Animal Friends\" (~224s)"
  }
 ]
