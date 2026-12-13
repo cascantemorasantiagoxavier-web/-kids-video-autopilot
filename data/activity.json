@@ -523,5 +523,10 @@
   "at": "2026-12-12T11:21:18Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - What Color Were Dinosaurs? Guess All 5! is rendered and waiting."
+ },
+ {
+  "at": "2026-12-13T04:17:50Z",
+  "level": "info",
+  "message": "2026-12-13: plan approved by QA - \"Farm Song for Kids: 4 Animal Sounds\" (~232s)"
  }
 ]

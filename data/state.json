@@ -580,11 +580,36 @@
    "short_duration": 24.0,
    "produced_at": "2026-12-12T11:21:17Z",
    "waiting_youtube": true
+  },
+  "2026-12-13": {
+   "date": "2026-12-13",
+   "status": "planned",
+   "attempts": {},
+   "errors": [],
+   "events": [
+    {
+     "at": "2026-12-13T04:17:50Z",
+     "status": "planned"
+    }
+   ],
+   "plan_hash": "28c3fa056ad7",
+   "plan_qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "hook option scoring 74 beat the chosen one (57)"
+    ],
+    "estimated_seconds": 232,
+    "words": 320
+   },
+   "topic": "Baby Leo goes to the farm: a sing-along story with an original song - a cow (moo; a baby cow is a calf), a pig (oink; pigs roll in mud to cool off; piglets), a sheep (baa; a baby sheep is a lamb) and three ducklings that follow their mama (quack; counting to three)",
+   "title": "Farm Song for Kids: 4 Animal Sounds",
+   "format": "song_story"
   }
  },
  "system": {
   "last_tick": "2026-12-13T04:17:48Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T04:17:48Z"
+ "updated": "2026-12-13T04:17:50Z"
 }
