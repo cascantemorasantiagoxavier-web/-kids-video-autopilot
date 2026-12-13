@@ -268,6 +268,29 @@ def _align(tokens, words):
     return flags
 
 
+def stretch(x, n_out, sr=SR):
+    """Time-stretch x to n_out samples with ffmpeg's rubberband (formants preserved), pitch unchanged."""
+    n_out = max(64, int(n_out))
+    if len(x) < 256:
+        return np.pad(x, (0, max(0, n_out - len(x))))[:n_out]
+    tempo = len(x) / n_out
+    if abs(tempo - 1) < 0.02:
+        y = x
+    else:
+        import subprocess
+        try:
+            out = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                                  "-af", f"rubberband=tempo={tempo:.5f}:formant=preserved:pitchq=quality:window=standard",
+                                  "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True,
+                                 check=True).stdout
+            y = np.frombuffer(out, dtype=np.float32).astype(np.float64)
+        except Exception:  # no rubberband in this ffmpeg: PSOLA does the stretch too
+            return psola(x, n_out, median_f0(x) or 220.0, keep=1.0, vibrato=0.0, sr=sr).astype(np.float64)
+    if len(y) >= n_out:
+        return y[:n_out]
+    return np.pad(y, (0, n_out - len(y)))
+
+
 def sing_line(audio, words, lyric, phrase, beat, root, beats=8, voice_hz=None, center=None):
     """audio/words: the spoken line from tts.synth. phrase: [[note, beats], ...] (semitones above root, None = rest).
     voice_hz: the singer's speaking pitch (the same for the whole song, so every line is in the same octave);
@@ -306,7 +329,10 @@ def sing_line(audio, words, lyric, phrase, beat, root, beats=8, voice_hz=None, c
         natural = len(seg) / SR
         L = int(SR * float(np.clip(want, natural * 0.55, natural * 2.4)))
         target = root + notes_rel[k] + 12 * octave
-        sung = psola(seg, L, _hz(target), keep=0.3 if not last else 0.2)
+        # length first with rubberband (formants kept, clean on long vowels), then the note with PSOLA at the same
+        # length (no grain repeats, so no buzz); a little of the spoken melody stays so it sounds like a person
+        stretched = stretch(seg, L)
+        sung = psola(stretched, len(stretched), _hz(target), keep=0.4 if not last else 0.3, vibrato=0.12)
         # gentle edges, then cut at the next word's onset so the rhythm stays crisp
         f = min(len(sung) // 4, int(0.012 * SR))
         if f > 1:

@@ -49,7 +49,7 @@ def sunset():
 
 
 SONG = {
-    "bpm": BPM, "root": 62, "progression": [0, 9, 5, 7],
+    "bpm": BPM, "root": 57, "progression": [0, 9, 5, 7],
     "tunes": {
         "chorus": {"chords": [0, 0, 5, 7, 0, 5, 7, 0],
                    "phrases": [[[4, 1], [7, 1], [12, 2], [4, 1], [7, 1], [12, 2]],

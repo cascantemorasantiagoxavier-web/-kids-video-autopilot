@@ -208,6 +208,9 @@ def song_track(seconds: float, spec: dict, events: list, seed: int) -> np.ndarra
                 if note is not None:
                     melody.append((t, root + 24 + int(note), float(beats)))
                 t += float(beats) * beat
+    band = _band()
+    if band:
+        return _song_band(out, seconds, n_bars, bar, beat, root, chord_of, melody, events, band, put, rng)
     for b in range(n_bars):
         t0 = b * bar
         ch = _chord(root, chord_of[b])
@@ -226,6 +229,97 @@ def song_track(seconds: float, spec: dict, events: list, seed: int) -> np.ndarra
         dur = max(0.18, beats * beat * 0.95)
         put(_xylo(_midi(note), dur + 0.25), t, 0.36)
         put(_bell(_midi(note + 12), dur + 0.2), t, 0.08)
+    out = out[: int(seconds * SR)]
+    fi, fo = int(0.6 * SR), int(2.5 * SR)
+    out[:fi] *= np.linspace(0, 1, fi)
+    out[-fo:] *= np.linspace(1, 0, fo)
+    return (out / (np.max(np.abs(out)) or 1)).astype(np.float32)
+
+
+# ------------------------------------------------------------------ the band: real instruments (earshot renders)
+
+INST_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "instruments")
+_BAND = {}
+
+
+def _load(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+
+
+def _band():
+    """The sampled instruments in assets/instruments (tools/make_instruments.py), or None to use the synths."""
+    if "kit" not in _BAND:
+        path = os.path.join(INST_DIR, "kit.json")
+        if not os.path.exists(path):
+            _BAND["kit"] = None
+        else:
+            import json
+            kit = json.load(open(path))
+            notes = {inst: {m: _load(os.path.join(INST_DIR, f"{inst}_{m}.flac")) for m in ms}
+                     for inst, ms in kit["pitched"].items() if ms}
+            drums = {n: _load(os.path.join(INST_DIR, f"{n}.flac")) for n in kit["drums"]}
+            _BAND["kit"] = {"notes": notes, "drums": drums, "cache": {}}
+    return _BAND["kit"]
+
+
+def _note(band, inst, midi):
+    """inst playing MIDI note `midi`: the nearest recorded note, resampled (at most a semitone and a half)."""
+    key = (inst, midi)
+    c = band["cache"]
+    if key not in c:
+        bank = band["notes"].get(inst) or {}
+        if not bank:
+            return np.zeros(1)
+        n = min(bank, key=lambda m: abs(m - midi))
+        x = bank[n]
+        r = 2 ** ((midi - n) / 12)
+        idx = np.arange(0, len(x) - 1, r)
+        c[key] = np.interp(idx, np.arange(len(x)), x)
+    return c[key]
+
+
+def _song_band(out, seconds, n_bars, bar, beat, root, chord_of, melody, events, band, put, rng):
+    """A catchy little band: harp arpeggios, pizzicato bass, marimba melody with a glockenspiel sparkle, a real drum kit
+    (kick, group claps to clap along with, shaker, tambourine and hi-hat when singing) and a snare roll into every
+    sung stanza."""
+    dr = band["drums"]
+    sung_bars, first_bars = set(), set()
+    for ev in events:
+        b0 = int(round(ev["start"] / bar))
+        first_bars.add(b0)
+        sung_bars.update(range(b0, b0 + ev["lines"] * ev["bars"]))
+
+    def hit(name, at, gain):
+        if name in dr:
+            put(dr[name], at, gain)
+
+    for b in range(n_bars):
+        t0 = b * bar
+        ch = _chord(root, chord_of[b])
+        sing = b in sung_bars
+        put(_pad([_midi(x + 12) for x in ch], bar + 0.3), t0, 0.07)
+        arp = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 12, ch[0] + 24, ch[1] + 12, ch[2] + 12, ch[1] + 12]
+        for k, m in enumerate(arp):
+            put(_note(band, "harp", m), t0 + k * beat / 2, 0.2 if k % 2 == 0 else 0.13)
+        for q, m in ((0, ch[0]), (1.5, ch[2] - 12), (2, ch[0]), (3, ch[2] - 12 if not sing else ch[1])):
+            put(_note(band, "pizz", m), t0 + q * beat, 0.42 if q in (0, 2) else 0.3)
+        for q in range(4):
+            hit("kick", t0 + q * beat, 0.5 if q % 2 == 0 else 0.3)
+            if q % 2 == 1:
+                hit("clap", t0 + q * beat, 0.42 if sing else 0.3)
+                if sing:
+                    hit("tamb", t0 + q * beat, 0.2)
+            hit("shaker", t0 + (q + 0.5) * beat, 0.16)
+            if sing:
+                hit("hat", t0 + q * beat, 0.1)
+        if (b + 1) in first_bars and b + 1 < n_bars and "roll" in dr:  # build-up into the singing
+            roll = dr["roll"]
+            put(roll, (b + 1) * bar - min(len(roll) / SR, 2 * beat), 0.22)
+    for t, note, beats in melody:
+        put(_note(band, "marimba", note), t, 0.42)
+        put(_note(band, "glock", note + 12), t, 0.09)
     out = out[: int(seconds * SR)]
     fi, fo = int(0.6 * SR), int(2.5 * SR)
     out[:fi] *= np.linspace(0, 1, fi)

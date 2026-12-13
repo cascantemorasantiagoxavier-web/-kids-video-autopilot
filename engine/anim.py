@@ -20,7 +20,8 @@ Layer keys (all optional except svg):
   depth    parallax against the camera (1 = glued to the background, 1.15 = closer)
   phase    seconds, offsets the cycles so two layers never move in lockstep
 
-`ambient`: a list (or one name) of "bubbles", "rays", "motes", "snow", "sparkles".
+`ambient`: a list (or one name) of "bubbles", "rays", "motes", "snow", "sparkles", "confetti".
+In a sung scene (s["beat"] set) characters (layers with a blink and a bob) hop on every beat with squash and stretch.
 Everything is a pure function of time, so parallel render workers agree frame for frame.
 """
 from __future__ import annotations
@@ -124,10 +125,24 @@ def layer_state(L, lt, dur):
 
 
 def draw_layers(img, s, lt, dur, p, out_w, out_h, camera):
+    beat = s.get("beat")
     for L in s.get("layers") or []:
-        dx, dy, ang, sc, alpha, blink = layer_state(L, lt, dur)
+        dance = bool(beat and L.get("blink") and L.get("bob"))
+        if dance:  # characters hop on every beat of the song instead of floating
+            dx, dy, ang, sc, alpha, blink = layer_state(dict(L, bob=0), lt, dur)
+        else:
+            dx, dy, ang, sc, alpha, blink = layer_state(L, lt, dur)
         if sc <= 0.01 or alpha <= 0.01:
             continue
+        sx = sy = 1.0
+        if dance:
+            u = (lt / beat) % 1.0  # everyone on the beat
+            hop = math.sin(math.pi * u)
+            dy -= float(L["bob"]) * 1.5 * hop
+            land = max(0.0, 1 - u / 0.18) if u < 0.18 else 0.0       # squash just after landing
+            stretch = hop * 0.035                                       # stretch in the air
+            sy = 1 - 0.07 * land + stretch
+            sx = 1 + 0.06 * land - stretch * 0.6
         path = L["blink_path"] if blink else L["svg_path"]
         li = layer_image(path, layer_width(out_w))
         if not li:
@@ -135,14 +150,16 @@ def draw_layers(img, s, lt, dur, p, out_w, out_h, camera):
         src, ox, oy, k = li
         left, top, vw, vh = view(s.get("motion", "zoom_in"), p, s.get("focus"), out_w, out_h, camera,
                                  float(L.get("depth", 1.0)))
-        if L.get("anchor"):
+        if dance:  # squash and stretch around the feet
+            ax, ay = (ox + src.width / 2) / k, (oy + src.height) / k
+        elif L.get("anchor"):
             ax, ay = L["anchor"][0] * DW, L["anchor"][1] * DH
         else:  # no anchor: grow, pop and sway around the layer's own centre
             ax, ay = (ox + src.width / 2) / k, (oy + src.height / 2) / k
         N = np.array([[1 / k, 0, ox / k], [0, 1 / k, oy / k], [0, 0, 1.0]])
         c, si = math.cos(math.radians(ang)), math.sin(math.radians(ang))
         Lm = (np.array([[1, 0, ax + dx], [0, 1, ay + dy], [0, 0, 1.0]]) @
-              np.array([[c * sc, -si * sc, 0], [si * sc, c * sc, 0], [0, 0, 1.0]]) @
+              np.array([[c * sc * sx, -si * sc * sy, 0], [si * sc * sx, c * sc * sy, 0], [0, 0, 1.0]]) @
               np.array([[1, 0, -ax], [0, 1, -ay], [0, 0, 1.0]]))
         C = np.array([[out_w / (vw * DW), 0, -left * out_w / vw], [0, out_h / (vh * DH), -top * out_h / vh], [0, 0, 1.0]])
         F = C @ Lm @ N
@@ -249,6 +266,21 @@ def draw_ambient(img, s, lt, out_w, out_h, front=True):
             x = x0 + 22 * math.sin(lt * 0.9 + ph)
             X, Y, R = x * f, y * f, r * f
             d.ellipse((X - R, Y - R, X + R, Y + R), fill=(255, 255, 255, int(150 + r * 10)))
+    if "confetti" in names:
+        d = ImageDraw.Draw(overlay())
+        cols = [(255, 90, 110), (255, 210, 63), (56, 200, 255), (120, 220, 120), (190, 130, 255), (255, 150, 60)]
+        for i in range(34):
+            x0, y0 = rng.uniform(0, DW), rng.uniform(-200, DH)
+            sp, ph = rng.uniform(70, 140), rng.uniform(0, 6.28)
+            y = (y0 + lt * sp) % (DH + 200) - 100
+            x = x0 + 30 * math.sin(lt * 1.3 + ph)
+            ang = lt * rng.uniform(2, 5) + ph
+            w_, h_ = 13 * f, 24 * f * abs(math.cos(ang * 0.7))
+            X, Y = x * f, y * f
+            c_, s_ = math.cos(ang), math.sin(ang)
+            pts = [(X + c_ * px - s_ * py, Y + s_ * px + c_ * py) for px, py in
+                   ((-w_, -h_ / 2 - 1), (w_, -h_ / 2 - 1), (w_, h_ / 2 + 1), (-w_, h_ / 2 + 1))]
+            d.polygon(pts, fill=cols[i % len(cols)] + (230,))
     if "sparkles" in names:
         d = ImageDraw.Draw(overlay())
         for _ in range(14):
@@ -274,3 +306,27 @@ def svgs(s):
             if L.get(k):
                 out.append(L[k])
     return out
+
+
+# ------------------------------------------------------------------ the storybook finish
+
+@functools.lru_cache(maxsize=4)
+def _finish_overlay(w, h):
+    """A warm vignette and a fixed paper grain: the picture reads as a printed picture book, not a flat screen."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+    vig = np.clip((r - 0.62) / 0.75, 0, 1) ** 1.6 * 70
+    rng = np.random.default_rng(11)
+    grain = rng.normal(0, 1, (h // 2 + 1, w // 2 + 1)).repeat(2, 0).repeat(2, 1)[:h, :w]
+    a = np.clip(vig + np.abs(grain) * 2.2, 0, 255).astype(np.uint8)
+    rgb = np.empty((h, w, 3), np.uint8)
+    rgb[..., 0], rgb[..., 1], rgb[..., 2] = 70, 40, 30          # warm brown edges
+    light = grain > 2.6                                            # a few light paper fibres
+    rgb[light] = (255, 250, 235)
+    return Image.fromarray(np.dstack([rgb, a]), "RGBA")
+
+
+def finish(img):
+    w, h = img.size
+    img.alpha_composite(_finish_overlay(w, h))
+    return img

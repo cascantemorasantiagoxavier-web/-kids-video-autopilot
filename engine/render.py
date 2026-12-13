@@ -174,14 +174,34 @@ def build(plan, date_iso, synth, vertical=False):
                     # every word on the beat and on the tune's note (engine/sing.py)
                     if voice not in sing_hz:
                         sing_hz[voice] = sing.median_f0(a) or 220.0
-                    a, w, notes = sing.sing_line(a, w, line, phrases[k % len(phrases)], bar / 4, int(song.get("root", 60)),
+                    ph = phrases[k % len(phrases)]
+                    a, w, notes = sing.sing_line(a, w, line, ph, bar / 4, int(song.get("root", 60)),
                                                  bpl * 4, voice_hz=sing_hz[voice], center=song_center)
+                    dbl = song.get("double", "choir")
+                    if dbl:
+                        # a second voice sings the same notes in unison, a little softer: a warmer, "group" sound
+                        a2, w2 = synth(line, dbl)
+                        if dbl not in sing_hz:
+                            sing_hz[dbl] = sing.median_f0(a2) or 220.0
+                        a2, w2_, _ = sing.sing_line(a2, w2, line, ph, bar / 4, int(song.get("root", 60)), bpl * 4,
+                                                    voice_hz=sing_hz[voice], center=song_center)
+                        if len(w2_) == len(w):
+                            m = min(len(a), len(a2))
+                            d = int(0.012 * SR)  # 12 ms apart, like two singers
+                            mix = a.copy()
+                            mix[d:m] += 0.6 * a2[:m - d]
+                            a = (mix / (np.max(np.abs(mix)) or 1) * 0.89).astype(np.float32)
                     line_notes += [(at + nt, n, nb) for nt, n, nb in notes]
                 else:
                     at += 0.04
                     a, w = _fit(a, w, bpl * bar - 0.25)
                 tl.add_voice(at, a, w)
                 words_rel += [dict(x, start=x["start"] + at - t, end=x["end"] + at - t) for x in w]
+            s["beat"] = bar / 4
+            if sg.get("tune") == "chorus":
+                amb = s.get("ambient") or []
+                amb = [amb] if isinstance(amb, str) else list(amb)
+                s["ambient"] = amb + (["confetti"] if "confetti" not in amb else [])
             tl.song_events.append({"start": first, "tune": sg.get("tune", "chorus"), "lines": len(sg["lines"]), "bars": bpl,
                                    "notes": line_notes})
             s["end"] = first + len(sg["lines"]) * bpl * bar + 0.5 * bar
@@ -502,7 +522,8 @@ def draw_scene(tl, s, lt, plan):
         return draw_vertical(tl, s, lt, plan)
     typ = s["type"]
     if typ == "illustration":
-        return draw_illustration(tl, s, lt)
+        img = draw_illustration(tl, s, lt)
+        return A.finish(img) if tl.song_spec else img
     if typ == "quiz":
         return draw_quiz(tl, s, lt)
     if typ == "intro":

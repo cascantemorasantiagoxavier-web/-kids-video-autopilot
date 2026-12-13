@@ -82,6 +82,11 @@
       "voice": "en-US-AnaNeural",
       "rate": "-4%",
       "pitch": "-6Hz"
+    },
+    "choir": {
+      "voice": "en-US-AvaMultilingualNeural",
+      "rate": "+2%",
+      "pitch": "+0Hz"
     }
   }
 }
