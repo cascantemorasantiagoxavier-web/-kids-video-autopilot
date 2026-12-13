@@ -759,8 +759,10 @@
   },
   "2026-12-15": {
    "date": "2026-12-15",
-   "status": "planned",
-   "attempts": {},
+   "status": "producing",
+   "attempts": {
+    "produce": 1
+   },
    "errors": [
     {
      "at": "2026-12-13T14:20:14Z",
@@ -800,6 +802,10 @@
     {
      "at": "2026-12-13T15:06:31Z",
      "status": "produced"
+    },
+    {
+     "at": "2026-12-13T15:39:25Z",
+     "status": "producing"
     }
    ],
    "plan_hash": "69d318319847",
@@ -837,5 +843,5 @@
   "last_tick": "2026-12-13T15:19:33Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T15:39:23Z"
+ "updated": "2026-12-13T15:39:25Z"
 }
