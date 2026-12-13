@@ -42,7 +42,7 @@ jobs:
         run: |
           pip install -q -r requirements.txt
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "earshot[listen,measure] @ git+https://github.com/Leonxlnx/earshot" faster-whisper
+          pip install -q "earshot[listen,measure,images] @ git+https://github.com/Leonxlnx/earshot" "matplotlib>=3.8" faster-whisper
 
       - name: Keep the listening models between runs
         uses: actions/cache@v4

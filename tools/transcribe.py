@@ -28,8 +28,12 @@ def main():
             cmd += ["-t", str(a.end - (a.start or 0))]
         cmd += ["-ac", "1", "-ar", "16000", tmp.name]
         subprocess.run(cmd, check=True)
+        import numpy as np
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", tmp.name, "-f", "f32le", "-"], check=True,
+                             capture_output=True).stdout
+        audio = np.frombuffer(raw, dtype=np.float32).copy()  # decoded here: no PyAV version trouble
         model = WhisperModel("small.en", device="cpu", compute_type="int8")
-        segs, _ = model.transcribe(tmp.name, word_timestamps=True, vad_filter=False, beam_size=5)
+        segs, _ = model.transcribe(audio, word_timestamps=True, vad_filter=False, beam_size=5)
         off = a.start or 0.0
         words, text = [], []
         for s in segs:

@@ -633,6 +633,10 @@
     {
      "voice": "leo",
      "text": "Flap, flap!"
+    },
+    {
+     "sound": "wings",
+     "gain": 0.55
     }
    ],
    "layers": [
@@ -789,6 +793,10 @@
     {
      "voice": "leo",
      "text": "Go, babies, go!"
+    },
+    {
+     "sound": "splash",
+     "gain": 0.55
     }
    ],
    "focus": [

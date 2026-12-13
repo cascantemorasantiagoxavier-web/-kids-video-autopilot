@@ -1,0 +1,22 @@
+{
+ "made_with": "earshot make (https://github.com/Leonxlnx/earshot, MIT) - rendered takes, free to use",
+ "sounds": {
+  "whoosh": "whoosh/airy",
+  "pop": "pop/mouth",
+  "sparkle": "gem/sparkle",
+  "ding": "success/triad",
+  "tick": "like/twinkle",
+  "boing": "jump/spring",
+  "cow_moo": "cow/moo",
+  "pig_oink": "pig/oink",
+  "sheep_baa": "sheep/bleat",
+  "duck_quack": "duck/quack",
+  "rooster": "rooster/crow",
+  "elephant_toot": "elephant/trumpet",
+  "monkey_ooh": "monkey/screech",
+  "bird_chirp": "chirp/robin",
+  "wings": "wings/flap",
+  "splash": "splash/small",
+  "applause": "applause/audience"
+ }
+}

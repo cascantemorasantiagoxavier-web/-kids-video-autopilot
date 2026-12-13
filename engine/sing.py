@@ -167,6 +167,15 @@ def _tokens(lyric):
     return out
 
 
+def _syllables(word):
+    w = word.lower().strip("'")
+    groups = re.findall(r"[aeiouy]+", w)
+    n = len(groups)
+    if w.endswith("e") and n > 1 and not w.endswith(("le", "ee")):
+        n -= 1
+    return max(1, n)
+
+
 def rhythm(tokens, eighths=16, hold=4):
     """Durations in eighth notes for each word, summing to `eighths`: stressed words start on a beat, little words are
     quick eighths, a comma earns a breath, the last word is held for `hold` eighths."""
@@ -199,11 +208,14 @@ def rhythm(tokens, eighths=16, hold=4):
                 if not light and p % 2:
                     c += 3.0                      # stressed word off the beat
                 if light and d >= 2:
-                    c += 1.0 + (d - 2)            # little words are quick
+                    c += 2.0 + (d - 2)            # little words are quick
                 if not light and d == 1:
                     c += 2.0                      # stressed words get at least a quarter note
+                need = min(_syllables(word), 3)
+                if d < need:
+                    c += 1.5 * (need - d)         # "el-e-phant" needs room for its syllables
                 if comma and d < 3:
-                    c += 1.0                      # a comma wants a breath
+                    c += 0.7                      # a comma wants a breath
                 if d >= 5:
                     c += 3.0
                 elif d == 4:

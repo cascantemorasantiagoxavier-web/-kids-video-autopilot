@@ -475,6 +475,10 @@
     {
      "voice": null,
      "text": "Shh, listen..."
+    },
+    {
+     "sound": "cow_moo",
+     "gain": 0.55
     }
    ],
    "focus": [
@@ -557,7 +561,7 @@
    "type": "illustration",
    "svg": "s05.svg",
    "motion": "pan_right",
-   "narration": "A baby cow is called a calf. Can you say calf? Calf! Moo!",
+   "narration": "A baby cow is called a calf. Can you say calf? Calf!",
    "dialogue": [
     {
      "voice": null,
@@ -568,8 +572,8 @@
      "text": "Calf!"
     },
     {
-     "voice": null,
-     "text": "Moo!"
+     "sound": "cow_moo",
+     "gain": 0.55
     }
    ],
    "layers": [
@@ -656,6 +660,10 @@
     {
      "voice": "leo",
      "text": "Piglets!"
+    },
+    {
+     "sound": "pig_oink",
+     "gain": 0.55
     }
    ],
    "layers": [
@@ -821,6 +829,10 @@
     {
      "voice": "leo",
      "text": "Lamb! Baa!"
+    },
+    {
+     "sound": "sheep_baa",
+     "gain": 0.55
     }
    ],
    "focus": [
@@ -941,6 +953,10 @@
     {
      "voice": "leo",
      "text": "Three ducklings!"
+    },
+    {
+     "sound": "duck_quack",
+     "gain": 0.55
     }
    ],
    "layers": [

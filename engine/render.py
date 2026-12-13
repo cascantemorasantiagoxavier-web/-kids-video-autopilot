@@ -191,6 +191,14 @@ def build(plan, date_iso, synth, vertical=False):
             at = t + lead
             words_rel = []
             for k, ln in enumerate(s["dialogue"]):
+                if ln.get("sound"):
+                    # a real sound in the story (the cow's own moo after "Shh, listen..."): it plays, then the
+                    # next line starts (at most `hold` seconds later, so a long tail can ring under it)
+                    rec = music.sfx_file(ln["sound"])
+                    if rec is not None:
+                        tl.sfx.append((at, ln["sound"], float(ln.get("gain", 0.5))))
+                        at += min(len(rec) / SR, float(ln.get("hold", 1.8))) + float(ln.get("pause", 0.15))
+                    continue
                 a, w = synth(ln["text"], ln.get("voice"))
                 tl.add_voice(at, a, w)
                 words_rel += [dict(x, start=x["start"] + at - t, end=x["end"] + at - t) for x in w]

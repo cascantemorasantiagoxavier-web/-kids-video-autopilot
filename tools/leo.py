@@ -77,8 +77,10 @@ def sung(sid, svg, tune, lines, motion="zoom_in", voice="singer", **kw):
 
 
 def talk(sid, svg, lines, motion="zoom_in", **kw):
-    """A spoken story scene: lines = [(voice, text), ...] with voice None (narrator) or "leo"."""
+    """A spoken story scene: lines = [(voice, text), ...] with voice None (narrator) or "leo";
+    ("sfx", "cow_moo") plays a real sound from assets/sfx at that point of the story."""
+    dlg = [{"sound": t, "gain": 0.55} if v == "sfx" else {"voice": v, "text": t} for v, t in lines]
     d = {"id": sid, "type": "illustration", "svg": svg, "motion": motion,
-         "narration": " ".join(t for _, t in lines), "dialogue": [{"voice": v, "text": t} for v, t in lines]}
+         "narration": " ".join(t for v, t in lines if v != "sfx"), "dialogue": dlg}
     d.update(kw)
     return d

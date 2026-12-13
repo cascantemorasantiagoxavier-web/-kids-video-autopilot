@@ -475,6 +475,10 @@
     {
      "voice": "leo",
      "text": "Who? Who?"
+    },
+    {
+     "sound": "elephant_toot",
+     "gain": 0.55
     }
    ],
    "focus": [
@@ -836,6 +840,10 @@
     {
      "voice": "leo",
      "text": "Wow!"
+    },
+    {
+     "sound": "monkey_ooh",
+     "gain": 0.55
     }
    ],
    "focus": [

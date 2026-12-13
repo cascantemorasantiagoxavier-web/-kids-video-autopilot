@@ -5,6 +5,9 @@ fear. Each video gets its own key, tempo, chord progression and melody from a se
 """
 from __future__ import annotations
 
+import os
+import subprocess
+
 import numpy as np
 
 SR = 48000
@@ -232,7 +235,28 @@ def song_track(seconds: float, spec: dict, events: list, seed: int) -> np.ndarra
 
 # ------------------------------------------------------------------ sound effects
 
+SFX_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "sfx")
+_SFX_FILES = {}
+
+
+def sfx_file(name):
+    """A recorded sound effect from assets/sfx (made with earshot, tools/make_sfx.py), mono float32 at SR; None if
+    there is no such file."""
+    if name not in _SFX_FILES:
+        path = os.path.join(SFX_DIR, name + ".wav")
+        if not os.path.exists(path):
+            _SFX_FILES[name] = None
+        else:
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                                 check=True, capture_output=True).stdout
+            _SFX_FILES[name] = np.frombuffer(raw, dtype=np.float32).copy()
+    return _SFX_FILES[name]
+
+
 def sfx(kind: str, seed: int = 0) -> np.ndarray:
+    rec = sfx_file(kind)
+    if rec is not None:  # a real recorded take beats the synthesised placeholder below
+        return rec
     rng = np.random.default_rng(seed)
     if kind == "whoosh":
         n = int(0.45 * SR)
