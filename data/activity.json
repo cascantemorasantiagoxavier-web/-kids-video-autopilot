@@ -618,5 +618,10 @@
   "at": "2026-12-13T05:03:13Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - Beach Song for Kids: 4 Sea Friends is rendered and waiting."
+ },
+ {
+  "at": "2026-12-13T05:04:26Z",
+  "level": "info",
+  "message": "2026-12-13: building the timeline (voice for 14 scenes)"
  }
 ]
