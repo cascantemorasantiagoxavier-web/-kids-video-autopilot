@@ -598,5 +598,10 @@
   "at": "2026-12-13T04:55:45Z",
   "level": "info",
   "message": "stats: YouTube not connected yet"
+ },
+ {
+  "at": "2026-12-13T05:01:39Z",
+  "level": "info",
+  "message": "2026-12-15: rendering the vertical Short"
  }
 ]
