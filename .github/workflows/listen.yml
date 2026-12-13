@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: "release tag and file, e.g. day-2026-12-13:video.mp4 or dev-voices:sample.wav"
+        description: "release tag and file (day-2026-12-13:video.mp4), or mix:DATE for that day's soundtrack rendered fresh"
         required: true
       start:
         description: "from (s), optional"
@@ -40,6 +40,7 @@ jobs:
 
       - name: Install earshot (with its listening models' packages) and a speech recogniser
         run: |
+          pip install -q -r requirements.txt
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q "earshot[listen,measure] @ git+https://github.com/Leonxlnx/earshot" faster-whisper
 
@@ -61,7 +62,13 @@ jobs:
           set -x
           tag="${SOURCE%%:*}"; name="${SOURCE#*:}"
           mkdir -p in out
-          gh release download "$tag" -p "$name" -D in --clobber
+          if [ "$tag" = "mix" ]; then
+            python -m engine mix-audio "$name" "in/mix-$name.wav"
+            tag="mix"; name="mix-$name.wav"
+          else
+            gh api "repos/${{ github.repository }}/releases/tags/$tag" --jq ".assets[] | select(.name==\"$name\") | .id" > id.txt
+            gh api -H "Accept: application/octet-stream" "repos/${{ github.repository }}/releases/assets/$(cat id.txt)" > "in/$name"
+          fi
           f="in/$name"; stem="${tag}_${name%.*}"
           range=""; [ -n "$START" ] && range="$range --from $START"; [ -n "$END" ] && range="$range --to $END"
           earshot doctor --fetch || true

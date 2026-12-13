@@ -8,6 +8,7 @@
   python -m engine retry DATE           give a failed day a fresh set of attempts
   python -m engine rerender DATE...     render ready (not yet uploaded) days again
   python -m engine status               print the state of recent days
+python -m engine mix-audio DATE OUT   the day's soundtrack as a WAV (no picture), for listening
 python -m engine voice-cache DATE...  synthesise all lines of those days and keep the voice cache (release dev-voices)
   python -m engine legacy               list channel videos the autopilot did not make (read-only)
   python -m engine delete-videos IDS    permanently delete listed legacy videos (ids from `legacy` only)
@@ -132,6 +133,17 @@ def main(argv):
             Y.delete_video(vid)
             log("warning", f"deleted old video {vid} from the channel (owner's request)")
         commit(f"deleted {len(ids)} old videos")
+        return 0
+
+    if cmd == "mix-audio":
+        # the finished soundtrack of a day (voice, songs, music, effects) without rendering the picture: for listening
+        from . import render, tts
+        from .plan import load
+        date, out = args[0], args[1]
+        p = load(date)
+        tl = render.build(p, date, tts.synth)
+        render.write_wav(out, render.mix_audio(tl, sum(map(ord, p["topic_key"])) % 10_000))
+        print(f"{out}: {tl.duration:.1f}s")
         return 0
 
     if cmd == "voice-cache":
