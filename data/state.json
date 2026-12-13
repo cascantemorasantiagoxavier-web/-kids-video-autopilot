@@ -583,10 +583,8 @@
   },
   "2026-12-13": {
    "date": "2026-12-13",
-   "status": "produced",
-   "attempts": {
-    "produce": 1
-   },
+   "status": "planned",
+   "attempts": {},
    "errors": [
     {
      "at": "2026-12-13T14:19:33Z",
@@ -668,10 +666,8 @@
   },
   "2026-12-14": {
    "date": "2026-12-14",
-   "status": "produced",
-   "attempts": {
-    "produce": 1
-   },
+   "status": "planned",
+   "attempts": {},
    "errors": [
     {
      "at": "2026-12-13T14:19:56Z",
@@ -743,10 +739,8 @@
   },
   "2026-12-15": {
    "date": "2026-12-15",
-   "status": "produced",
-   "attempts": {
-    "produce": 1
-   },
+   "status": "planned",
+   "attempts": {},
    "errors": [
     {
      "at": "2026-12-13T14:20:14Z",
@@ -820,8 +814,8 @@
   }
  },
  "system": {
-  "last_tick": "2026-12-13T14:37:12Z",
+  "last_tick": "2026-12-13T15:19:33Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T15:06:31Z"
+ "updated": "2026-12-13T15:19:33Z"
 }
