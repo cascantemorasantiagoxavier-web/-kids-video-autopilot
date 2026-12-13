@@ -676,7 +676,7 @@
   },
   "2026-12-14": {
    "date": "2026-12-14",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 1
    },
@@ -723,6 +723,10 @@
     {
      "at": "2026-12-13T15:29:38Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-13T15:39:23Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "113c14fa5a14",
@@ -747,10 +751,10 @@
     "3:12 Sing along!"
    ],
    "loudness": -14.3,
-   "render_seconds": 462,
+   "render_seconds": 455,
    "has_short": true,
    "short_duration": 43.6,
-   "produced_at": "2026-12-13T14:57:36Z",
+   "produced_at": "2026-12-13T15:39:23Z",
    "waiting_youtube": true
   },
   "2026-12-15": {
@@ -833,5 +837,5 @@
   "last_tick": "2026-12-13T15:19:33Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T15:29:38Z"
+ "updated": "2026-12-13T15:39:23Z"
 }
