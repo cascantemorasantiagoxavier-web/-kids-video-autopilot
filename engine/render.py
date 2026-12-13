@@ -72,8 +72,9 @@ def _fit(audio, words, seconds):
 
 
 def _sync_layers(s, words, lead, vertical=False):
-    """A layer with "on_word": "hearts" pops in when the narrator says that word (falls back to its pop time).
-    In a Short the narration is different, so word-timed layers simply pop in one after another at the start."""
+    """A layer with "on_word": "hearts" pops in when the narrator says that word (falls back to its pop time);
+    "three#2" waits for the second time the word is said. In a Short the narration is different, so word-timed
+    layers simply pop in one after another at the start."""
     k = 0
     for L in s.get("layers") or []:
         target = (L.get("on_word") or "").lower().strip()
@@ -83,10 +84,14 @@ def _sync_layers(s, words, lead, vertical=False):
             L["pop"] = round(0.25 + 0.12 * k, 3)
             k += 1
             continue
+        target, _, nth = target.partition("#")
+        nth = int(nth) if nth.isdigit() else 1
         for wd in words:
             if re.sub(r"[^a-z0-9']", "", wd["text"].lower()).startswith(target):
-                L["pop"] = round(lead + wd["start"] + float(L.get("delay", 0)), 3)
-                break
+                nth -= 1
+                if nth == 0:
+                    L["pop"] = round(lead + wd["start"] + float(L.get("delay", 0)), 3)
+                    break
 
 
 def build(plan, date_iso, synth, vertical=False):

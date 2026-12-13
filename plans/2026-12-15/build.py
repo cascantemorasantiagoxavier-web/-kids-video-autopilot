@@ -156,7 +156,7 @@ ep.char("s09", "leo", leo(1660, 1010, 0.62, "clap", flip=True, look=(-5, -2)), "
 ep.bg("s10", beach_pro(10), bucket_pro(1700, 990, 0.6, "#ff5a6e"))
 ep.char("s10", "star", lambda f: sea_star_pro(1180, 700, 280, face=f), "sing", bob=6, period=B)
 ep.char("s10", "leo", leo(500, 1010, 0.82, "wave"), "joy", bob=10, period=B)
-for k, w in enumerate(("one", "two", "three", "four", "five")):
+for k, w in enumerate(("one", "two", "three", "four", "five#2")):
     a = math.radians(-90 + k * 72)
     ep.lay("s10", f"n{k}", badge(1180 + 165 * math.cos(a), 700 + 165 * math.sin(a), str(k + 1), 46, "#ffffff", w=80), on_word=w, bob=6, period=B)
 ep.lay("s10", "hi5", pro_label(500, 330, "HIGH FIVE!", 80, GOLD), on_word="high", bob=6, period=B)

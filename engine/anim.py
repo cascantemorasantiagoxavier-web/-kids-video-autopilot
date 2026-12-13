@@ -15,7 +15,7 @@ Layer keys (all optional except svg):
   grow     [s0, s1] scale over the scene   move    [dx, dy] design px over the scene
   fade     [a0, a1] opacity over the scene, or [a0, a1, from, to] with from/to in 0..1 of the scene
   twinkle  0..1 opacity flicker (twinkle_period, default 1.1 s)            pop     seconds: pops in (springy) at that time
-  on_word  pops in when the narrator says this word (+ delay seconds)
+  on_word  pops in when the narrator says this word (+ delay seconds); "three#2" = its 2nd time
   blink    svg shown for 0.14 s every ~3.7 s (closed eyes)
   depth    parallax against the camera (1 = glued to the background, 1.15 = closer)
   phase    seconds, offsets the cycles so two layers never move in lockstep

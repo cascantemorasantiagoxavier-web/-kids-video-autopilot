@@ -152,7 +152,7 @@ for k, px in enumerate((760, 940, 1120)):
     ep.char("s11", f"duck{k}", lambda f, px=px: duckling_pro(px, 912, 0.62, face=f, splash=True), "sing", bob=8, period=B, phase=0.15 * k)
 ep.char("s11", "leo", leo(1500, 1010, 0.8, "walk", flip=True), "sing", bob=10, period=B)
 ep.lay("s11", "quack", pro_label(960, 300, "QUACK! QUACK!", 90, GOLD), on_word="quack", bob=6, period=B)
-for k, (w, px) in enumerate((("one", 760), ("two", 940), ("three", 1120))):
+for k, (w, px) in enumerate((("one", 760), ("two", 940), ("three#2", 1120))):
     ep.lay("s11", f"n{k}", badge(px, 650, str(k + 1), 60, "#ffffff", w=110), on_word=w, bob=4)
 
 # ---------------------------------------------------------------- s12 ducklings follow their mama: count them

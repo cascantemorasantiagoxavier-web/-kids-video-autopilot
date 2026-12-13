@@ -56,7 +56,7 @@ def main():
                 continue
             p0 = 0.0
             if L.get("on_word"):
-                idx = next((i for i, w in enumerate(words) if w.startswith(L["on_word"].lower())), None)
+                idx = next((i for i, w in enumerate(words) if w.startswith(L["on_word"].lower().split("#")[0])), None)
                 if idx is None:
                     print(f"{s['id']:5s} {L['svg']}: on_word '{L['on_word']}' is not in the narration")
                     bad += 1
