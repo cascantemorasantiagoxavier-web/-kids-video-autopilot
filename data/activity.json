@@ -573,5 +573,15 @@
   "at": "2026-12-13T04:49:07Z",
   "level": "info",
   "message": "2026-12-14: video produced (227s, -14.1 LUFS, plus a Short)"
+ },
+ {
+  "at": "2026-12-13T04:49:08Z",
+  "level": "warning",
+  "message": "2026-12-14: video is ready but YouTube is not connected yet (add the YT_* secrets)"
+ },
+ {
+  "at": "2026-12-13T04:49:08Z",
+  "level": "notify",
+  "message": "Video ready - YouTube not connected - Zoo Song for Kids: 4 Animal Friends is rendered and waiting."
  }
 ]
