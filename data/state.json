@@ -668,7 +668,7 @@
   },
   "2026-12-14": {
    "date": "2026-12-14",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 1
    },
@@ -707,6 +707,10 @@
     {
      "at": "2026-12-13T14:47:41Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-13T14:57:36Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "113c14fa5a14",
@@ -721,20 +725,20 @@
    "title": "Zoo Song for Kids: 4 Animal Friends",
    "format": "song_story",
    "release": "day-2026-12-14",
-   "duration": 231.3,
+   "duration": 237.8,
    "chapters": [
     "0:00 Hello, zoo!",
-    "0:45 Toot! The elephant",
-    "1:18 Roar! The lion",
-    "2:10 Ooh ooh! The monkeys",
-    "2:37 Up, up! The giraffe",
-    "3:07 Sing along!"
+    "0:48 Toot! The elephant",
+    "1:20 Roar! The lion",
+    "2:13 Ooh ooh! The monkeys",
+    "2:41 Up, up! The giraffe",
+    "3:12 Sing along!"
    ],
-   "loudness": -14.2,
-   "render_seconds": 503,
+   "loudness": -14.3,
+   "render_seconds": 462,
    "has_short": true,
    "short_duration": 43.6,
-   "produced_at": "2026-12-13T05:28:56Z",
+   "produced_at": "2026-12-13T14:57:36Z",
    "waiting_youtube": true
   },
   "2026-12-15": {
@@ -809,5 +813,5 @@
   "last_tick": "2026-12-13T14:37:12Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T14:47:41Z"
+ "updated": "2026-12-13T14:57:36Z"
 }
