@@ -306,9 +306,9 @@ def _song_band(out, seconds, n_bars, bar, beat, root, chord_of, melody, events, 
         for q, m in ((0, ch[0]), (1.5, ch[2] - 12), (2, ch[0]), (3, ch[2] - 12 if not sing else ch[1])):
             put(_note(band, "pizz", m), t0 + q * beat, 0.42 if q in (0, 2) else 0.3)
         for q in range(4):
-            hit("kick", t0 + q * beat, 0.5 if q % 2 == 0 else 0.3)
+            hit("kick", t0 + q * beat, 0.4 if q % 2 == 0 else 0.24)
             if q % 2 == 1:
-                hit("clap", t0 + q * beat, 0.42 if sing else 0.3)
+                hit("clap", t0 + q * beat, 0.34 if sing else 0.24)
                 if sing:
                     hit("tamb", t0 + q * beat, 0.2)
             hit("shaker", t0 + (q + 0.5) * beat, 0.16)
