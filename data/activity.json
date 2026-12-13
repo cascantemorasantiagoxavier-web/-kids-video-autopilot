@@ -588,5 +588,10 @@
   "at": "2026-12-13T04:49:10Z",
   "level": "info",
   "message": "2026-12-15: plan approved by QA - \"Beach Song for Kids: 4 Sea Friends\" (~234s)"
+ },
+ {
+  "at": "2026-12-13T04:49:12Z",
+  "level": "info",
+  "message": "2026-12-15: building the timeline (voice for 13 scenes)"
  }
 ]
