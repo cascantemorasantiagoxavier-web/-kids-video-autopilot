@@ -634,7 +634,7 @@
   },
   "2026-12-14": {
    "date": "2026-12-14",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 1
    },
@@ -647,6 +647,10 @@
     {
      "at": "2026-12-13T04:33:36Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-13T04:49:07Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "113c14fa5a14",
@@ -659,12 +663,27 @@
    },
    "topic": "Baby Leo goes to the zoo: a sing-along story with an original song - an elephant (toot; elephants drink with their trunks; a baby elephant is a calf), a lion (roar; lions live in prides; a roar carries far), monkeys (ooh ooh ah ah; some monkeys hold branches with their tails) and a giraffe (the tallest land animal; long dark tongue)",
    "title": "Zoo Song for Kids: 4 Animal Friends",
-   "format": "song_story"
+   "format": "song_story",
+   "release": "day-2026-12-14",
+   "duration": 226.9,
+   "chapters": [
+    "0:00 Hello, zoo!",
+    "0:45 Toot! The elephant",
+    "1:16 Roar! The lion",
+    "2:06 Ooh ooh! The monkeys",
+    "2:32 Up, up! The giraffe",
+    "3:01 Sing along!"
+   ],
+   "loudness": -14.1,
+   "render_seconds": 720,
+   "has_short": true,
+   "short_duration": 43.6,
+   "produced_at": "2026-12-13T04:49:07Z"
   }
  },
  "system": {
   "last_tick": "2026-12-13T04:17:48Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T04:33:36Z"
+ "updated": "2026-12-13T04:49:07Z"
 }
