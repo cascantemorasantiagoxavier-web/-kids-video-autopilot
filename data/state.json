@@ -743,7 +743,7 @@
   },
   "2026-12-15": {
    "date": "2026-12-15",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 1
    },
@@ -782,6 +782,10 @@
     {
      "at": "2026-12-13T14:57:37Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-13T15:06:31Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "69d318319847",
@@ -798,20 +802,20 @@
    "title": "Beach Song for Kids: 4 Sea Friends",
    "format": "song_story",
    "release": "day-2026-12-15",
-   "duration": 237.6,
+   "duration": 240.0,
    "chapters": [
     "0:00 Splash at the beach!",
     "0:40 Click! The crab",
     "1:12 Squawk! The seagulls",
-    "2:07 Slow! The sea turtle",
-    "2:40 Count! The sea star",
-    "3:12 Sing along!"
+    "2:09 Slow! The sea turtle",
+    "2:43 Count! The sea star",
+    "3:14 Sing along!"
    ],
    "loudness": -14.2,
-   "render_seconds": 456,
+   "render_seconds": 410,
    "has_short": true,
    "short_duration": 45.6,
-   "produced_at": "2026-12-13T05:38:24Z",
+   "produced_at": "2026-12-13T15:06:31Z",
    "waiting_youtube": true
   }
  },
@@ -819,5 +823,5 @@
   "last_tick": "2026-12-13T14:37:12Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T14:57:37Z"
+ "updated": "2026-12-13T15:06:31Z"
 }
