@@ -583,7 +583,7 @@
   },
   "2026-12-13": {
    "date": "2026-12-13",
-   "status": "producing",
+   "status": "produced",
    "attempts": {
     "produce": 1
    },
@@ -630,6 +630,10 @@
     {
      "at": "2026-12-13T14:37:13Z",
      "status": "producing"
+    },
+    {
+     "at": "2026-12-13T14:47:40Z",
+     "status": "produced"
     }
    ],
    "plan_hash": "28c3fa056ad7",
@@ -646,20 +650,20 @@
    "title": "Farm Song for Kids: 4 Animal Sounds",
    "format": "song_story",
    "release": "day-2026-12-13",
-   "duration": 235.4,
+   "duration": 249.2,
    "chapters": [
     "0:00 Let's go to the farm!",
-    "0:46 Moo! The cow",
-    "1:16 Oink! The pig",
-    "2:09 Baa! The sheep",
-    "2:36 Quack! The ducks",
-    "3:09 Sing along!"
+    "0:48 Moo! The cow",
+    "1:20 Oink! The pig",
+    "2:16 Baa! The sheep",
+    "2:46 Quack! The ducks",
+    "3:20 Sing along!"
    ],
-   "loudness": -14.5,
-   "render_seconds": 502,
+   "loudness": -14.4,
+   "render_seconds": 478,
    "has_short": true,
    "short_duration": 46.2,
-   "produced_at": "2026-12-13T05:18:35Z",
+   "produced_at": "2026-12-13T14:47:40Z",
    "waiting_youtube": true
   },
   "2026-12-14": {
@@ -799,5 +803,5 @@
   "last_tick": "2026-12-13T14:37:12Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T14:37:13Z"
+ "updated": "2026-12-13T14:47:40Z"
 }
