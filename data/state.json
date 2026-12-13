@@ -680,11 +680,36 @@
    "short_duration": 43.6,
    "produced_at": "2026-12-13T04:49:07Z",
    "waiting_youtube": true
+  },
+  "2026-12-15": {
+   "date": "2026-12-15",
+   "status": "planned",
+   "attempts": {},
+   "errors": [],
+   "events": [
+    {
+     "at": "2026-12-13T04:49:10Z",
+     "status": "planned"
+    }
+   ],
+   "plan_hash": "69d318319847",
+   "plan_qa": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "hook option scoring 74 beat the chosen one (57)"
+    ],
+    "estimated_seconds": 234,
+    "words": 322
+   },
+   "topic": "Baby Leo goes to the beach: a sing-along story with an original song - a crab (most crabs walk sideways), seagulls (flap like a bird), a sea turtle (mama turtles lay eggs in nests in the warm sand; the babies crawl to the sea) and a sea star (count its five arms; a starfish is not a fish)",
+   "title": "Beach Song for Kids: 4 Sea Friends",
+   "format": "song_story"
   }
  },
  "system": {
   "last_tick": "2026-12-13T04:17:48Z",
   "youtube_connected": false
  },
- "updated": "2026-12-13T04:49:08Z"
+ "updated": "2026-12-13T04:49:10Z"
 }

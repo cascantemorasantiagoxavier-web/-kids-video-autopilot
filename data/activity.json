@@ -583,5 +583,10 @@
   "at": "2026-12-13T04:49:08Z",
   "level": "notify",
   "message": "Video ready - YouTube not connected - Zoo Song for Kids: 4 Animal Friends is rendered and waiting."
+ },
+ {
+  "at": "2026-12-13T04:49:10Z",
+  "level": "info",
+  "message": "2026-12-15: plan approved by QA - \"Beach Song for Kids: 4 Sea Friends\" (~234s)"
  }
 ]
