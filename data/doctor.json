@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T02:54:36Z",
+ "at": "2026-12-15T10:45:09Z",
  "checks": [
   {
    "name": "ffmpeg",
@@ -19,7 +19,7 @@
   {
    "name": "voice (edge neural TTS)",
    "ok": true,
-   "detail": "3.4s of audio, 10 word timings"
+   "detail": "3.5s of audio, 10 word timings"
   },
   {
    "name": "YouTube connection",
