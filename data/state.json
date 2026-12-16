@@ -841,11 +841,19 @@
    "short_duration": 45.6,
    "produced_at": "2026-12-13T15:48:08Z",
    "waiting_youtube": true
+  },
+  "2026-12-16": {
+   "date": "2026-12-16",
+   "status": "waiting_plan",
+   "attempts": {},
+   "errors": [],
+   "events": [],
+   "deadline_alerted": true
   }
  },
  "system": {
   "last_tick": "2026-12-16T18:06:07Z",
   "youtube_connected": false
  },
- "updated": "2026-12-16T18:06:07Z"
+ "updated": "2026-12-16T18:06:09Z"
 }
