@@ -865,11 +865,19 @@
    "errors": [],
    "events": [],
    "deadline_alerted": true
+  },
+  "2026-12-19": {
+   "date": "2026-12-19",
+   "status": "waiting_plan",
+   "attempts": {},
+   "errors": [],
+   "events": [],
+   "deadline_alerted": true
   }
  },
  "system": {
   "last_tick": "2026-12-19T17:44:02Z",
   "youtube_connected": false
  },
- "updated": "2026-12-19T17:44:02Z"
+ "updated": "2026-12-19T17:44:04Z"
 }

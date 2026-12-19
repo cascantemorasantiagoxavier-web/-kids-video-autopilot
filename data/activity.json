@@ -888,5 +888,15 @@
   "at": "2026-12-19T12:47:15Z",
   "level": "info",
   "message": "stats: YouTube not connected yet"
+ },
+ {
+  "at": "2026-12-19T17:44:04Z",
+  "level": "error",
+  "message": "2026-12-19: no plan by 11:30 - the morning research task did not deliver"
+ },
+ {
+  "at": "2026-12-19T17:44:04Z",
+  "level": "notify",
+  "message": "No video plan today - Claude's morning task has not pushed today's plan yet."
  }
 ]
