@@ -913,11 +913,19 @@
    "errors": [],
    "events": [],
    "deadline_alerted": true
+  },
+  "2026-12-25": {
+   "date": "2026-12-25",
+   "status": "waiting_plan",
+   "attempts": {},
+   "errors": [],
+   "events": [],
+   "deadline_alerted": true
   }
  },
  "system": {
   "last_tick": "2026-12-25T20:38:45Z",
   "youtube_connected": false
  },
- "updated": "2026-12-25T20:38:45Z"
+ "updated": "2026-12-25T20:38:46Z"
 }
