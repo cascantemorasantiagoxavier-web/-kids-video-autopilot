@@ -921,11 +921,19 @@
    "errors": [],
    "events": [],
    "deadline_alerted": true
+  },
+  "2026-12-26": {
+   "date": "2026-12-26",
+   "status": "waiting_plan",
+   "attempts": {},
+   "errors": [],
+   "events": [],
+   "deadline_alerted": true
   }
  },
  "system": {
   "last_tick": "2026-12-26T18:57:48Z",
   "youtube_connected": false
  },
- "updated": "2026-12-26T18:57:48Z"
+ "updated": "2026-12-26T18:57:49Z"
 }
