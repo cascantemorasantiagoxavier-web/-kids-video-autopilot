@@ -929,11 +929,19 @@
    "errors": [],
    "events": [],
    "deadline_alerted": true
+  },
+  "2026-12-27": {
+   "date": "2026-12-27",
+   "status": "waiting_plan",
+   "attempts": {},
+   "errors": [],
+   "events": [],
+   "deadline_alerted": true
   }
  },
  "system": {
   "last_tick": "2026-12-27T22:27:28Z",
   "youtube_connected": false
  },
- "updated": "2026-12-27T22:27:28Z"
+ "updated": "2026-12-27T22:27:29Z"
 }
