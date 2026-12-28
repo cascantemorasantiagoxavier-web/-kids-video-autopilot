@@ -937,11 +937,19 @@
    "errors": [],
    "events": [],
    "deadline_alerted": true
+  },
+  "2026-12-28": {
+   "date": "2026-12-28",
+   "status": "waiting_plan",
+   "attempts": {},
+   "errors": [],
+   "events": [],
+   "deadline_alerted": true
   }
  },
  "system": {
   "last_tick": "2026-12-28T22:41:04Z",
   "youtube_connected": false
  },
- "updated": "2026-12-28T22:41:04Z"
+ "updated": "2026-12-28T22:41:06Z"
 }
