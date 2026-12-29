@@ -945,11 +945,19 @@
    "errors": [],
    "events": [],
    "deadline_alerted": true
+  },
+  "2026-12-29": {
+   "date": "2026-12-29",
+   "status": "waiting_plan",
+   "attempts": {},
+   "errors": [],
+   "events": [],
+   "deadline_alerted": true
   }
  },
  "system": {
   "last_tick": "2026-12-29T21:19:23Z",
   "youtube_connected": false
  },
- "updated": "2026-12-29T21:19:23Z"
+ "updated": "2026-12-29T21:19:25Z"
 }
