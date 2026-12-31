@@ -1153,5 +1153,10 @@
   "at": "2026-12-31T07:23:59Z",
   "level": "info",
   "message": "stats: YouTube not connected yet"
+ },
+ {
+  "at": "2026-12-31T20:14:36Z",
+  "level": "info",
+  "message": "stats: YouTube not connected yet"
  }
 ]
