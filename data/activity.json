@@ -1183,5 +1183,10 @@
   "at": "2027-01-01T20:01:05Z",
   "level": "notify",
   "message": "No video plan today - Claude's morning task has not pushed today's plan yet."
+ },
+ {
+  "at": "2027-01-01T20:30:31Z",
+  "level": "info",
+  "message": "stats: YouTube not connected yet"
  }
 ]
